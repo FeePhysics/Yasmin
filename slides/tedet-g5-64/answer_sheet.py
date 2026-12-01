@@ -1,5 +1,16 @@
-"""Answer sheet (กระดาษคำตอบ) for TEDET 2564 P.5 - purple wave style, 2 A4 pages x 15 rows."""
-TITLE = 'TEDET 2564 P.5'
+"""Answer sheet (กระดาษคำตอบ) - wave style, 2 A4 pages x 15 rows.
+Usage: python3 answer_sheet.py "TEDET 2564 P.5" purple out.html
+       python3 answer_sheet.py "TEDET 2564 P. 6" olive  out.html"""
+import sys
+TITLE = sys.argv[1] if len(sys.argv) > 1 else 'TEDET 2564 P.5'
+THEME = sys.argv[2] if len(sys.argv) > 2 else 'purple'
+OUT = sys.argv[3] if len(sys.argv) > 3 else 'answer_sheet.html'
+# purple (original design colors) -> olive / mustard-yellow
+OLIVE = {'#3B1A6E':'#2E3A12','#F5E8FA':'#F7F3DF','#B98AD6':'#A9B26A','#9B5FC0':'#5E6E2B',
+         '#FBF1FD':'#FBF7E4','#EAD4F4':'#F6E7A6','#E3CDEF':'#E2E4C4','#F7E3F7':'#FBF1C7',
+         '#E9B8E8':'#F2C230','#C99BE0':'#A9B45A','#8F5BBE':'#5E6E2B','#F6C6EC':'#F7DC78',
+         '#9F68CC':'#7F8F3A','#7B45AC':'#3F4F1E','#E5CBF0':'#E2E2B8','#B57FD8':'#8A9A48',
+         '#9A5BC4':'#5E6E2B'}
 PER_PAGE = 15
 TOTAL = 30
 
@@ -66,4 +77,7 @@ for pi in range(npages):
 <div class="info"><div class="pill name">ชื่อ - นามสกุล<span class="ln"></span></div><div class="pill cls">ชั้น<span class="ln"></span></div></div>
 <div class="rows">{rows}</div></div></section>''')
 
-open('answer_sheet.html', 'w').write(f'<!doctype html><html lang="th"><head><meta charset="utf-8"><style>{css}</style></head><body>{"".join(pages)}</body></html>')
+doc = f'<!doctype html><html lang="th"><head><meta charset="utf-8"><style>{css}</style></head><body>{"".join(pages)}</body></html>'
+if THEME == 'olive':
+    for a, b in OLIVE.items(): doc = doc.replace(a, b)
+open(OUT, 'w').write(doc)
