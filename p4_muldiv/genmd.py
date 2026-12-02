@@ -42,24 +42,24 @@ def lhs_html(q):
 css=ns['css']+'''
 .bar .main{font-size:15pt}
 .cmd{font-weight:700;font-size:9.6pt;color:#10244a;padding:0 1mm}.cmd b{display:inline-block;background:#1c3a6b;color:#fff;border-radius:2mm;padding:1.2mm 2.4mm .5mm;line-height:1.25;margin-right:1.5mm}.cmd i{font-style:normal;color:#4a6aa8}
-.cols{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(10,1fr);gap:0 3mm;min-height:0;margin-bottom:3mm}
-.it{display:flex;flex-direction:column;border-bottom:1.1px solid #b9c9e6;padding:1.2mm 0 0;min-height:0}
-.row{display:flex;align-items:center;gap:2mm;min-height:11mm}
-.it .n{position:static;flex:0 0 6.6mm;width:6.6mm;height:6.6mm;line-height:6.6mm;font-size:9pt}
-.eq{font-family:Mali;font-weight:700;font-size:11.8pt;color:#10244a;white-space:nowrap;display:flex;align-items:center}
-.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;margin:0 .6mm}
+.cols{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(10,1fr);gap:2mm 3mm;min-height:0;margin-bottom:3mm}
+.it{position:relative;display:flex;flex-direction:column;justify-content:space-between;border:1.3px solid #c6d4ee;border-left:1.8mm solid var(--c);border-radius:3mm;background:rgba(255,255,255,.75);padding:1.2mm 2.4mm 1.2mm 2.4mm;min-height:0}
+.row{display:flex;align-items:center;gap:2mm;flex:1}
+.it .n{position:static;flex:0 0 6.4mm;width:6.4mm;height:6.4mm;line-height:6.4mm;font-size:8.8pt}
+.eq{font-family:Mali;font-weight:700;font-size:13pt;color:#10244a;white-space:nowrap;display:flex;align-items:center;letter-spacing:.2mm}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.02;margin:0 .6mm;font-size:.95em}
 .fr span:first-child{border-bottom:1.4px solid #10244a;padding:0 1mm}
-.ab{margin-left:auto;display:flex;align-items:flex-end;gap:1mm;font-family:Mali;font-weight:700;font-size:11pt;color:#1c3a6b;white-space:nowrap;padding-left:2mm}
-.ab .bl{display:inline-block;min-width:12mm;border-bottom:1.3px solid #7c97c8;height:5.6mm;text-align:center;color:#d0342c}
-.sol{font-size:9pt;color:#4a6aa8;font-weight:600;margin:.6mm 0 0 8.6mm}
-.wk{flex:1}
+.ar{display:flex;align-items:center;justify-content:flex-end;gap:1.4mm}
+.sol{margin-right:auto;font-size:8.4pt;color:#4a6aa8;font-weight:600;white-space:nowrap}
+.ab{display:flex;align-items:center;gap:1.2mm;font-family:Mali;font-weight:700;font-size:11pt;color:#1c3a6b;white-space:nowrap}
+.ab .bl{display:inline-flex;align-items:center;justify-content:center;width:17mm;height:6.4mm;border:1.3px solid #7c97c8;border-radius:1.8mm;background:#eef3fc;color:#d0342c;font-size:11.5pt}
 '''
 def header(right,setno):
     return f'<div class="bar"><span></span><div class="ttl"><span class="main"><b>{setno}</b>การแก้สมการโดยวิธีย้ายข้าง (คูณ, หาร)</span><span class="lev">(คณิตศาสตร์ ป.4 · ชุดที่ {setno} · 30 ข้อ)</span></div><span class="pill">{right}</span></div>'
 info='<div class="info"><span>ชื่อ - นามสกุล</span><span class="fill" style="flex:1"></span><span>ชั้น</span><span class="fill" style="width:16mm"></span><span>เลขที่</span><span class="fill" style="width:14mm"></span><span>วันที่</span><span class="fill" style="width:22mm"></span><span>คะแนน</span><span class="fill" style="width:14mm"></span><span>/ 30</span></div><div class="cmd"><b>คำสั่ง</b>หาค่าของตัวแปรในแต่ละสมการ <i>(ย้ายข้าง: คูณ ↔ หาร)</i></div>'
 def item(i,q,key):
-    body=f'<div class="sol">{html.escape(q["st"])} = {q["ans"]}</div>' if key else '<div class="wk"></div>'
-    return f'<div class="it"><div class="row"><span class="n c{(i//10)%3}">{i+1}</span><span class="eq">{lhs_html(q)}&nbsp;=&nbsp;{q["rhs"]}</span><span class="ab">{q["L"]} =<span class="bl">{q["ans"] if key else ""}</span></span></div>{body}</div>'
+    sol=f'<span class="sol">{html.escape(q["st"])}</span>' if key else ''
+    return f'<div class="it c{i%3}"><div class="row"><span class="n">{i+1}</span><span class="eq">{lhs_html(q)}&nbsp;=&nbsp;{q["rhs"]}</span></div><div class="ar">{sol}<span class="ab">{q["L"]} =<span class="bl">{q["ans"] if key else ""}</span></span></div></div>'
 def page(Q,setno,key):
     return f'<div class="pg"><img class="wm" src="logo.png">{header("เฉลย ชุดที่ "+str(setno) if key else "ครั้งที่ "+str(setno),setno)}{"" if key else info}<div class="sec"><span class="p">ข้อ 1–30</span><span class="h">{"คูณ ย้ายไปเป็น หาร · หาร ย้ายไปเป็น คูณ" if key else "เรียงลงมาตามคอลัมน์"}</span></div><div class="cols">{"".join(item(i,q,key) for i,q in enumerate(Q))}</div>{ns["footer"](None)}</div>'
 S1,S2=gen(1301),gen(1302)
