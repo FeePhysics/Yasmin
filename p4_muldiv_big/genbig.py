@@ -43,12 +43,31 @@ css=ns['css']+'''
 '''
 def header(right):
     return f'<div class="bar"><span></span><div class="ttl"><span class="main"><b>4</b>การแก้สมการโดยวิธีย้ายข้าง (คูณ, หาร)</span><span class="lev">(คณิตศาสตร์ ป.4 · ชุดเลขใหญ่ · 40 ข้อ)</span></div><span class="pill">{right}</span></div>'
-info='<div class="info"><span>ชื่อ - นามสกุล</span><span class="fill" style="flex:1"></span><span>ชั้น</span><span class="fill" style="width:16mm"></span><span>เลขที่</span><span class="fill" style="width:14mm"></span><span>วันที่</span><span class="fill" style="width:22mm"></span><span>คะแนน</span><span class="fill" style="width:14mm"></span><span>/ 40</span></div><div class="cmd"><b>คำสั่ง</b>หาค่าของตัวแปรในแต่ละสมการ พร้อมแสดงวิธีทำ <i>(ย้ายข้าง: คูณ ↔ หาร)</i></div>'
+info='<div class="info"><span>ชื่อ - นามสกุล</span><span class="fill" style="flex:1"></span><span>ชั้น</span><span class="fill" style="width:16mm"></span><span>เลขที่</span><span class="fill" style="width:14mm"></span><span>วันที่</span><span class="fill" style="width:22mm"></span><span>คะแนน</span><span class="fill" style="width:14mm"></span><span>/ 40</span></div><div class="cmd"><b>คำสั่ง</b>หาค่าของตัวแปรในแต่ละสมการ <i>(ย้ายข้าง: คูณ ↔ หาร)</i></div>'
 def item(i,key):
     q=Q[i]
     body=f'<div class="sol">{html.escape(q["st"])} = {q["ans"]}</div>' if key else '<div class="wk"><span>วิธีทำ</span></div>'
     return f'<div class="it c{(i//10)%3}"><div class="row"><span class="n">{i+1}</span><span class="eq">{lhs_html(q)}&nbsp;=&nbsp;{q["rhs"]}</span><span class="ab">{q["L"]} =<span class="bl">{q["ans"] if key else ""}</span></span></div>{body}</div>'
 def page(p,key):
     a=p*20
-    return f'<div class="pg"><img class="wm" src="logo.png">{header("เฉลย" if key else "ชุดเลขใหญ่")}{info if (p==0 and not key) else ""}<div class="sec"><span class="p">ข้อ {a+1}–{a+20}</span><span class="h">{"คูณ ย้ายไปเป็น หาร · หาร ย้ายไปเป็น คูณ" if key else "เรียงลงมาตามคอลัมน์"}</span></div><div class="cols">{"".join(item(i,key) for i in range(a,a+20))}</div>{ns["footer"](None)}</div>'
+    return f'<div class="pg{" k" if key else ""}"><img class="wm" src="logo.png">{header("เฉลย" if key else "ชุดเลขใหญ่")}{info if (p==0 and not key) else ""}<div class="sec"><span class="p">ข้อ {a+1}–{a+20}</span><span class="h">{"คูณ ย้ายไปเป็น หาร · หาร ย้ายไปเป็น คูณ" if key else "เรียงลงมาตามคอลัมน์"}</span></div><div class="cols">{"".join(item(i,key) for i in range(a,a+20))}</div>{ns["footer"](None)}</div>'
 open('big.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css}</style>'+page(0,False)+page(1,False)+page(0,True)+page(1,True))
+# ---- 1-page layout: 40 items, 2 cols x 20 rows ----
+css1=css+'''
+.pg{padding:5mm 8mm 10mm;gap:1.5mm}
+.c20{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(20,1fr);gap:1.3mm 3.4mm;min-height:0;margin-bottom:3mm}
+.o1{display:flex;align-items:center;gap:2.2mm;border:1.2px solid #c6d4ee;border-left:1.6mm solid var(--c);border-radius:2.4mm;background:rgba(255,255,255,.78);padding:0 2.4mm;min-height:0}
+.o1 .n{position:static;flex:0 0 6.2mm;width:6.2mm;height:6.2mm;line-height:6.2mm;font-size:8.6pt}
+.o1 .eq{font-size:12.6pt}
+.o1 .fr{font-size:.82em;line-height:.98}
+.o1 .ab{font-size:11pt}.o1 .ab .bl{width:22mm;height:6.4mm;font-size:11.5pt}
+.o1 .st{font-size:7.4pt;color:#4a6aa8;font-weight:600;margin-left:1.4mm;white-space:nowrap}
+.k .o1 .ab .bl{width:15mm}.k .o1 .eq{font-size:11.6pt}
+'''
+def it1(i,key):
+    q=Q[i]
+    st=f'<span class="st">{html.escape(q["st"])}</span>' if key else ''
+    return f'<div class="o1 c{(i//10)%3}"><span class="n">{i+1}</span><span class="eq">{lhs_html(q)}&nbsp;=&nbsp;{q["rhs"]}</span>{st}<span class="ab">{q["L"]} =<span class="bl">{q["ans"] if key else ""}</span></span></div>'
+def pg1(key):
+    return f'<div class="pg{" k" if key else ""}"><img class="wm" src="logo.png">{header("เฉลย" if key else "ชุดเลขใหญ่")}{"" if key else info}<div class="sec"><span class="p">ข้อ 1–40</span><span class="h">{"คูณ ย้ายไปเป็น หาร · หาร ย้ายไปเป็น คูณ" if key else "เรียงลงมาตามคอลัมน์ · ทดเลขในกระดาษทด"}</span></div><div class="c20">{"".join(it1(i,key) for i in range(40))}</div>{ns["footer"](None)}</div>'
+open('big1.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css1}</style>'+pg1(False)+pg1(True))
