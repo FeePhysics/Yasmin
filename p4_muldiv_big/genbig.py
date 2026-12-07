@@ -23,6 +23,23 @@ def gen(seed):
         Q.append(dict(form=form,L=L,a=a,lhs=lhs,rhs=rhs,ans=ans,st=st))
     return Q
 Q=gen(4001)
+# items 1-10: small numbers (1-digit multiplier/divisor)
+def small10(seed):
+    rnd=random.Random(seed);out=[];seen=set(old)|{(q['a'],q['ans']) for q in Q[10:]};F3=['Lxa','axL','Ldiv']
+    prev=Q[10]['L']
+    for i in range(10):
+        form=F3[i%3]
+        while True:
+            a=rnd.randint(3,9);v=rnd.randint(3,15);L=rnd.choice(LET)
+            if v==10 or L==prev or (form in('Lxa','axL') and L in 'xX') or (a,v) in seen: continue
+            break
+        seen.add((a,v));prev=L
+        if form=='Ldiv': rhs,ans=v,a*v;st=f'{L} = {v} × {a}'
+        else: rhs,ans=a*v,v;st=f'{L} = {a*v} ÷ {a}'
+        lhs={'Lxa':f'{L} × {a}','axL':f'{a} × {L}','Ldiv':f'{L} ÷ {a}'}[form]
+        out.append(dict(form=form,L=L,a=a,lhs=lhs,rhs=rhs,ans=ans,st=st))
+    return out
+Q=small10(4100)+Q[10:]
 for i,q in enumerate(Q):
     l=q['lhs'];print(i+1,(f"{l[1]}/{l[2]}" if isinstance(l,tuple) else l),'=',q['rhs'],'|',q['st'],'=',q['ans'])
 css=ns['css']+'''
@@ -50,7 +67,7 @@ def item(i,key):
     return f'<div class="it c{(i//10)%3}"><div class="row"><span class="n">{i+1}</span><span class="eq">{lhs_html(q)}&nbsp;=&nbsp;{q["rhs"]}</span><span class="ab">{q["L"]} =<span class="bl">{q["ans"] if key else ""}</span></span></div>{body}</div>'
 def page(p,key):
     a=p*20
-    return f'<div class="pg{" k" if key else ""}"><img class="wm" src="logo.png">{header("เฉลย" if key else "ชุดเลขใหญ่")}{info if (p==0 and not key) else ""}<div class="sec"><span class="p">ข้อ {a+1}–{a+20}</span><span class="h">{"คูณ ย้ายไปเป็น หาร · หาร ย้ายไปเป็น คูณ" if key else "เรียงลงมาตามคอลัมน์"}</span></div><div class="cols">{"".join(item(i,key) for i in range(a,a+20))}</div>{ns["footer"](None)}</div>'
+    return f'<div class="pg{" k" if key else ""}"><img class="wm" src="logo.png">{header("เฉลย" if key else "ชุดเลขใหญ่")}{info.replace("แต่ละสมการ <i>","แต่ละสมการ พร้อมแสดงวิธีทำ <i>") if (p==0 and not key) else ""}<div class="sec"><span class="p">ข้อ {a+1}–{a+20}</span><span class="h">{"คูณ ย้ายไปเป็น หาร · หาร ย้ายไปเป็น คูณ" if key else "เรียงลงมาตามคอลัมน์"}</span></div><div class="cols">{"".join(item(i,key) for i in range(a,a+20))}</div>{ns["footer"](None)}</div>'
 open('big.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css}</style>'+page(0,False)+page(1,False)+page(0,True)+page(1,True))
 # ---- 1-page layout: 40 items, 2 cols x 20 rows ----
 css1=css+'''
