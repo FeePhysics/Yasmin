@@ -1,5 +1,5 @@
 # สไลด์ TEDET ป.6 2564 แบบ "เน้นภาพ + สัญลักษณ์"
-# ต่อข้อ 6 หน้า: ข้อจริง → วิธีคิด 1/3 → 2/3 → 3/3 → ลองทำเอง (Mock 2 ข้อ) → เฉลย Mock
+# ต่อข้อ 8 หน้า: ข้อจริง → วิธีคิด 1/3 → 2/3 → 3/3 → Mock 1 → เฉลย → Mock 2 → เฉลย
 # ใช้ CSS/ฟอนต์/สี/หน้าปก/เหรียญคำตอบ ชุดเดิมจาก build_t6.py
 import re, html, sys
 sys.path.insert(0, '.')
@@ -8,7 +8,7 @@ head = SRC[:SRC.index('slides=[]')]
 exec(head)                                   # css, medal, CHECK, deco, bind, fsize, ALL ...
 cv1 = re.search(r"^cv1 = (.*)$", SRC, re.M).group(1); cv1 = eval(cv1)
 cover = eval(re.search(r"^cover = (.*)$", SRC, re.M).group(1))
-cover = cover.replace('ข้อจริง → เฉลย → Mock Test 1 → เฉลย → Mock Test 2 → เฉลย', 'ข้อจริง → วิธีคิดด้วยภาพ 3 หน้า → ลองทำเอง (Mock Test 2 ข้อ) → เฉลย Mock')
+cover = cover.replace('ข้อจริง → เฉลย → Mock Test 1 → เฉลย → Mock Test 2 → เฉลย', 'ข้อจริง → วิธีคิดด้วยภาพ 3 หน้า → Mock Test 1 → เฉลย → Mock Test 2 → เฉลย')
 cv1 = cv1.replace('ข้อจริง 30 ข้อ · Mock Test 60 ข้อ · เฉลยด้วยภาพทุกข้อ', 'ข้อจริง 30 ข้อ · วิธีคิดด้วยภาพ 90 หน้า · Mock Test 60 ข้อ')
 import think_t6 as TK
 from think_t6 import tl, row, col, pill
@@ -91,6 +91,15 @@ table.tg td.h{background:#FCE3EE !important;color:#C9608E}
 .mk .ms div{background:#F5F8FE;border-radius:3mm;padding:.8mm 3mm}
 .mk .ms div:last-child{background:#FDEFF5}
 .mk .ms mark{background:#FCE3EE;border:1px solid #E98AB2;border-radius:2mm;padding:0 1.5mm}
+.ans .hint{margin-right:auto;display:flex;align-items:center;gap:3mm;background:#FCF8FE;border:1.4px dashed #DCC8F2;border-radius:5mm;padding:1.2mm 4mm;zoom:.8;max-width:150mm}
+.ans .hint:before{content:"💡 คำใบ้";font-size:15pt;font-weight:700;color:#9A6AD0;white-space:nowrap}
+.ans .hint .col{flex-direction:row}.ans .hint svg,.ans .hint img{height:18mm;width:auto}
+.sl.q.mock .prob .pimg svg.img{height:78mm !important;width:auto;max-width:100%}
+.sl.q.mock .prob.below .pimg svg.img{height:60mm !important}
+.sl.a2.one .mk{flex:1;padding:6mm 7mm;gap:7mm}
+.sl.a2.one .mk .mv{width:46%}
+.sl.a2.one .mk.wide{flex-direction:column}.sl.a2.one .mk.wide .mv{width:auto;flex:0 1 auto;height:62mm;min-height:0}.sl.a2.one .mk.wide .ms{flex:1 1 auto}
+.sl.a2.one .mk .ms{gap:3mm}.sl.a2.one .mk .ms div{padding:1.6mm 4mm;border-radius:4mm}
 .mk .mr{flex:0 0 36mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm}
 .mk .mr small{font-size:13pt;font-weight:700;color:#6B3FA0}
 .mk .mr b{min-width:30mm;text-align:center;font-size:30pt;font-weight:700;color:#fff;background:linear-gradient(160deg,#B58FE0,#6B3FA0);border-radius:6mm;padding:1mm 4mm;box-shadow:0 1.2mm 0 #4E2C78}
@@ -98,11 +107,14 @@ table.tg td.h{background:#FCE3EE !important;color:#C9608E}
 
 BELOW = {6, 18, 25, 27, 30}
 slides = [cv1, cover]
-total = 2 + 30 * 6
+total = 2 + 30 * 8
 n = 2
 FT = lambda n: f'<div class="ft"><span>สไลด์ {n} / {total}</span><span class="brand">Math by T’Yasmin</span></div>'
 def bar(no, h1, sub, tag, kind='real'):
     return f'<div class="bar"><span class="no">{no}</span><div><h1>{h1}</h1><span class="sub">{sub}</span></div><span class="tag">{tag}</span></div>'
+def aspect(s):
+    mm = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', s)
+    return float(mm.group(1)) / float(mm.group(2)) if mm else 1
 def plain(s): return re.sub('<[^>]+>', '', s)
 for no in range(1, 31):
     p = ALL[no]; it = p['items'][0]; topic = html.escape(p['topic'])
@@ -119,25 +131,21 @@ for no in range(1, 31):
         cp = ''.join(f'<span class="cap">{c}</span>' for c in caps)
         side = f'<div class="side"><div class="medal">{medal(it["ans"], "real")}</div></div>' if k == 3 else ''
         slides.append(f'<section class="sl t real">{bar(no, title, f"ข้อ {no} · {topic}", f"วิธีคิด {k}/3")}<div class="tbody"><div class="stg"><div class="sti">{body}</div></div>{side}</div><div class="caps">{cp}</div>{FT(n)}</section>')
-    # 5) ลองทำเอง
-    n += 1
-    cards = ''
+    # 5-8) Mock 1 → เฉลย → Mock 2 → เฉลย (ข้อละ 1 สไลด์)
     for j in (1, 2):
-        m = p['items'][j]
-        hint = m['qimg'] or TK.HINT.get(no, ('', ''))[j - 1]
-        cards += f'<div class="mk has-a"><span class="mn">{j}</span><div class="mq" data-fs="21"><div>{bind(m["q"])}</div></div><div class="mh">{hint}</div><div class="ma">ตอบ<span></span></div></div>'
-    slides.append(f'<section class="sl q2 mock">{bar(no, f"ข้อ {no} · ลองทำเอง", topic, "Mock Test")}<div class="mks">{cards}</div>{FT(n)}</section>')
-    # 6) เฉลย Mock
-    n += 1
-    cards = ''
-    for j in (1, 2):
-        m = p['items'][j]
-        st = m['steps'][1:5] if len(m['steps']) > 3 else m['steps']
-        stp = ''.join(f'<div>{s}</div>' for s in st)
+        m = p['items'][j]; n += 1
+        hint = TK.HINT.get(no, ('', ''))[j - 1]
+        qi = m['qimg']; pim = f'<div class="pimg">{qi}</div>' if qi else ''
+        bl = ' below' if qi and ('opt6' in qi or aspect(qi) > 2.4) else ''
+        fs = m['fs'] and int(m['fs'].replace('pt', '')) or fsize(m['q'])
+        hb = f'<div class="hint">{hint}</div>' if hint else ''
+        slides.append(f'<section class="sl q mock">{bar(no, f"ข้อ {no} · Mock Test {j}", topic, "Mock Test " + str(j))}<div class="prob{bl}" data-fs="{fs}" style="--fs:{fs}pt"><div class="ptxt">{bind(m["q"])}</div>{pim}</div><div class="work"><span>วิธีคิด</span></div><div class="ans">{hb}ตอบ<span class="box"></span></div>{FT(n)}</section>')
+        n += 1
+        stp = ''.join(f'<div>{s}</div>' for s in m['steps'])
         vv = TK.MV.get(no, (None, None))[j - 1] or m['aimg']
         vis = f'<div class="mv">{vv}</div>' if vv else ''
-        cards += f'<div class="mk"><span class="mn">{j}</span>{vis}<div class="ms" data-fs="19">{stp}</div><div class="mr"><small>ตอบ</small><b>{m["ans"]}</b></div></div>'
-    slides.append(f'<section class="sl a2 mock">{deco()}{bar(no, f"ข้อ {no} · เฉลย ลองทำเอง", topic, CHECK + "เฉลย Mock")}<div class="mks">{cards}</div>{FT(n)}</section>')
+        wide = ' wide' if vv and '<svg' in vv[:12] and aspect(vv) > 1.7 else ''
+        slides.append(f'<section class="sl a2 mock one">{deco()}{bar(no, f"ข้อ {no} · เฉลย Mock Test {j}", topic, CHECK + "เฉลย Mock " + str(j))}<div class="tbody"><div class="mk{wide}">{vis}<div class="ms" data-fs="22">{stp}</div></div><div class="side"><div class="medal">{medal(m["ans"], "mock")}</div></div></div>{FT(n)}</section>')
 assert n == total, (n, total)
 js = """<script>
 document.fonts.ready.then(()=>{
