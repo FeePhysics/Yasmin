@@ -55,7 +55,8 @@ def item4(a, b, pairs):
     bad = [i for i, (m, n, den) in enumerate(pairs) if F(m, den) != F(a[0], a[1]) or F(n, den) != F(b[0], b[1])]; assert len(bad) == 1; ans = bad[0] + 1
     q = f"ข้อใดเขียนแสดง {fr(*a)} และ {fr(*b)} ในรูปเศษส่วนที่มีตัวส่วนเท่ากัน <b>ไม่</b>ถูกต้อง" + opts([f"{fr(m, den)} และ {fr(n, den)}" for m, n, den in pairs])
     m, n, den = pairs[bad[0]]; k = F(den, a[1])
-    st = [f"ตัวส่วนแต่ละข้อหารด้วย {a[1]} และ {b[1]} ลงตัว แล้วตรวจตัวเศษ", f"{fr(*a)} = {fr(a[0] * den // a[1], den)} แต่ข้อ {C5[bad[0]]} เขียน {fr(m, den)}", f"ไม่ถูกต้อง → ข้อ = {ans}"]
+    wa = F(m, den) != F(*a); wf, wn = (a, m) if wa else (b, n)
+    st = [f"ตัวส่วนแต่ละข้อหารด้วย {a[1]} และ {b[1]} ลงตัว แล้วตรวจตัวเศษ", f"{fr(*wf)} = {fr(wf[0] * den // wf[1], den)} แต่ข้อ {C5[bad[0]]} เขียน {fr(wn, den)}", f"ไม่ถูกต้อง → ข้อ = {ans}"]
     rows = [("ทอนแต่ละข้อ", [f"{C5[i]} {m}/{den} = {ffr(F(m, den)).replace('<', '&lt;') if False else str(F(m, den))} {'✓' if F(m, den) == F(*a) else '✗'} · {n}/{den} = {F(n, den)} {'✓' if F(n, den) == F(*b) else '✗'}" for i, (m, n, den) in enumerate(pairs)])]
     return I(q, st, ans, f"ตรวจ: ทอนเศษส่วนทุกข้อด้วยโปรแกรม ✓", aimg=fg.chips(rows), fs='22pt')
 add(4, "เศษส่วนที่เท่ากัน", "คูณทั้งเศษและส่วนด้วยจำนวนเดียวกัน", "ตรวจทั้งสองเศษส่วนในแต่ละข้อ",
@@ -162,7 +163,7 @@ def item14(total, dry, real=False):
     q = (f"วัดความลึกสระน้ำด้วยแท่งไม้ตรงยาว {mixed(total)} เมตร จุ่มถึงพื้นสระในแนวตั้งฉาก ส่วนที่ไม่เปียกน้ำยาว {mixed(dry)} เมตร ถ้าสระลึก {fr('B', 'C').join(['A', ''])} เมตร (จำนวนคละ และ {fr('B', 'C')} เป็นเศษส่วนอย่างต่ำ) จงหาค่า A + B + C")
     L = math.lcm(F(total).denominator, F(dry).denominator)
     st = [f"ความลึก = ส่วนที่เปียก = {mixed(total)} − {mixed(dry)}", f"ทำส่วนเท่ากัน ({L}): {fr(F(total).numerator * L // F(total).denominator, L)} − {fr(F(dry).numerator * L // F(dry).denominator, L)} = {fr(int(d * L), L)} = {mixed(d)}", f"A + B + C = {A} + {B} + {C} = {A + B + C}"]
-    return I(q, st, A + B + C, f"ตรวจ: {mixed(d)} + {mixed(dry)} = {mixed(total)} ✓", aimg=fg.tape(12, 0, f'ไม้ยาว {dec(total)} ม.', '', None, [fg.BL] * 9 + [fg.YLL] * 3))
+    return I(q, st, A + B + C, f"ตรวจ: {mixed(d)} + {mixed(dry)} = {mixed(total)} ✓", aimg=fg.tape(12, 0, f'ไม้ยาว {total.numerator // total.denominator} {total.numerator % total.denominator}/{total.denominator} ม. (ฟ้า = เปียก · ชมพู = ไม่เปียก)', '', None, [fg.BL] * 9 + [fg.YLL] * 3))
 add(14, "ลบเศษส่วนคละ", "ทำตัวส่วนให้เท่ากันก่อนลบ", "ต้องทอนเป็นเศษส่วนอย่างต่ำก่อนบวก A + B + C", item14(F(67, 12), F(3, 4)), item14(F(19, 4), F(5, 6)), item14(F(46, 9), F(2, 3)))
 P[13]['items'][0]['q'] = f"ในการวัดความลึกของสระน้ำแห่งหนึ่ง โดยใช้แท่งไม้ตรงยาว <span class='nw'>5{fr(7, 12)} เมตร</span> เมื่อจุ่มแท่งไม้นี้ถึงพื้นของสระน้ำในแนวตั้งฉากกับผิวน้ำ พบว่าความยาวของแท่งไม้ส่วนที่ไม่เปียกน้ำยาว <span class='nw'>{fr(3, 4)} เมตร</span> ถ้าสระน้ำนี้มีความลึก ณ จุดที่วัด A{fr('B', 'C')} เมตร โดยที่ A{fr('B', 'C')} เป็นจำนวนคละ และ {fr('B', 'C')} เป็นเศษส่วนอย่างต่ำ จงหาค่าของ A + B + C"
 
@@ -204,7 +205,7 @@ def item18(tot, bj, less, real=False):
     st = [f"ปารีส = {bj} − {less} = {pa}", f"ลอนดอน + ซิดนีย์ = {tot} − {bj} − {pa} = {rest} → คนละ {ld}", f"ปารีส {pa} · ปักกิ่ง {bj} · ลอนดอน {ld} · ซิดนีย์ {ld} → ข้อ = {correct}"]
     if real:
         cities = ['ปารีส', 'ปักกิ่ง', 'ลอนดอน', 'ซิดนีย์']
-        qi = "<div class='opt5'>" + ''.join(f"<div><b>{C5[i]}</b>{fg.barchart(cities, list(c), maxv=24, step=5)}</div>" for i, c in enumerate(cands)) + "</div>"
+        qi = "<div class='opt6'>" + ''.join(f"<div><b>{C5[i]}</b>{fg.minibar(list(c))}</div>" for i, c in enumerate(cands)) + "</div>"
     return I(q, st, correct, "ตรวจ: ผลรวมแต่ละข้อ และเทียบทีละเมือง ✓", qimg=qi if real else '', aimg=fg.barchart(['ปารีส', 'ปักกิ่ง', 'ลอนดอน', 'ซิดนีย์'], [pa, bj, ld, ld], maxv=bj + 3, step=5, ytitle='คน'), fs='20pt')
 add(18, "แผนภูมิแท่ง", "หาจำนวนแต่ละเมืองให้ครบก่อน แล้วค่อยเทียบแผนภูมิ", "อ่านความยาวแท่งให้ตรงช่อง (ช่องละ 2 คน)", item18(74, 21, 4, True), item18(61, 18, 5), item18(80, 24, 6))
 
@@ -233,8 +234,8 @@ def item21(a_top, a_bot, real=False):
     q = ("พับกระดาษรูปสี่เหลี่ยมผืนผ้าแผ่นหนึ่งให้เป็นดังรูป จงหาค่าของ x + y" if real else
          f"พับแถบกระดาษสี่เหลี่ยมผืนผ้าแบบเดียวกับรูปในข้อจริง ได้มุมที่จุดยอดบน {a_top}° และมุมล่างขวา {a_bot}° จงหาค่า x + y")
     p = 180 - a_top - a_bot
-    st = [f"สามเหลี่ยมสีขาว: มุมล่างซ้าย = 180 − {a_top} − {a_bot} = {p}°", f"พับซ้าย: มุมพับสองข้างเท่ากัน → 2x + {p} = 180 → x = {int(xx)}", f"พับขวา: ขอบบนสะท้อนเป็นด้านเอียง → 2y = {a_bot} → y = {int(yy)}", f"x + y = {int(xx)} + {int(yy)} = {int(xx + yy)}"]
-    return I(q, st, int(xx + yy), "ตรวจ: มุมที่พับทับกันต้องเท่ากันเสมอ ✓", qimg=MD('q21'), aimg=fg.fold_strip(a_top, a_bot), note=("ข้อนี้อ่านมุมจากภาพ ควรเทียบกับเฉลยทางการ" if real else ''))
+    st = [f"หา y: มุมตรงข้าม = {a_bot}° → มุมแย้ง {a_bot}° ถูกพับแบ่งครึ่ง → 2y = {a_bot} → y = {int(yy)}", f"หา x: มุมแย้ง = {a_top} + {a_bot} = {a_top + a_bot}° → 2x = {a_top + a_bot} → x = {int(xx)}", f"x + y = {int(xx)} + {int(yy)} = {int(xx + yy)}"]
+    return I(q, st, int(xx + yy), "ตรวจ: มุมที่พับทับกันต้องเท่ากันเสมอ ✓", qimg=MD('q21'), aimg=fg.fold_strip(a_top, a_bot), note=("ตรงกับเฉลยทางการ (x = 60, y = 25)" if real else ''))
 add(21, "มุมจากการพับกระดาษ", "รอยพับแบ่งมุมเป็นสองส่วนเท่ากัน", "ขอบบนกับขอบล่างของกระดาษขนานกัน ใช้มุมแย้งได้", item21(70, 50, True), item21(60, 70), item21(80, 40))
 
 # 22 นับเศษส่วนแท้อย่างต่ำ

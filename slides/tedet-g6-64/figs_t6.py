@@ -64,3 +64,14 @@ def fold_strip(a70, a50):
     b += f'<polygon points="{V[0]},{V[1]} {P[0]},{P[1]} {Q[0]},{Q[1]}" fill="{YLL}" stroke="{K}" stroke-width="2.5"/>'
     b += T(V[0], V[1] + 34, f'{a70}°', 16) + T(P[0] + 22, P[1] - 10, f'{180 - a70 - a50}°', 16, fill=RED) + T(Q[0] - 22, Q[1] - 10, f'{a50}°', 16, fill=RED)
     return svg(W, H, b)
+
+def minibar(vals, names=('ปารีส', 'ปักกิ่ง', 'ลอนดอน', 'ซิดนีย์'), maxv=24):
+    """แผนภูมิแท่งแนวตั้งขนาดเล็ก ตัวอักษรใหญ่ (สำหรับตัวเลือกในโจทย์)"""
+    W, H = 276, 268; x0, y0, y1 = 36, 34, 214; Y = lambda v: y1 - v / maxv * (y1 - y0)
+    b = ''
+    for v in range(0, maxv + 1, 5): b += L(x0, Y(v), W - 4, Y(v), '#ddd', 1.5) + T(x0 - 5, Y(v) + 6, v, 16, 'end', '#555')
+    b += L(x0, y1, W - 4, y1, K, 2.5) + L(x0, y0 - 8, x0, y1, K, 2.5)
+    for i, (n, v) in enumerate(zip(names, vals)):
+        x = x0 + 8 + i * 58
+        b += R(x, Y(v), 44, y1 - Y(v), GRN, 2.5, OL) + T(x + 22, Y(v) - 6, v, 26, fill=OL) + T(x + 22, y1 + 22 + (i % 2) * 24, n, 20)
+    return svg(W, H + 20, b)
