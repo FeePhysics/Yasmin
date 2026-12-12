@@ -18,7 +18,7 @@ body{margin:0;font-family:Looped,sans-serif;font-size:12.5pt;color:#1b1b1b;backg
 .page .ft small{display:block;font-size:7.5pt;color:#777;letter-spacing:.4mm;font-weight:400}
 .title{text-align:center;margin-bottom:3mm;line-height:1.45}
 .title img{height:17mm}
-.title h1{font-size:14pt;margin:1mm 0 0;font-weight:700}
+.title h1{font-size:17pt;margin:1mm 0 0;font-weight:700}
 .title h2{font-size:13pt;margin:0;font-weight:600}
 .title .set{display:inline-block;margin-top:1.5mm;background:#222;color:#fff;border-radius:5mm;padding:.3mm 6mm;font-weight:700;font-size:11.5pt}
 .who{display:flex;border:.35mm solid #222;border-radius:1.5mm;margin:0 0 3mm;overflow:hidden}
@@ -142,7 +142,7 @@ def build(j, N=30, pages=('sheet', 'key'), out=None):
         else:
             body = q + (f'<div class="fig">{fig}</div>' if fig else '')
         qs += f'<div class="q" data-n="{n}"><div class="n">{n}</div><div class="b">{body}</div></div>'
-    title = f'''<div class="title"><img src="assets/logo.png"><h1>แบบทดสอบเสมือนจริง แนวการประเมิน TEDET ประจำปี 2564</h1>
+    title = f'''<div class="title"><h1>ข้อสอบเสมือนเพื่อทดสอบความเข้าใจ</h1>
 <h2>วิชาคณิตศาสตร์ ชั้นประถมศึกษาปีที่ 5</h2><div class="set">ข้อสอบเสมือน ชุดที่ {j}</div></div>
 <div class="who"><div>ชื่อ-นามสกุล</div><div>โรงเรียน</div></div>'''
     note = f'''<div class="note"><b>คำชี้แจง</b><ol>
