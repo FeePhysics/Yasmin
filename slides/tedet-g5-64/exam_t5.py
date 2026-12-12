@@ -23,6 +23,7 @@ body{margin:0;font-family:THSarabun,sans-serif;font-size:12.5pt;color:#1b1b1b;ba
 .title{text-align:center;margin-bottom:3mm;line-height:1.45}
 .title img{height:17mm}
 .title h1{font-size:17pt;margin:1mm 0 0;font-weight:700}
+.title .msg{display:inline-block;margin:1mm 0 1.5mm;padding:.6mm 5mm;border:.3mm dashed #555;border-radius:4mm;font-size:12pt;color:#333}
 .title h2{font-size:13pt;margin:0;font-weight:600}
 .title .set{display:inline-block;margin-top:1.5mm;background:#222;color:#fff;border-radius:5mm;padding:.3mm 6mm;font-weight:700;font-size:11.5pt}
 .who{display:flex;border:.35mm solid #222;border-radius:1.5mm;margin:0 0 3mm;overflow:hidden}
@@ -128,7 +129,7 @@ def fig10(sq, W, h):
     b += ''.join(f'<line x1="{x}" y1="{yd - 6}" x2="{x}" y2="{yd + 6}" stroke="{K}" stroke-width="1.8"/>' for x in (x0, x0 + W * u))
     b += T(x0 + W * u / 2, yd + 32, f'{W} ซม.')
     w = x0 + W * u + 20
-    return f'<svg style="width:{min(70, w / 4.6):.0f}mm" viewBox="-20 0 {w + 20} {yd + 44}" xmlns="http://www.w3.org/2000/svg">{b}</svg>'
+    return f'<svg style="width:{min(72, (w + 50) / 5.2):.0f}mm" viewBox="-50 0 {w + 50} {yd + 44}" xmlns="http://www.w3.org/2000/svg">{b}</svg>'
 
 def is_mc(it): return "class='opts'" in it['q']
 
@@ -148,7 +149,7 @@ def build(j, N=30, pages=('sheet', 'key'), out=None):
         else:
             body = q + (f'<div class="fig">{fig}</div>' if fig else '')
         qs += f'<div class="q" data-n="{n}"><div class="n">{n}</div><div class="b">{body}</div></div>'
-    title = f'''<div class="title"><h1>ข้อสอบเสมือนเพื่อทดสอบความเข้าใจ</h1>
+    title = f'''<div class="title"><h1>ข้อสอบเสมือนเพื่อทดสอบความเข้าใจ</h1><div class="msg">✏️ ข้อสอบชุดนี้ให้หนู ๆ ทำเองไม่ถามผู้ปกครอง เพื่อทบทวนความเข้าใจน๊า</div>
 <h2>วิชาคณิตศาสตร์ ชั้นประถมศึกษาปีที่ 5</h2><div class="set">ข้อสอบเสมือน ชุดที่ {j}</div></div>
 <div class="who"><div>ชื่อ-นามสกุล</div><div>โรงเรียน</div></div>'''
     note = f'''<div class="note"><b>คำชี้แจง</b><ol>
@@ -174,12 +175,13 @@ document.fonts.ready.then(()=>{
  pool.querySelectorAll('.math,table.tb,table.mt').forEach(el=>{const pw=el.parentElement.clientWidth,w=el.getBoundingClientRect().width;if(w>pw)el.style.zoom=(pw/w*0.97).toFixed(3);});
  newPage(true);
  const over=c=>c.scrollHeight>c.clientHeight+1;
- [...pool.querySelectorAll('.q')].forEach(q=>{
-   q.style.minHeight=Math.max(MINH,0)+'px';
-   for(;;){const c=cols[ci];c.appendChild(q);if(!over(c)||c.children.length===1)break;
-     q.remove();if(ci===0)ci=1;else newPage(false);}
- });
- {const c1=cols[0],c2=cols[1];if(!c2.children.length&&c1.children.length>1){const qs=[...c1.children];qs.slice(Math.ceil(qs.length/2)).forEach(q=>c2.appendChild(q));}}
+ // หน้าละ 5 ข้อ: หน้าแรก (มีคำชี้แจง) ซ้าย 2 ขวา 3 · หน้าถัดไป ซ้าย 3 ขวา 2
+ const QS=[...pool.querySelectorAll('.q')];let bad=[];
+ for(let k=0;k<QS.length;k+=5){if(k)newPage(false);const g=QS.slice(k,k+5),sp=k?3:2;
+   const tries=k?[3,2,4,1]:[2,1,3];let ok=false;
+   for(const t of tries){g.forEach((q,i)=>cols[i<t?0:1].appendChild(q));if(!cols.some(over)){ok=true;break;}}
+   if(!ok){g.forEach((q,i)=>cols[i<sp?0:1].appendChild(q));bad.push(pg);}}
+ document.body.dataset.over=bad.join(',');
  document.querySelectorAll('.col').forEach(c=>c.querySelectorAll('.q').forEach(q=>q.classList.add('grow')));
  JSON.parse(T.dataset.pages).forEach(id=>{pg++;const p=document.createElement('div');p.className='page';
    p.innerHTML=`<div class="hd"><span>วิชาคณิตศาสตร์ ประถมศึกษาปีที่ 5</span><span>ข้อสอบเสมือน ชุดที่ ${T.dataset.set}</span></div><div class="frame">${document.getElementById(id).innerHTML}</div><div class="ft">${pg}<small>Math by T'Yasmin</small></div>`;
