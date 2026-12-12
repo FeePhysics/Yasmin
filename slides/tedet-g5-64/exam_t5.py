@@ -105,6 +105,25 @@ def fig30(cols):
     pb, pw, ph = mock_t5.tpieces()
     return g + f'<div style="margin-top:2mm">{fg.svg(pw, ph, pb).replace("class=\"img\"", "style=\"width:40mm\"")}</div>'
 
+def fig10(sq, W, h):
+    # สี่เหลี่ยมจัตุรัส + ผืนผ้า วาดใหม่ให้ตัวเลขใหญ่ อ่านง่าย ไม่ทับเส้น
+    u = 15; x0, yb = 70, 30 + h * u; K = '#222'
+    b = f'<rect x="{x0}" y="{yb - sq * u}" width="{sq * u}" height="{sq * u}" fill="#fff" stroke="{K}" stroke-width="3"/>'
+    b += f'<rect x="{x0 + sq * u}" y="{yb - h * u}" width="{(W - sq) * u}" height="{h * u}" fill="#fff" stroke="{K}" stroke-width="3"/>'
+    T = lambda x, y, t, a='middle': f'<text x="{x}" y="{y}" font-size="24" font-weight="700" text-anchor="{a}" fill="{K}">{t}</text>'
+    # ด้านของจัตุรัส (ซ้าย)
+    xl = x0 - 14
+    b += f'<line x1="{xl}" y1="{yb - sq * u}" x2="{xl}" y2="{yb}" stroke="{K}" stroke-width="1.8"/>'
+    b += ''.join(f'<line x1="{xl - 6}" y1="{y}" x2="{xl + 6}" y2="{y}" stroke="{K}" stroke-width="1.8"/>' for y in (yb - sq * u, yb))
+    b += T(xl - 10, yb - sq * u / 2 + 8, f'{sq} ซม.', 'end')
+    # ความกว้างรวม (ล่าง)
+    yd = yb + 18
+    b += f'<line x1="{x0}" y1="{yd}" x2="{x0 + W * u}" y2="{yd}" stroke="{K}" stroke-width="1.8"/>'
+    b += ''.join(f'<line x1="{x}" y1="{yd - 6}" x2="{x}" y2="{yd + 6}" stroke="{K}" stroke-width="1.8"/>' for x in (x0, x0 + W * u))
+    b += T(x0 + W * u / 2, yd + 32, f'{W} ซม.')
+    w = x0 + W * u + 20
+    return f'<svg style="width:{min(70, w / 4.6):.0f}mm" viewBox="-20 0 {w + 20} {yd + 44}" xmlns="http://www.w3.org/2000/svg">{b}</svg>'
+
 def is_mc(it): return "class='opts'" in it['q']
 
 def ans_txt(it):
@@ -116,7 +135,7 @@ def build(j, N=30, pages=('sheet', 'key'), out=None):
     qs = ''
     for n, it in enumerate(items, 1):
         q = numfmt(one_line_math(fix_opts(it['q'])))
-        fig = fig30(7 if j == 1 else 10) if n == 30 else size_fig(it['qimg'])
+        fig = fig30(7 if j == 1 else 10) if n == 30 else fig10(*((8, 14, 9) if j == 1 else (10, 17, 11))) if n == 10 else size_fig(it['qimg'])
         # ข้อที่ตัวเลือกอยู่ท้ายโจทย์ ให้รูปอยู่ก่อนตัวเลือก
         if fig and "<ul class='opts" in q:
             i = q.index("<ul class='opts"); body = q[:i] + f'<div class="fig">{fig}</div>' + q[i:]
