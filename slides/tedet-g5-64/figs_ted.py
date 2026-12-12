@@ -167,7 +167,7 @@ def mult_table(rows, width):
     out = "<table class='mt'>"
     for r in rows:
         cells = list(r.rjust(width))
-        out += '<tr>' + ''.join(f"<td class='{'fill' if ch.islower() or ch == '#' else ''}'>{ch.upper() if ch != ' ' else ''}</td>" for ch in cells) + '</tr>'
+        out += '<tr>' + ''.join(f"<td class='{'fill' if ch.islower() or ch == '#' else ''}'>{(str(ord(ch) - 97) if 'a' <= ch <= 'j' else ch.upper()) if ch != ' ' else ''}</td>" for ch in cells) + '</tr>'
     return out + '</table>'
 
 def staircase(n, s_lab=''):
