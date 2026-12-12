@@ -9,11 +9,11 @@ FONT = ("@font-face{font-family:THSarabun;font-weight:400;src:url(ff/THSarabunNe
         "@font-face{font-family:THSarabun;font-weight:600 700;src:url(ff/THSarabunNew_bold-webfont.woff)}"
         # ตัวเลขในรูปประกอบใช้ Noto Sans Thai Looped (ตัวใหญ่ อ่านชัดในขนาดเล็ก)
         + ''.join(f"@font-face{{font-family:Looped;font-weight:{w};src:url(ff/noto-sans-thai-looped-{s}-{w}-normal.woff2)}}" for w in (400, 600, 700) for s in ('thai', 'latin')))
-FS = 1.16
+FS = 1.04
 CSS = FONT + """
 @page{size:210mm 297mm;margin:0}
 *{box-sizing:border-box}
-body{margin:0;font-family:THSarabun,sans-serif;font-size:12.5pt;color:#1b1b1b;background:#fff;line-height:1.6;font-variant-numeric:tabular-nums lining-nums}
+body{margin:0;font-family:THSarabun,sans-serif;font-size:12.5pt;color:#1b1b1b;background:#fff;line-height:1.55;font-variant-numeric:tabular-nums lining-nums}
 #pool{position:absolute;left:-9999px;top:0;width:80mm}
 .page{width:210mm;height:297mm;position:relative;page-break-after:always;overflow:hidden}
 .page .hd{position:absolute;left:12mm;right:12mm;top:4.5mm;font-size:9pt;color:#444;display:flex;justify-content:space-between}
