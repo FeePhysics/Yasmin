@@ -4,12 +4,16 @@ import re, sys, json
 import mock_t5  # noqa: F401  (ใส่รูปประกอบให้ข้อเสมือนใน data_ted.P)
 import data_ted as D
 
-FONT = ''.join(f"@font-face{{font-family:Looped;font-weight:{w};src:url(ff/noto-sans-thai-looped-{s}-{w}-normal.woff2);{r}}}"
-               for w in (400, 600, 700) for s, r in (('thai', 'unicode-range:U+0E01-0E5B,U+200B-200D,U+25CC'), ('latin', '')))
+# ฟอนต์ TH Sarabun New (ฟอนต์แห่งชาติ SIPA) — ตัวเล็กกว่าฟอนต์ทั่วไป จึงขยายทุกขนาด × FS
+FONT = ("@font-face{font-family:THSarabun;font-weight:400;src:url(ff/THSarabunNew-webfont.woff)}"
+        "@font-face{font-family:THSarabun;font-weight:600 700;src:url(ff/THSarabunNew_bold-webfont.woff)}"
+        # ตัวเลขในรูปประกอบใช้ Noto Sans Thai Looped (ตัวใหญ่ อ่านชัดในขนาดเล็ก)
+        + ''.join(f"@font-face{{font-family:Looped;font-weight:{w};src:url(ff/noto-sans-thai-looped-{s}-{w}-normal.woff2)}}" for w in (400, 600, 700) for s in ('thai', 'latin')))
+FS = 1.16
 CSS = FONT + """
 @page{size:210mm 297mm;margin:0}
 *{box-sizing:border-box}
-body{margin:0;font-family:Looped,sans-serif;font-size:12.5pt;color:#1b1b1b;background:#fff;line-height:1.7;font-variant-numeric:tabular-nums lining-nums}
+body{margin:0;font-family:THSarabun,sans-serif;font-size:12.5pt;color:#1b1b1b;background:#fff;line-height:1.6;font-variant-numeric:tabular-nums lining-nums}
 #pool{position:absolute;left:-9999px;top:0;width:80mm}
 .page{width:210mm;height:297mm;position:relative;page-break-after:always;overflow:hidden}
 .page .hd{position:absolute;left:12mm;right:12mm;top:4.5mm;font-size:9pt;color:#444;display:flex;justify-content:space-between}
@@ -35,12 +39,12 @@ body{margin:0;font-family:Looped,sans-serif;font-size:12.5pt;color:#1b1b1b;backg
 .q .b{flex:1;min-width:0}
 .num{font-weight:600;white-space:nowrap}
 .q .fig{text-align:center;margin:2.5mm 0 1.5mm}
-.q .fig svg text{font-family:Looped,sans-serif !important;font-weight:600}
+.q .fig svg text{font-family:THSarabun,sans-serif !important;font-weight:600}
 .q .fig svg,.q .fig img{filter:grayscale(1) contrast(1.05);max-width:100%;height:auto}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;font-size:.92em;margin:0 .8mm}
 .fr i{font-style:normal;padding:0 .9mm;font-weight:600}.fr i:first-child{border-bottom:.35mm solid #1b1b1b;padding-bottom:.2mm}
 .nw,.math.one{white-space:nowrap}
-.math{display:table;margin:2.5mm auto;border:.35mm solid #222;border-radius:3mm;padding:1.6mm 6mm;text-align:center;font-size:13.5pt;word-spacing:.6mm;background:#f5f5f5}
+.math{display:table;margin:2.5mm auto;border:.35mm solid #222;border-radius:3mm;padding:1.2mm 3mm;text-align:center;font-size:13pt;word-spacing:.6mm;background:#f5f5f5}
 table.tb{border-collapse:collapse;margin:2.5mm auto;font-size:11pt;line-height:1.35}
 table.tb th,table.tb td{border:.3mm solid #222;padding:1mm 1.2mm;text-align:center;font-weight:400}
 table.tb th{background:#e8e8e8;font-weight:600}
@@ -48,7 +52,7 @@ table.mt{border-collapse:separate;border-spacing:1.3mm;margin:2.5mm auto;font-si
 table.mt td{width:7mm;height:7.5mm;text-align:center;padding:0;font-weight:600}
 table.mt td.fill{border:.4mm solid #222;border-radius:1mm;font-size:0}
 ul.opts{list-style:none;padding:0;margin:2mm 0 0;display:grid;gap:1.5mm 3mm}
-ul.opts li{display:flex;align-items:center;gap:1.5mm;line-height:1.45}
+ul.opts li{display:flex;align-items:flex-start;gap:1.5mm;line-height:1.45}
 ul.opts li .c{flex:0 0 auto;font-size:14pt;line-height:1}
 ul.opts.c1{grid-template-columns:1fr}ul.opts.c2{grid-template-columns:1fr 1fr}ul.opts.c3{grid-template-columns:repeat(3,1fr)}
 /* กระดาษคำตอบ / เฉลย */
@@ -62,6 +66,8 @@ ul.opts.c1{grid-template-columns:1fr}ul.opts.c2{grid-template-columns:1fr 1fr}ul
 .row .a{font-weight:700;font-size:15pt;min-width:12mm}
 .row .s{font-size:9.5pt;color:#444}
 """
+
+CSS = re.sub(r"font-size:([\d.]+)pt", lambda m: f"font-size:{float(m.group(1)) * FS:.1f}pt", CSS)
 
 CIRC = '①②③④⑤'
 
