@@ -1,6 +1,6 @@
 # ข้อสอบเสมือน TEDET ป.5 2564 — จัดหน้าแบบกระดาษข้อสอบจริง (A4 แนวตั้ง 2 คอลัมน์)
 # ชุดที่ 1 = Mock Test 1 ของทุกข้อ · ชุดที่ 2 = Mock Test 2 · หน้าท้าย: กระดาษคำตอบ + เฉลย
-import re, sys
+import re, sys, json
 import mock_t5  # noqa: F401  (ใส่รูปประกอบให้ข้อเสมือนใน data_ted.P)
 import data_ted as D
 
@@ -111,8 +111,8 @@ def ans_txt(it):
     a = str(it['ans'])
     return CIRC[int(a) - 1] if is_mc(it) and a.isdigit() and 1 <= int(a) <= 5 else a
 
-def build(j):
-    items = [D.P[n]['items'][j] for n in range(30)]
+def build(j, N=30, pages=('sheet', 'key'), out=None):
+    items = [D.P[n]['items'][j] for n in range(N)]
     qs = ''
     for n, it in enumerate(items, 1):
         q = numfmt(one_line_math(fix_opts(it['q'])))
@@ -126,18 +126,18 @@ def build(j):
     title = f'''<div class="title"><img src="assets/logo.png"><h1>แบบทดสอบเสมือนจริง แนวการประเมิน TEDET ประจำปี 2564</h1>
 <h2>วิชาคณิตศาสตร์ ชั้นประถมศึกษาปีที่ 5</h2><div class="set">ข้อสอบเสมือน ชุดที่ {j}</div></div>
 <div class="who"><div>ชื่อ-นามสกุล</div><div>โรงเรียน</div></div>'''
-    note = '''<div class="note"><b>คำชี้แจง</b><ol>
-<li>ข้อสอบคณิตศาสตร์ มีทั้งหมด 30 ข้อ</li>
+    note = f'''<div class="note"><b>คำชี้แจง</b><ol>
+<li>ข้อสอบคณิตศาสตร์ มีทั้งหมด {N} ข้อ</li>
 <li>กรณีที่ข้อสอบเป็นแบบมีตัวเลือก ให้ตอบหมายเลขข้อที่ถูกต้องที่สุดเพียงข้อเดียว</li>
 <li>กรณีที่ข้อสอบต้องคำนวณหาคำตอบ คำตอบที่ได้จะเป็นจำนวนที่ไม่เกิน 3 หลักเท่านั้น คือ หลักหน่วย หลักสิบ และหลักร้อย</li>
-<li>เวลาในการทำข้อสอบคณิตศาสตร์ 90 นาที</li></ol></div>'''
+<li>เวลาในการทำข้อสอบคณิตศาสตร์ {N * 3} นาที</li></ol></div>'''
     def rows(f):
         return ''.join(f(n, it) for n, it in enumerate(items, 1))
     sheet_row = lambda n, it: (f'<div class="row"><span class="k">{n}</span>' +
         (f'<span class="mc">{"".join(CIRC)}</span>' if is_mc(it) else '<span class="bx"></span>') + '</div>')
     key_row = lambda n, it: f'<div class="row"><span class="k">{n}</span><span class="a">{ans_txt(it)}</span><span class="s">{D.P[n-1]["topic"] if "topic" in D.P[n-1] else ""}</span></div>'
-    sheet = f'<div class="sheet"><h3>กระดาษคำตอบ · ข้อสอบเสมือน ชุดที่ {j}</h3><div class="who"><div>ชื่อ-นามสกุล</div><div>โรงเรียน</div></div><div class="grid">{rows(sheet_row)}</div></div>'
-    key = f'<div class="sheet"><h3>เฉลย · ข้อสอบเสมือน ชุดที่ {j}</h3><div class="grid">{rows(key_row)}</div></div>'
+    sheet = f'<div class="sheet"><h3>กระดาษคำตอบ · ข้อสอบเสมือน ชุดที่ {j}</h3><div class="who"><div>ชื่อ-นามสกุล</div><div>โรงเรียน</div></div><div class="grid" style="grid-template-rows:repeat({(N + 1) // 2},1fr)">{rows(sheet_row)}</div></div>'
+    key = f'<div class="sheet"><h3>เฉลย · ข้อสอบเสมือน ชุดที่ {j}</h3><div class="grid" style="grid-template-rows:repeat({(N + 1) // 2},1fr)">{rows(key_row)}</div></div>'
     js = """<script>
 document.fonts.ready.then(()=>{
  const pool=document.getElementById('pool'),T=document.getElementById('tpl');let pg=0,cols=[],ci=0;
@@ -156,18 +156,19 @@ document.fonts.ready.then(()=>{
  });
  {const c1=cols[0],c2=cols[1];if(!c2.children.length&&c1.children.length>1){const qs=[...c1.children];qs.slice(Math.ceil(qs.length/2)).forEach(q=>c2.appendChild(q));}}
  document.querySelectorAll('.col').forEach(c=>c.querySelectorAll('.q').forEach(q=>q.classList.add('grow')));
- ['sheet','key'].forEach(id=>{pg++;const p=document.createElement('div');p.className='page';
+ JSON.parse(T.dataset.pages).forEach(id=>{pg++;const p=document.createElement('div');p.className='page';
    p.innerHTML=`<div class="hd"><span>วิชาคณิตศาสตร์ ประถมศึกษาปีที่ 5</span><span>ข้อสอบเสมือน ชุดที่ ${T.dataset.set}</span></div><div class="frame">${document.getElementById(id).innerHTML}</div><div class="ft">${pg}<small>Math by T'Yasmin</small></div>`;
    document.body.insertBefore(p,pool);});
  pool.remove();document.body.dataset.pages=pg;document.body.dataset.done=1;});
 </script>"""
     esc = lambda s: s.replace('&', '&amp;').replace('"', '&quot;')
     html = (f'<!doctype html><meta charset=utf-8><title>ข้อสอบเสมือน TEDET ป.5 2564 ชุดที่ {j}</title><style>{CSS}</style><body>'
-            f'<div id="tpl" data-set="{j}" data-title="{esc(title)}" data-note="{esc(note)}"></div>'
+            f'<div id="tpl" data-pages="{esc(json.dumps(list(pages)))}" data-set="{j}" data-title="{esc(title)}" data-note="{esc(note)}"></div>'
             f'<template id="sheet">{sheet}</template><template id="key">{key}</template>'
             f'<div id="pool">{qs}</div>{js}</body>')
-    open(f'exam_t5_{j}.html', 'w').write(html)
+    open(out or f'exam_t5_{j}.html', 'w').write(html)
 
 for j in (1, 2):
     build(j)
+build(1, 15, ('sheet',), 'exam_t5_1_15.html')
 print('ok')
