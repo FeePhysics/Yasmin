@@ -44,9 +44,9 @@ def check(Q):
             if sd.endswith(q['L']): return int(sd[:-1])*x
             return int(sd)
         assert ev(q['lhs'])==ev(q['rhs']) and x>0
-av=set();S1=gen(1501,av);S2=gen(1502,av);check(S1);check(S2)
+av=set();S1=gen(1501,av);S2=gen(1502,av);S3=gen(1503,av);check(S1);check(S2);check(S3)
 sh=lambda sd:f'{sd[1]}/{sd[2]}' if isinstance(sd,tuple) else sd
-for n,S in ((1,S1),(2,S2)):
+for n,S in ((1,S1),(2,S2),(3,S3)):
     for i,q in enumerate(S): print(n,i+1,sh(q['lhs']),'=',sh(q['rhs']),'|',q['st'],'=',q['ans'])
 def side_html(sd):
     if isinstance(sd,tuple):
@@ -76,4 +76,4 @@ def it1(Q,i,key):
     return f'<div class="o1 c{(i//10)%3}"><span class="n">{i+1}</span><span class="eq">{side_html(q["lhs"])}&nbsp;=&nbsp;{side_html(q["rhs"])}</span>{st}<span class="ab">{q["L"]} =<span class="bl">{q["ans"] if key else ""}</span></span></div>'
 def pg1(Q,setno,key):
     return f'<div class="pg{" k" if key else ""}"><img class="wm" src="logo.png">{header("เฉลย ชุดที่ "+str(setno) if key else "ชุดที่ "+str(setno),setno)}{"" if key else info}<div class="sec"><span class="p">ข้อ 1–40</span><span class="h">{"คูณ ย้ายไปเป็น หาร · หาร ย้ายไปเป็น คูณ" if key else "เรียงลงมาตามคอลัมน์ · ทดเลขในกระดาษทด"}</span></div><div class="c20">{"".join(it1(Q,i,key) for i in range(40))}</div>{ns["footer"](None)}</div>'
-open('l15.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css}</style>'+pg1(S1,1,False)+pg1(S2,2,False)+pg1(S1,1,True)+pg1(S2,2,True))
+open('l15.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css}</style>'+pg1(S1,1,False)+pg1(S2,2,False)+pg1(S3,3,False)+pg1(S1,1,True)+pg1(S2,2,True)+pg1(S3,3,True))
