@@ -21,21 +21,22 @@ def pick(form,cr,vr,mult=1,ansmult=1):
         key=(c,v)
         if key in seen or c==v: continue
         seen.add(key);return c,v
-plan=[]
 alt=lambda i:'nV' if i%3!=2 else 'b_nV'
-for i in range(10): plan.append((alt(i),(2,9),(2,12),1,1))            # times tables
-for i in range(10): plan.append((alt(i+1),(2,9),(11,40),1,1))         # 2-digit answers
-for i in range(10): plan.append((alt(i+2),(2,9),(3,30),10,1))         # zeros e.g. 720/Q = 30
-for i in range(10): plan.append((alt(i),(11,25),(11,40),1,1))         # 2-digit quotient
-for k,(form,cr,vr,m,am) in enumerate(plan):
+used=set()
+def mk(k,form,qr,nr,zero=False):
     L=LET[k%len(LET)]
-    if form in('nV','b_nV'):
-        q,v=pick(form,cr,vr,m,am)   # quotient b=q, answer v -> numerator = q*v
-        add(form,L,q*v,q)
-    elif form in('aV','b_aV'):
-        a,v=pick(form,cr,vr,m,am); add(form,L,a,a*v)
-    else:
-        a,b=pick(form,cr,vr,m,am); add(form,L,a,b)
+    while True:
+        q=rnd.randint(*qr)
+        if zero and rnd.random()<.5: q*=10
+        lo=-(-nr[0]//q); hi=nr[1]//q
+        if hi<lo or hi<2: continue
+        v=rnd.randint(max(lo,2),hi); n=q*v
+        if q==v or (n,q) in used or v in(1,) or q in(1,10): continue
+        used.add((n,q)); add(form,L,n,q); return
+for i in range(10): mk(i,alt(i),(2,9),(10,99))
+for i in range(10): mk(10+i,alt(i+1),(2,9),(100,999))
+for i in range(10): mk(20+i,alt(i+2),(2,9),(1000,9999),zero=True)
+for i in range(10): mk(30+i,alt(i),(11,29),(100,999) if i%2==0 else (1000,9999))
 # verify
 from fractions import Fraction as F
 for i,q in enumerate(Q):
@@ -63,7 +64,7 @@ css=g['css']+'''
 .k .o1 .ab .bl{width:17mm}
 '''
 def header(right):
-    return f'<div class="bar"><span></span><div class="ttl"><span class="main"><b>6</b>การแก้สมการโดยวิธีย้ายข้าง (คูณ, หาร)</span><span class="lev">(คณิตศาสตร์ ป.4 · ตัวแปรเป็นตัวส่วน · 40 ข้อ)</span></div><span class="pill">{right}</span></div>'
+    return f'<div class="bar"><span></span><div class="ttl"><span class="main"><b>6</b>การแก้สมการโดยวิธีย้ายข้าง (คูณ, หาร)</span><span class="lev">(คณิตศาสตร์ ป.4 · ตัวแปรเป็นตัวส่วน · หลักสิบ–พัน · 40 ข้อ)</span></div><span class="pill">{right}</span></div>'
 info='<div class="info"><span>ชื่อ - นามสกุล</span><span class="fill" style="flex:1"></span><span>ชั้น</span><span class="fill" style="width:16mm"></span><span>เลขที่</span><span class="fill" style="width:14mm"></span><span>วันที่</span><span class="fill" style="width:22mm"></span><span>คะแนน</span><span class="fill" style="width:14mm"></span><span>/ 40</span></div><div class="cmd"><b>คำสั่ง</b>หาค่าของตัวแปรในแต่ละสมการ <i>(ย้ายข้าง: คูณ ↔ หาร)</i></div>'
 def it1(i,key):
     q=Q[i]
