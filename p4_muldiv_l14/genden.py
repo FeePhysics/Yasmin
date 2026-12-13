@@ -37,6 +37,19 @@ for i in range(10): mk(i,alt(i),(2,9),(10,99))
 for i in range(10): mk(10+i,alt(i+1),(2,9),(100,999))
 for i in range(10): mk(20+i,alt(i+2),(2,9),(1000,9999),zero=True)
 for i in range(10): mk(30+i,alt(i),(11,29),(100,999) if i%2==0 else (1000,9999))
+# replace single-digit divisors in 21-30 with 2-digit divisors (keep others unchanged)
+r2=random.Random(2121)
+for k in range(20,30):
+    q=Q[k]
+    if q['b']>=10: continue
+    while True:
+        d=r2.randint(11,39)
+        if d%10==0: continue
+        v=r2.randint(-(-1000//d),9999//d); n=d*v
+        if (n,d) in used or v<20: continue
+        used.add((n,d));break
+    del Q[k]; Q.insert(k,None)
+    tmp=len(Q); add(q['form'],q['L'],n,d); Q[k]=Q.pop()
 # verify
 from fractions import Fraction as F
 for i,q in enumerate(Q):
