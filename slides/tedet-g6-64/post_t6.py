@@ -156,7 +156,7 @@ Q = []
 def add(src, topic, q, ans, fig='', mc=False): Q.append(dict(src=src, topic=topic, q=q, ans=ans, fig=fig, mc=mc))
 
 # 1 ← ข้อ 8 ร้อยละจากตาราง
-fb, bd, no = 312, 165, 3; tot = fb + bd + no; assert fb * 100 % tot == 0
+fb, bd, no = 260, 136, 4; tot = fb + bd + no; assert tot == 400 and fb * 100 % tot == 0
 add(8, 'ร้อยละจากตาราง', f"ตารางแสดงผลการสำรวจกีฬาที่นักเรียนชั้น ป.6 ชอบมากที่สุด<table class='tb'><tr><th>กีฬา</th><th>จำนวนนักเรียน (คน)</th></tr><tr><td>ฟุตบอล</td><td>{fb}</td></tr><tr><td>แบดมินตัน</td><td>{bd}</td></tr></table>ถ้ามีนักเรียนที่ไม่ได้ตอบแบบสำรวจ {no} คน จงหาว่านักเรียนที่ชอบฟุตบอลคิดเป็นกี่เปอร์เซ็นต์ของนักเรียนทั้งหมด", fb * 100 // tot)
 # 2 ← ข้อ 3 ระยะห่างระหว่างเส้นขนาน
 assert 8 ** 2 + 15 ** 2 == 17 ** 2 and 5 + 10 + 8 == 23
