@@ -196,13 +196,17 @@ add(7, 'ปริมาตร (แทนที่น้ำ)', "ตู้ปล�
 wd, hh, per = 3, 5, 22; ln_ = per // 2 - wd
 add(5, 'ปริมาตรทรงสี่เหลี่ยมมุมฉาก', f"กล่องของขวัญทรงสี่เหลี่ยมมุมฉาก มีฐานเป็นส่วนที่แรเงา ดังรูป ถ้าความยาวรอบรูปของฐานเป็น {per} เซนติเมตร จงหาว่ากล่องของขวัญใบนี้มีปริมาตรกี่ลูกบาศก์เซนติเมตร", wd * ln_ * hh, fig_cuboid(wd, ln_, hh))
 
-assert sorted(q['src'] for q in Q) == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14]
+# 14 ← ข้อ 16 การหารเหลือเศษ
+cand = [n for n in range(51, 101) if n % 7 == 4 and n % 9 == 2]; assert cand == [74]
+add(16, 'การหารเหลือเศษ', "แม่ค้ามีส้มเขียวหวานมากกว่า 50 ผล แต่ไม่เกิน 100 ผล ถ้าแบ่งใส่ถุง ถุงละ 7 ผล จะเหลือ 4 ผล แต่ถ้าแบ่งใส่ถุง ถุงละ 9 ผล จะเหลือ 2 ผล จงหาว่าแม่ค้ามีส้มเขียวหวานทั้งหมดกี่ผล", cand[0])
+
+assert sorted(q['src'] for q in Q) == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 16]
 assert all(q['mc'] or 0 < q['ans'] < 1000 for q in Q)
-EXPECT = [65, 15, 20, 2, 64, 15, 700, 17, 26, 4, 53, 900, 120]
+EXPECT = [65, 15, 20, 2, 64, 15, 700, 17, 26, 4, 53, 900, 120, 74]
 assert [q['ans'] for q in Q] == EXPECT, [q['ans'] for q in Q]
 
 # ---------------- จัดหน้า ----------------
-GRADE = 'ประถมศึกษาปีที่ 6'; SET = 'ทดสอบหลังติว ชุดที่ 1'; N = len(Q); MIN = 40
+GRADE = 'ประถมศึกษาปีที่ 6'; SET = 'ทดสอบหลังติว ชุดที่ 1'; N = len(Q); MIN = 45
 
 def render(pages, out, title_sheet=True):
     qs = ''
@@ -243,7 +247,7 @@ document.fonts.ready.then(()=>{
  newPage(true);
  const over=c=>c.scrollHeight>c.clientHeight+1;
  const QS=[...pool.querySelectorAll('.q')];let bad=[];
- const G=[4,5,4];let k=0;for(const gn of G){if(k)newPage(false);const g=QS.slice(k,k+gn),sp=Math.ceil(gn/2),first=!k;k+=gn;
+ const G=[4,5,5];let k=0;for(const gn of G){if(k)newPage(false);const g=QS.slice(k,k+gn),sp=Math.ceil(gn/2),first=!k;k+=gn;
    const tries=gn==5?[3,2,4]:first?[2,1,3]:[2,3,1];let ok=false;
    for(const t of tries){g.forEach((q,i)=>cols[i<t?0:1].appendChild(q));if(!cols.some(over)){ok=true;break;}}
    if(!ok){g.forEach((q,i)=>cols[i<sp?0:1].appendChild(q));bad.push(pg);}}
