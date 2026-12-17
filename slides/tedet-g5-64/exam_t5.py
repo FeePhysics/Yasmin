@@ -195,7 +195,9 @@ document.fonts.ready.then(()=>{
             f'<div id="pool">{qs}</div>{js}</body>')
     open(out or f'exam_t5_{j}.html', 'w').write(html)
 
-for j in (1, 2):
-    build(j)
-build(1, 15, ('sheet',), 'exam_t5_1_15.html')
-print('ok')
+if __name__ == '__main__':
+    for j in (1, 2):
+        build(j)
+    build(1, 15, ('sheet',), 'exam_t5_1_15.html')
+if __name__ == '__main__':
+    print('ok')
