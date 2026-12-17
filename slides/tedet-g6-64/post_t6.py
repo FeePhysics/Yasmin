@@ -236,7 +236,7 @@ def render(pages, out, title_sheet=True):
             i = q.index("<ul class='opts"); body = q[:i] + f'<div class="fig">{fig}</div>' + q[i:]
         else: body = q + (f'<div class="fig">{fig}</div>' if fig else '')
         qs += f'<div class="q" data-n="{n}"><div class="n">{n}</div><div class="b">{body}</div></div>'
-    title = f'''<div class="title"><h1>ข้อสอบเสมือนเพื่อทดสอบความเข้าใจ</h1><div class="msg">✏️ ข้อสอบชุดนี้ให้หนู ๆ ทำเองไม่ถามผู้ปกครอง เพื่อทบทวนความเข้าใจน๊า</div>
+    title = f'''<div class="title"><h1>ข้อสอบเสมือนเพื่อทดสอบความเข้าใจ</h1><div class="msg">ข้อสอบคล้าย TEDET ชั้นประถมศึกษาปีที่ 6 ปี 2564</div>
 <h2>วิชาคณิตศาสตร์ ชั้น{GRADE}</h2><div class="set">{SET}</div></div>
 <div class="who"><div>ชื่อ-นามสกุล</div><div>โรงเรียน</div></div>'''
     note = f'''<div class="note"><b>คำชี้แจง</b><ol>
