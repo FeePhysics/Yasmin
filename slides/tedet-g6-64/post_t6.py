@@ -205,6 +205,25 @@ assert all(q['mc'] or 0 < q['ans'] < 1000 for q in Q)
 EXPECT = [65, 15, 20, 2, 64, 15, 700, 17, 26, 4, 53, 900, 120, 74]
 assert [q['ans'] for q in Q] == EXPECT, [q['ans'] for q in Q]
 
+SOL = [
+ f"ทั้งหมด 260 + 136 + 4 = 400 คน · ฟุตบอล {fr(260, 400)} × 100 = 65%",
+ "ระยะห่าง = PQ + RS · = 6 + 9 = 15 ซม.",
+ f"{mixed(6, 1, 4)} − {mixed(2, 5, 6)} = {fr(75, 12)} − {fr(34, 12)} · = {fr(41, 12)} = {mixed(3, 5, 12)} · A + B + C = 3 + 5 + 12 = 20",
+ "บนแผนที่ 6 + 10 = 16 ซม. · จริง 16 × 25,000 = 400,000 ซม. · = 4 กม. → ②",
+ "ลังที่ 1: 5 × 3 × 4 = 60 · ลังที่ 2: 4 × 4 × 4 = 64 · ลังที่ 3: 7 × 3 × 3 = 63 → 64",
+ "คูณหารซ้ายไปขวาก่อน · 36 ÷ 4 × 2 = 9 × 2 = 18 · 18 − 9 + 6 = 15",
+ "มากสุด ก.ย. 42 ใบ, น้อยสุด พ.ย. 22 ใบ · (42 − 22) × 35 = 700",
+ "พื้นที่ = ฐาน × สูง · LM = 136 ÷ 8 = 17 ม.",
+ "6 ปีที่แล้ว ตาอายุ 64 · พี่มายด์ 64 ÷ 3.2 = 20 · ปัจจุบัน 20 + 6 = 26",
+ f"{fr(5, 12)} = {fr(40, 96)} ✓ · แต่ {fr(3, 8)} = {fr(36, 96)} ไม่ใช่ {fr(30, 96)} → ④",
+ "ก = (12 − 3 − 4) × 4 = 20 · ข = 3 × 4 − 1 = 11 · ค = 4 × 6 − 1 × 2 = 22 → รวม 53",
+ "ปริมาตรปะการัง = ปริมาตรน้ำที่สูงขึ้น · = 30 × 15 × 2 = 900",
+ "ยาว + กว้าง = 22 ÷ 2 = 11 → ยาว = 8 · ปริมาตร 8 × 3 × 5 = 120",
+ "หาร 9 เหลือ 2: 56, 65, 74, 83, 92 · ตัวที่หาร 7 เหลือ 4 คือ 74",
+]
+assert len(SOL) == len(Q)
+for q, t in zip(Q, SOL): q['sol'] = t
+
 # ---------------- จัดหน้า ----------------
 GRADE = 'ประถมศึกษาปีที่ 6'; SET = 'ทดสอบหลังติว ชุดที่ 1'; N = len(Q); MIN = 45
 
@@ -230,7 +249,13 @@ def render(pages, out, title_sheet=True):
     sheet_row = lambda n, it: f'<div class="row"><span class="k">{n}</span>' + (f'<span class="mc">{"".join(CIRC)}</span>' if it['mc'] else '<span class="bx"></span>') + '</div>'
     key_row = lambda n, it: f'<div class="row"><span class="k">{n}</span><span class="a">{CIRC[it["ans"] - 1] if it["mc"] else it["ans"]}</span><span class="s">{it["topic"]} · ข้อจริง {it["src"]}</span></div>'
     sheet = f'<div class="sheet"><h3>กระดาษคำตอบ · {SET}</h3><div class="who"><div>ชื่อ-นามสกุล</div><div>โรงเรียน</div></div><div class="grid" style="grid-template-rows:repeat({half},1fr)">{rows(sheet_row)}</div></div>'
-    key = f'<div class="sheet"><h3>เฉลย · {SET}</h3><div class="grid" style="grid-template-rows:repeat({half},1fr)">{rows(key_row)}</div></div>'
+    key_row2 = lambda n, it: (f'<div class="kr"><div class="kh"><span class="k">{n}</span><span class="a">{CIRC[it["ans"] - 1] if it["mc"] else it["ans"]}</span>'
+        f'<span class="s">{it["topic"]} · ข้อจริง {it["src"]}</span></div><div class="ks">{"".join(f'<div>{numfmt(x)}</div>' for x in it["sol"].split(" · "))}</div></div>')
+    key = (f'<div class="sheet"><h3>เฉลยพร้อมวิธีคิด · {SET}</h3><div class="grid kg" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat({half},1fr)">{rows(key_row2)}</div></div>'
+        '<style>.kr{border-bottom:.25mm dotted #aaa;padding:.5mm 0;display:flex;flex-direction:column;justify-content:center}'
+        '.kh{display:flex;align-items:center;gap:3mm}.kh .k{flex:0 0 7.5mm;height:7.5mm;border:.4mm solid #222;border-radius:1.8mm;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11pt}'
+        '.kh .a{font-weight:700;font-size:15pt;min-width:11mm}.kh .s{font-size:10pt;color:#555}'
+        '.ks .nw{display:inline-block;max-width:100%}.ks{margin:.6mm 0 0 10.5mm;font-size:11.5pt;line-height:1.35;background:#f4f4f4;border-radius:1.5mm;padding:1mm 2.5mm}</style>')
     hd = f'<div class="hd"><span>วิชาคณิตศาสตร์ {GRADE}</span><span>{SET}</span></div>'
     js = """<script>
 document.fonts.ready.then(()=>{
