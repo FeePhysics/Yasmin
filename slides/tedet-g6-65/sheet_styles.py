@@ -7,7 +7,7 @@ THEMES = {
  'B': dict(name='แบบ B · ขาวดำเรียบ (แบบสนามสอบ)', DK='#222222', OL='#444444', LO='#bbbbbb', GD='#222222', PL='#f1f1f1',
            extra=""".hd{{background:#fff;color:#111;border:.6mm solid #222;border-radius:0}}.hd p,.hd .sh small{{color:#333}}.hd .sh b{{color:#111}}
 .hd .badge{{border-color:#222}}.hd .badge small{{color:#333}}.hd .sh{{border-left-color:#222}}.gold{{height:.4mm}}
-.ans th{{background:#e6e6e6;color:#111}}.sc span{{background:#e6e6e6;color:#111}}.frame{{outline:none}}.note{{border-left-color:#222}}"""),
+.ans th{{background:#e6e6e6;color:#111}}.sc span{{background:#e6e6e6;color:#111}}.frame{{outline:none}}.note{{border-left-color:#222}}.ans tr:nth-child(odd) td.a{{background:#f6f6f6}}.brand{{color:#777}}"""),
  'C': dict(name='แบบ C · สีพาสเทล ฟอนต์ Mali (น่ารัก สดใส)', DK='#3a5a8c', OL='#6c8ebf', LO='#cfe0f5', GD='#f4a6b8', PL='#fff6e5',
            extra="""@font-face{{font-family:Mali;font-weight:600;src:url(ff/mali-thai-600-normal.woff2)}}
 @font-face{{font-family:Mali;font-weight:600;src:url(ff/mali-latin-600-normal.woff2);unicode-range:U+0000-00FF}}
@@ -31,3 +31,13 @@ for k, t in THEMES.items():
     pages += f'<div style="all:initial"><iframe></iframe></div>' if False else ''
     open(f'style_{k}.html', 'w', encoding='utf-8').write(f'<!doctype html><meta charset=utf-8><style>{css}</style><body>{g["page"](1)}</body>')
 print('ok', list(THEMES))
+
+# แบบที่ 4 (B) ที่ครูเลือก · ทำครบ 2 หน้า
+import sys
+if 'full' in sys.argv:
+    t = THEMES['B']; g = {}
+    code = re.sub(r"^DK, OL, LO, GD, PL = .*$", f"DK, OL, LO, GD, PL = {t['DK']!r}, {t['OL']!r}, {t['LO']!r}, {t['GD']!r}, {t['PL']!r}", src, flags=re.M)
+    code = code.replace('\n"""\ndef page', '\n' + t['extra'] + '\n"""\ndef page')
+    exec(code, g)
+    open('style_B_full.html', 'w', encoding='utf-8').write(f'<!doctype html><meta charset=utf-8><title>กระดาษคำตอบ TEDET 2565 ป.6</title><style>{g["CSS"]}</style><body>{g["page"](1)}{g["page"](2)}</body>')
+    print('full ok')
