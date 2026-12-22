@@ -144,7 +144,7 @@ def page(k,p):
     return f'<div class="pg"><img class="wm" src="logo.png">{header(lv,title,lv)}{info if p==0 else ""}{top if p==0 else ""}<div class="sec"><span class="p">ข้อ {a+1}–{a+20}</span><span class="h">{hint}</span></div><div class="g2">{"".join(card(k,a+j,L[a+j]) for j in range(20))}</div>{ns["footer"](p+1)}</div>'
 def kpage(k):
     lv,title,L,top,hint=LV[k]
-    return f'<div class="pg kp"><img class="wm" src="logo.png">{header(lv,title,"เฉลย "+lv)}<div class="sec"><span class="p">ข้อ 1–40</span><span class="h">วิธีทำแบบในสมุด: คูณ/หาร ทั้งบน-ล่าง → ตัวส่วนเป็น 10, 100, 1000 → เขียนเป็นทศนิยม</span></div><div class="g40">{"".join(kcard(i,t) for i,t in enumerate(L))}</div>{ns["footer"](None)}</div>'
+    return f'<div class="pg kp"><img class="wm" src="logo.png">{header(lv,title,"เฉลย "+lv)}{top}<div class="sec"><span class="p">ข้อ 1–40</span><span class="h">วิธีทำแบบในสมุด: คูณ/หาร ทั้งบน-ล่าง → ตัวส่วนเป็น 10, 100, 1000 → เขียนเป็นทศนิยม</span></div><div class="g40">{"".join(kcard(i,t) for i,t in enumerate(L))}</div>{ns["footer"](None)}</div>'
 for k in (6,7):
     for i,t in enumerate(LV[k][2]): print(k,i+1,t,l7step(t)[0],'=',dec(val(t)))
 css+='''
@@ -161,3 +161,5 @@ css+='''
 .kc .eqs{font-size:10.5pt}.kc .bx{min-width:17mm;height:6.4mm;font-size:11pt}
 '''
 open('dec2.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css}</style>'+page(6,0)+page(6,1)+page(7,0)+page(7,1)+kpage(6)+kpage(7))
+open('key2.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css}</style>'+kpage(6)+kpage(7))
+open('ws2.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css}</style>'+page(6,0)+page(6,1)+page(7,0)+page(7,1))
