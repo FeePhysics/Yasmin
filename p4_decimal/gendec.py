@@ -32,17 +32,21 @@ for i in range(30):
         if n>=d or (w,n,d) in seen: continue
         break
     seen.add((w,n,d));L5.append((w,n,d))
-L7=[(0,2,5),(0,1,4),(0,10,125),(0,97,250),(5,101,200),(152,4,5),(0,406,700),(0,321,500),(0,29,50),(8,1,2),
+L6=[(0,2,5),(0,1,4),(0,10,125),(0,97,250),(5,101,200),(152,4,5),(0,406,700),(0,321,500),(0,29,50),(8,1,2),
     (9,11,20),(12,3,25),(0,18,20),(0,122,50),(0,28,40),(0,39,30),(12,1,4),(32,47,50),(0,1030,2000),(4,74,250),
     (0,9,2),(8,3,4),(0,5,1),(0,38,5),(0,132,1100),(7,14,50),(6,7,25),(20,1,5),(0,815,500),(3,42,200)]
+L7=[(0,8,200),(107,3,25),(0,536,800),(0,1396,2000),(16,160,400),(0,75,50),(11,19,20),(16,12,40),(24,414,500),(0,43,50),
+    (0,20,40),(7,7,25),(0,20,125),(0,51,30),(0,56,40),(0,630,700),(16,24,40),(0,222,60),(0,765,900),(0,34,25),
+    (9,1,2),(0,19,50),(12,17,20),(0,125,50),(0,742,70),(60,90,250),(0,111,125),(0,815,500),(3,42,200),(0,321,500)]
 val=lambda t:t[0]+F(t[1],t[2])
 def l7step(t):
     w,n,d=t
     for D in (10,100,1000):
         if D%d==0: k=D//d; return f'×{k}',n*k,D
+    for D in (10,100,1000):
         if d%D==0 and n%(d//D)==0: k=d//D; return f'÷{k}',n//k,D
     raise Exception(t)
-for t in L7: l7step(t)
+for t in L6+L7: l7step(t)
 fr=lambda n,d:f'<span class="fr"><span>{n}</span><span>{d}</span></span>'
 def expr(t): return (f'<span class="wh">{t[0]}</span>' if t[0] else '')+fr(t[1],t[2])
 css=ns['css']+'''
@@ -54,6 +58,16 @@ css=ns['css']+'''
 .tp .ln .fr{line-height:1.05}
 .tp b{display:block;color:#1c3a6b;font-size:8.6pt;margin-bottom:.6mm}
 .tp .fr{font-size:.98em;font-family:Mali;font-weight:700}
+.expl{background:#e8eefb;border-left:1.2mm solid #4a86e0;border-radius:2mm;padding:1.4mm 2.6mm;color:#10244a}
+.et,.et2{font-size:8.6pt;font-weight:700;line-height:1.4}.et u,.et2 u{text-decoration:none;color:#d0342c}
+.et2{margin-top:1mm;display:flex;align-items:center;flex-wrap:wrap;gap:1mm;font-weight:600}
+.eg{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4mm 2mm;margin-top:1.2mm}
+.ec{background:#fff;border-radius:1.8mm;padding:1mm 2.2mm;font-family:Mali;font-weight:700;font-size:10pt;line-height:1.55;white-space:nowrap}
+.ec .fr{vertical-align:middle}
+.ec b{display:block;font-family:Mali;font-size:8pt;color:#4a6aa8;line-height:1.25;margin-bottom:.4mm}
+.ec small{font-size:7.8pt;color:#4a6aa8;font-weight:600}.ec i{font-style:normal;color:#d0342c}
+.ar{font-size:7.4pt;color:#4a6aa8;margin:0 .6mm}
+.expl .fr{font-size:.92em}
 .note{background:#e8eefb;border-left:1.2mm solid #4a86e0;border-radius:2mm;padding:1.6mm 3mm;font-size:8.8pt;font-weight:600;color:#10244a;line-height:1.45}
 .g3{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(10,1fr);gap:1.6mm 3mm;min-height:0;margin-bottom:3mm}
 .c{display:flex;flex-direction:column;justify-content:center;border:1.2px solid #c6d4ee;border-left:1.6mm solid var(--c);border-radius:2.6mm;background:rgba(255,255,255,.78);padding:.6mm 2.2mm;min-height:0}
@@ -74,17 +88,33 @@ TIPS4=f'''<div class="tips">
 <div class="tp"><b>② นับตำแหน่งทศนิยม</b>{L(fr(3,10)+" → หลังจุด 1 ตัว = 0.3")}{L(fr(57,100)+" → หลังจุด 2 ตัว = 0.57")}{L(fr(486,1000)+" → หลังจุด 3 ตัว = 0.486")}</div>
 <div class="tp"><b>③ หลักไม่ครบ ให้เติม 0</b>{L(fr(7,100)+" → ต้องมี 2 ตัว = 0.07")}{L(fr(8,1000)+" → ต้องมี 3 ตัว = 0.008")}{L(fr(79,1000)+" → ต้องมี 3 ตัว = 0.079")}</div>
 <div class="tp"><b>④ ฝึกสังเกต</b>นับจำนวน 0 ในตัวส่วน<br>= จำนวนตัวเลขหลังจุด<br>10 → 1 ตัว<br>100 → 2 ตัว<br>1000 → 3 ตัว</div></div>'''
-NOTE7=f'<div class="note">ในการแปลงเศษส่วนเป็นทศนิยม เราจะเปลี่ยนได้ก็ต่อเมื่อ<b>ตัวส่วนเป็น 10, 100, 1000</b> ดังนั้นถ้าตัวส่วนไม่ใช่ 10, 100, 1000 มีขั้นตอนดังนี้<br>① ทำตัวส่วนให้เป็น 10, 100, 1000 โดยนำตัวเลขที่เหมาะสมมา<b>คูณหรือหารทั้งตัวเศษและตัวส่วน</b> &nbsp; ② เปลี่ยนเศษส่วนเป็นทศนิยม</div>'
+EX=lambda t,txt:f'<div class="exl">{txt}</div>'
+NOTE6=f'''<div class="expl"><div class="et">วิธีคิด · ทำตัวส่วนให้เป็น 10, 100, 1000 ด้วยการ<u>คูณ</u> (คูณทั้งตัวเศษและตัวส่วนด้วยเลขเดียวกัน)</div>
+<div class="eg">
+<div class="ec"><b>ตัวอย่าง 1</b>{fr(2,5)} <span class="ar">×2 บน-ล่าง</span> {fr(4,10)} = <i>0.4</i></div>
+<div class="ec"><b>ตัวอย่าง 2</b>{fr(97,250)} <span class="ar">×4 บน-ล่าง</span> {fr(388,1000)} = <i>0.388</i></div>
+<div class="ec"><b>ตัวอย่าง 3 จำนวนคละ</b>152{fr(4,5)} <span class="ar">×2</span> 152{fr(8,10)} = <i>152.8</i><br><small>จำนวนเต็มอยู่หน้าจุด ทำเฉพาะเศษส่วน</small></div>
+<div class="ec"><b>จำตัวคูณ (ตัวส่วน → คูณด้วย)</b><small>2 → ×5 · 4 → ×25 · 5 → ×2 · 20 → ×5 · 25 → ×4<br>50 → ×2 · 125 → ×8 · 200 → ×5 · 250 → ×4 · 500 → ×2</small></div>
+</div><div class="et2">ถ้าคูณไม่ได้ ลอง<u>หาร</u>บน-ล่าง เช่น {fr(406,700)} <span class="ar">÷7</span> {fr(58,100)} = 0.58 · {fr(39,30)} <span class="ar">÷3</span> {fr(13,10)} = 1.3</div></div>'''
+NOTE7=f'''<div class="expl"><div class="et">วิธีคิด · ① ดูตัวส่วน แล้วเลือกว่าจะ <u>คูณ</u> หรือ <u>หาร</u> ทั้งบน-ล่าง ให้ตัวส่วนเป็น 10, 100, 1000 · ② นับจำนวน 0 ในตัวส่วน = จำนวนตัวหลังจุด</div>
+<div class="eg">
+<div class="ec"><b>คูณ: ตัวส่วนคูณแล้วได้ 10, 100, 1000</b>{fr(43,50)} <span class="ar">×2</span> {fr(86,100)} = <i>0.86</i><br>{fr(111,125)} <span class="ar">×8</span> {fr(888,1000)} = <i>0.888</i></div>
+<div class="ec"><b>หาร: ตัวส่วนเช่น 700, 800, 2000 คูณไม่ได้ → หาร</b>{fr(536,800)} <span class="ar">÷8</span> {fr(67,100)} = <i>0.67</i><br>{fr(742,70)} <span class="ar">÷7</span> {fr(106,10)} = <i>10.6</i></div>
+<div class="ec"><b>ผลลัพธ์มากกว่า 1</b>{fr(75,50)} <span class="ar">×2</span> {fr(150,100)} = <i>1.5</i><br><small>เศษมากกว่าส่วน → ได้ทศนิยมที่มีจำนวนเต็มหน้าจุด</small></div>
+<div class="ec"><b>จำนวนคละ</b>24{fr(414,500)} <span class="ar">×2</span> 24{fr(828,1000)} = <i>24.828</i><br><small>ตัวเศษไม่ครบหลัก เติม 0 เช่น {fr(4,100)} = 0.04</small></div>
+</div></div>'''
+
 LV={4:('Level 4','แปลงเศษส่วนเป็นทศนิยม',L4,TIPS4,'ตัวส่วนเป็น 10, 100, 1000'),
     5:('Level 5','แปลงเศษส่วนเป็นทศนิยม',L5,'','จำนวนคละ: จำนวนเต็มอยู่หน้าจุด เศษส่วนอยู่หลังจุด'),
-    6:('Level 6','การแปลงเศษส่วนเป็นทศนิยม',L7,NOTE7,'ตัวส่วนไม่ใช่ 10, 100, 1000 → ทำตัวส่วนให้เป็น 10, 100, 1000 ก่อน')}
+    6:('Level 6','การแปลงเศษส่วนเป็นทศนิยม',L6,NOTE6,'ทำตัวส่วนให้เป็น 10, 100, 1000 ก่อน แล้วเขียนเป็นทศนิยม'),
+    7:('Level 7','การแปลงเศษส่วนเป็นทศนิยม',L7,NOTE7,'เลือกคูณหรือหารทั้งบน-ล่าง ให้ตัวส่วนเป็น 10, 100, 1000')}
 info='<div class="info"><span>ชื่อ - นามสกุล</span><span class="fill" style="flex:1"></span><span>ชั้น</span><span class="fill" style="width:16mm"></span><span>เลขที่</span><span class="fill" style="width:14mm"></span><span>วันที่</span><span class="fill" style="width:22mm"></span><span>คะแนน</span><span class="fill" style="width:14mm"></span><span>/ 30</span></div>'
 def header(lv,title,right):
     return f'<div class="bar"><span></span><div class="ttl"><span class="main"><b>{lv[-1]}</b>{title}</span><span class="lev">(คณิตศาสตร์ ป.4 · {lv} · 30 ข้อ)</span></div><span class="pill">{right}</span></div>'
 def card(k,i,t,key):
     a=dec(val(t)) if key else ''
     extra=''
-    if k==6:
+    if k in (6,7):
         if key:
             op,n2,d2=l7step(t)
             extra=f'<div class="stp">{op} ทั้งบน-ล่าง → {expr((t[0],n2,d2))}</div>'
@@ -93,6 +123,6 @@ def card(k,i,t,key):
 def page(k,key):
     lv,title,L,top,hint=LV[k]
     return f'<div class="pg"><img class="wm" src="logo.png">{header(lv,title,"เฉลย "+lv if key else lv)}{"" if key else info}{top}<div class="sec"><span class="p">ข้อ 1–30</span><span class="h">{hint}</span></div><div class="g3">{"".join(card(k,i,t,key) for i,t in enumerate(L))}</div>{ns["footer"](None)}</div>'
-for k in (4,6):
+for k in (6,7):
     for i,t in enumerate(LV[k][2]): print(k,i+1,t,'=',dec(val(t)))
-open('dec.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css}</style>'+''.join(page(k,False) for k in (4,6))+''.join(page(k,True) for k in (4,6)))
+open('dec.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css}</style>'+''.join(page(k,False) for k in (6,7))+''.join(page(k,True) for k in (6,7)))
