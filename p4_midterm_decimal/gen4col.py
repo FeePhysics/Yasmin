@@ -89,7 +89,7 @@ def page4(K):
 TOTAL=len(T1A)+len(T1B)+len(T1C)+len(T2A)+len(T2B)+len(T3)+len(T4A)+len(T4B)
 info100=info100.replace('/ 100',f'/ {TOTAL}')
 BW='''
-.wm{display:none!important}
+.wm{display:block!important;filter:grayscale(1);opacity:.16!important;mix-blend-mode:multiply;width:120mm!important}
 .hl{display:flex;align-items:center;justify-content:flex-start;margin:-1mm 0}
 .hlogo{height:15mm;width:auto;filter:grayscale(1) contrast(2.2);mix-blend-mode:multiply}
 *{color:#000!important;text-shadow:none!important}
@@ -97,14 +97,14 @@ body,.pg{background:#fff!important}
 .bar{background:#fff!important;border:1.6px solid #000!important;border-bottom:1.6mm solid #000!important}
 .bar .main b{background:#fff!important;border:1.4px solid #000!important;box-shadow:none!important}
 .pill,.part .p,.sec .p{background:#fff!important;border:1.4px solid #000!important}
-.info{background:#fff!important;border:1.2px solid #000!important;border-left:1.6mm solid #000!important}
+.info{background:transparent!important;border:1.2px solid #000!important;border-left:1.6mm solid #000!important}
 .info .fill{border-bottom-color:#000!important}
-.box{background:#fff!important;border:1.2px solid #000!important;border-left:1.6mm solid #000!important}
-.cc,.fig,.r1,.cell{background:#fff!important;border-color:#777!important;border-left-color:#000!important}
+.box{background:transparent!important;border:1.2px solid #000!important;border-left:1.6mm solid #000!important}
+.cc,.fig,.r1,.cell{background:transparent!important;border-color:#777!important;border-left-color:#000!important}
 .n{background:#fff!important;border:1.3px solid #000!important}
-.bx{background:#fff!important;border-color:#000!important}
+.bx{background:transparent!important;border-color:#000!important}
 .ln,.wl2{border-bottom-color:#555!important}
-table.pv{border-color:#000!important;background:#fff!important}
+table.pv{border-color:#000!important;background:transparent!important}
 table.pv th{background:#e6e6e6!important;border-bottom:1px solid #000!important}
 table.pv td{border-color:#999!important}
 table.pv u{border-bottom-color:#000!important}
@@ -116,5 +116,4 @@ table.pv u{border-bottom-color:#000!important}
 for K,name in ((False,'ws4c'),(True,'key4c')):
     html_=page1(K)+page2(K)+page3(K)+page4(K)
     for c in ('#f5b800','#7ac36a','#4a86e0'): html_=html_.replace(f'fill="{c}"','fill="#a0a0a0"')
-    html_=html_.replace('<div class="bar"><span></span>','<div class="bar"><span class="hl"><img src="logo.png" class="hlogo"></span>')
     open(f'{name}.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css4}{BW}</style>'+html_)
