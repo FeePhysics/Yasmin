@@ -2,6 +2,36 @@ g={'__name__':'x'}
 exec(open('genmid100.py').read(),g)
 globals().update({k:v for k,v in g.items() if not k.startswith('__')})
 T1B[10]='2618.07'
+import random as _r
+R2=_r.Random(8080)
+def more4A(k):
+    out=[]
+    while len(out)<k:
+        den=R2.choice([10,100,1000]); mixed=R2.random()<.35
+        n=R2.randint(1,den-1 if mixed else den*3)
+        if n%10==0: continue
+        w=R2.randint(2,300) if mixed else 0
+        t=(w,n,den)
+        if t in used or t in out: continue
+        used.add(t);out.append(t)
+    return out
+def more4B(dens):
+    out=[]
+    for d in dens:
+        while True:
+            if d in (30,40,60,300,400,600,700,800):
+                base=10 if d<100 else 100;k=d//base;n=k*R2.randint(1,base*2-1)
+            else: n=R2.randint(1,2*d-1)
+            w=R2.choice([0,0,0,R2.randint(2,40)]) if d<30 else 0
+            if w and n>=d: continue
+            if F(n,d).denominator==1 or (w,n,d) in used: continue
+            if step((w,n,d)) is None: continue
+            used.add((w,n,d));out.append((w,n,d));break
+    return out
+T4A=T4A+more4A(6)
+T4B=T4B+more4B([4,20,25,125,60,800])
+for t in T4B:
+    op,k,n2,d2=step(t); assert F(n2,d2)==F(t[1],t[2]) and d2 in (10,100,1000)
 css4=css2+'''
 .pg{gap:1.4mm}
 .box{padding:1.6mm 3mm;font-size:8.8pt;line-height:1.45}.box b.h{font-size:9.8pt;margin-bottom:.3mm}
@@ -46,14 +76,42 @@ def page3(K):
     return f'''<div class="pg q3"><img class="wm" src="logo.png">{hdr(3,"ค่าประจำหลัก",K,1)}{box3}
     {part("ก","บอกหลัก ค่าประจำหลัก และค่าของตัวเลขที่ขีดเส้นใต้","ข้อ 53–76 · ถ้าเป็นจำนวนเต็ม ช่องเศษส่วนเว้นไว้")}<div class="tw">{t3(T3[:12],53,K)}{t3(T3[12:],65,K)}</div>{ns["footer"](3)}</div>'''
 def page4(K):
-    A=''.join(C(77+i,f'<span class="qq">{ex(t)}</span><span class="lbl">=</span><span class="bx">{dec(val(t)) if K else ""}</span>') for i,t in enumerate(T4A))
+    nA=len(T4A);nB=len(T4B);sA=77;sB=77+nA
+    A=''.join(C(sA+i,f'<span class="qq">{ex(t)}</span><span class="lbl">=</span><span class="bx">{dec(val(t)) if K else ""}</span>') for i,t in enumerate(T4A))
     B=''
     for i,t in enumerate(T4B):
         op,k,n2,d2=step(t); W=f'<span class="wh">{t[0]}</span>' if t[0] else ''
-        sub=f'<div class="wl2">= {W}{fr(f"{t[1]}{op}{k}",f"{t[2]}{op}{k}")} = {W}{fr(n2,d2)}</div>' if K else '<div class="wl2"></div>'
-        B+=C(89+i,f'<span class="qq">{ex(t)}</span><span class="lbl">=</span><span class="bx">{dec(val(t)) if K else ""}</span>',sub)
+        stp=f'<span class="kst">= {W}{fr(f"{t[1]}{op}{k}",f"{t[2]}{op}{k}")} = {W}{fr(n2,d2)}</span>' if K else ''
+        B+=C(sB+i,f'<span class="qq">{ex(t)}</span>{stp}<span class="lbl">=</span><span class="bx">{dec(val(t)) if K else ""}</span>')
     return f'''<div class="pg q4"><img class="wm" src="logo.png">{hdr(4,"แปลงเศษส่วนเป็นทศนิยม",K,1)}{box4}
-    {part("ก","ตัวส่วนเป็น 10, 100, 1000 และจำนวนคละ","ข้อ 77–88")}<div class="gc" style="grid-template-rows:repeat(6,auto)">{A}</div>
-    {part("ข","ตัวส่วนไม่ใช่ 10, 100, 1000 (แสดงวิธีคูณหรือหาร)","ข้อ 89–100")}<div class="gc" style="grid-template-rows:repeat(6,auto)">{B}</div>{ns["footer"](4)}</div>'''
+    {part("ก","ตัวส่วนเป็น 10, 100, 1000 และจำนวนคละ",f"ข้อ {sA}–{sB-1}")}<div class="gc" style="grid-template-rows:repeat({nA//2},auto)">{A}</div>
+    {part("ข","ตัวส่วนไม่ใช่ 10, 100, 1000 (คูณหรือหารบน-ล่างก่อน ทดในกระดาษทด)",f"ข้อ {sB}–{sB+nB-1}")}<div class="gc" style="grid-template-rows:repeat({nB//2},auto)">{B}</div>{ns["footer"](4)}</div>'''
+TOTAL=len(T1A)+len(T1B)+len(T1C)+len(T2A)+len(T2B)+len(T3)+len(T4A)+len(T4B)
+info100=info100.replace('/ 100',f'/ {TOTAL}')
+BW='''
+.wm{display:none!important}
+*{color:#000!important;text-shadow:none!important}
+body,.pg{background:#fff!important}
+.bar{background:#fff!important;border:1.6px solid #000!important;border-bottom:1.6mm solid #000!important}
+.bar .main b{background:#fff!important;border:1.4px solid #000!important;box-shadow:none!important}
+.pill,.part .p,.sec .p{background:#fff!important;border:1.4px solid #000!important}
+.info{background:#fff!important;border:1.2px solid #000!important;border-left:1.6mm solid #000!important}
+.info .fill{border-bottom-color:#000!important}
+.box{background:#fff!important;border:1.2px solid #000!important;border-left:1.6mm solid #000!important}
+.cc,.fig,.r1,.cell{background:#fff!important;border-color:#777!important;border-left-color:#000!important}
+.n{background:#fff!important;border:1.3px solid #000!important}
+.bx{background:#fff!important;border-color:#000!important}
+.ln,.wl2{border-bottom-color:#555!important}
+table.pv{border-color:#000!important;background:#fff!important}
+table.pv th{background:#e6e6e6!important;border-bottom:1px solid #000!important}
+table.pv td{border-color:#999!important}
+table.pv u{border-bottom-color:#000!important}
+.fr span:first-child{border-bottom-color:#000!important}
+.ft .brand{color:#000!important}
+.kst{font-size:9pt;font-family:Mali;font-weight:700;display:inline-flex;align-items:center;gap:.8mm;margin-left:1mm}
+.q4 .cc{min-height:9.6mm;padding:.4mm 2.2mm}.q4 .gc{gap:1.1mm 3mm}
+'''
 for K,name in ((False,'ws4c'),(True,'key4c')):
-    open(f'{name}.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css4}</style>'+page1(K)+page2(K)+page3(K)+page4(K))
+    html_=page1(K)+page2(K)+page3(K)+page4(K)
+    for c in ('#f5b800','#7ac36a','#4a86e0'): html_=html_.replace(f'fill="{c}"','fill="#a0a0a0"')
+    open(f'{name}.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css4}{BW}</style>'+html_)
