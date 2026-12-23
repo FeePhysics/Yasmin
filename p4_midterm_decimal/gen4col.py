@@ -90,6 +90,8 @@ TOTAL=len(T1A)+len(T1B)+len(T1C)+len(T2A)+len(T2B)+len(T3)+len(T4A)+len(T4B)
 info100=info100.replace('/ 100',f'/ {TOTAL}')
 BW='''
 .wm{display:none!important}
+.hl{display:flex;align-items:center;justify-content:flex-start;margin:-1mm 0}
+.hlogo{height:15mm;width:auto;filter:grayscale(1) brightness(.6) contrast(1.6)}
 *{color:#000!important;text-shadow:none!important}
 body,.pg{background:#fff!important}
 .bar{background:#fff!important;border:1.6px solid #000!important;border-bottom:1.6mm solid #000!important}
@@ -114,4 +116,5 @@ table.pv u{border-bottom-color:#000!important}
 for K,name in ((False,'ws4c'),(True,'key4c')):
     html_=page1(K)+page2(K)+page3(K)+page4(K)
     for c in ('#f5b800','#7ac36a','#4a86e0'): html_=html_.replace(f'fill="{c}"','fill="#a0a0a0"')
+    html_=html_.replace('<div class="bar"><span></span>','<div class="bar"><span class="hl"><img src="logo.png" class="hlogo"></span>')
     open(f'{name}.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css4}{BW}</style>'+html_)
