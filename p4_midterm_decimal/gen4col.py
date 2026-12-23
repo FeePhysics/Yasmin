@@ -107,7 +107,7 @@ table.pv th{background:#e6e6e6!important;border-bottom:1px solid #000!important}
 table.pv td{border-color:#999!important}
 table.pv u{border-bottom-color:#000!important}
 .fr span:first-child{border-bottom-color:#000!important}
-.ft .brand{color:#000!important}
+.ft .brand{display:none!important}
 .kst{font-size:9pt;font-family:Mali;font-weight:700;display:inline-flex;align-items:center;gap:.8mm;margin-left:1mm}
 .q4 .cc{min-height:9.6mm;padding:.4mm 2.2mm}.q4 .gc{gap:1.1mm 3mm}
 '''
