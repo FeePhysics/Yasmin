@@ -91,7 +91,7 @@ info100=info100.replace('/ 100',f'/ {TOTAL}')
 BW='''
 .wm{display:none!important}
 .hl{display:flex;align-items:center;justify-content:flex-start;margin:-1mm 0}
-.hlogo{height:15mm;width:auto;filter:grayscale(1) brightness(.6) contrast(1.6)}
+.hlogo{height:15mm;width:auto;filter:grayscale(1) contrast(2.2);mix-blend-mode:multiply}
 *{color:#000!important;text-shadow:none!important}
 body,.pg{background:#fff!important}
 .bar{background:#fff!important;border:1.6px solid #000!important;border-bottom:1.6mm solid #000!important}
