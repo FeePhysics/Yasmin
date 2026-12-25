@@ -11,17 +11,17 @@
 .hd .tag{position:absolute;right:5mm;top:50%;transform:translateY(-50%);background:#f5b800;color:#1c3a6b;font-weight:700;border-radius:3mm;padding:1mm 3mm;font-size:12pt}
 .nm{display:flex;gap:4mm;margin:3mm 0 2mm;font-size:11.5pt;position:relative;z-index:1}.nm span{border-bottom:.3mm dotted #1c3a6b;flex:1;white-space:nowrap}
 .part{align-self:flex-start;background:#e6eefb;color:#1c3a6b;font-weight:700;font-size:11pt;border-radius:2mm;padding:.5mm 3mm;margin:1mm 0 2mm;position:relative;z-index:1}
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:5mm;position:relative;z-index:1}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:4mm;position:relative;z-index:1}
 .q{min-height:0;position:relative;border:.4mm solid #c8d3e6;border-top:2mm solid var(--c);border-radius:3mm;padding:2.5mm 3.5mm 2.5mm 11mm;display:flex;flex-direction:column;background:rgba(255,255,255,.55)}
 .q:nth-child(3n+1){--c:#1c3a6b}.q:nth-child(3n+2){--c:#f5b800}.q:nth-child(3n){--c:#4aa3df}
 .q .n{position:absolute;left:-1.5mm;top:-3mm;width:10mm;height:10mm;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:13pt;display:flex;align-items:center;justify-content:center;border:.6mm solid #fff}
 .q:nth-child(3n+2) .n{color:#1c3a6b}
 .q .tp{font-size:9pt;color:#6b7a95;font-weight:600}
-.q .t{font-size:12pt;line-height:1.6}.q .t .blk{display:block;text-align:center;margin:1mm 0}
+.q .t{font-size:13pt;line-height:1.6}.q .t .blk{display:inline-block;vertical-align:middle;margin:0 2mm}
 .w{flex:1;border:.3mm dashed #b9c4d8;border-radius:2mm;margin-top:1mm;position:relative;min-height:10mm}
 .w .l,.an .l{font-size:9.5pt;color:#1c3a6b;font-weight:700}.w .l{position:absolute;left:2mm;top:.6mm}
 .an{display:flex;align-items:flex-end;gap:2mm;margin-top:1.5mm}.an .ln{flex:0 0 32mm;border-bottom:.35mm solid #1c3a6b;height:6mm}
-.sign{align-self:end;border:.4mm dashed #f5b800;border-radius:3mm;padding:3mm 4mm;font-size:11pt;display:flex;flex-direction:column;gap:3.5mm;background:rgba(255,248,224,.7)}
+.sign{margin-top:4mm;border:.4mm dashed #f5b800;border-radius:3mm;padding:3mm 4mm;font-size:11pt;display:grid;grid-template-columns:auto 1fr 1.3fr;gap:3mm 6mm;align-items:end;background:rgba(255,248,224,.7)}
 .sign b{color:#1c3a6b;font-size:12.5pt}.sign div{border-bottom:.3mm dotted #888;padding-bottom:1mm}
 .nw{white-space:nowrap}.m{white-space:nowrap;font-weight:600}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.15;margin:0 .4mm}

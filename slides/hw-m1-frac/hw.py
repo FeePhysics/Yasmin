@@ -49,17 +49,17 @@ CSS = FF + '''
 .hd .tag{position:absolute;right:5mm;top:50%;transform:translateY(-50%);background:#f5b800;color:#1c3a6b;font-weight:700;border-radius:3mm;padding:1mm 3mm;font-size:12pt}
 .nm{display:flex;gap:4mm;margin:3mm 0 2mm;font-size:11.5pt;position:relative;z-index:1}.nm span{border-bottom:.3mm dotted #1c3a6b;flex:1;white-space:nowrap}
 .part{align-self:flex-start;background:#e6eefb;color:#1c3a6b;font-weight:700;font-size:11pt;border-radius:2mm;padding:.5mm 3mm;margin:1mm 0 2mm;position:relative;z-index:1}
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:5mm;position:relative;z-index:1}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:4mm;position:relative;z-index:1}
 .q{min-height:0;position:relative;border:.4mm solid #c8d3e6;border-top:2mm solid var(--c);border-radius:3mm;padding:2.5mm 3.5mm 2.5mm 11mm;display:flex;flex-direction:column;background:rgba(255,255,255,.55)}
 .q:nth-child(3n+1){--c:#1c3a6b}.q:nth-child(3n+2){--c:#f5b800}.q:nth-child(3n){--c:#4aa3df}
 .q .n{position:absolute;left:-1.5mm;top:-3mm;width:10mm;height:10mm;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:13pt;display:flex;align-items:center;justify-content:center;border:.6mm solid #fff}
 .q:nth-child(3n+2) .n{color:#1c3a6b}
 .q .tp{font-size:9pt;color:#6b7a95;font-weight:600}
-.q .t{font-size:12pt;line-height:1.6}.q .t .blk{display:block;text-align:center;margin:1mm 0}
+.q .t{font-size:13pt;line-height:1.6}.q .t .blk{display:inline-block;vertical-align:middle;margin:0 2mm}
 .w{flex:1;border:.3mm dashed #b9c4d8;border-radius:2mm;margin-top:1mm;position:relative;min-height:10mm}
 .w .l,.an .l{font-size:9.5pt;color:#1c3a6b;font-weight:700}.w .l{position:absolute;left:2mm;top:.6mm}
 .an{display:flex;align-items:flex-end;gap:2mm;margin-top:1.5mm}.an .ln{flex:0 0 32mm;border-bottom:.35mm solid #1c3a6b;height:6mm}
-.sign{align-self:end;border:.4mm dashed #f5b800;border-radius:3mm;padding:3mm 4mm;font-size:11pt;display:flex;flex-direction:column;gap:3.5mm;background:rgba(255,248,224,.7)}
+.sign{margin-top:4mm;border:.4mm dashed #f5b800;border-radius:3mm;padding:3mm 4mm;font-size:11pt;display:grid;grid-template-columns:auto 1fr 1.3fr;gap:3mm 6mm;align-items:end;background:rgba(255,248,224,.7)}
 .sign b{color:#1c3a6b;font-size:12.5pt}.sign div{border-bottom:.3mm dotted #888;padding-bottom:1mm}
 .nw{white-space:nowrap}.m{white-space:nowrap;font-weight:600}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.15;margin:0 .4mm}
@@ -75,12 +75,12 @@ hd = lambda t, tag='การบ้าน': f'<div class="hd"><span class="one">
 wrap = lambda b: f'<!doctype html><meta charset=utf-8><title>hw</title><style>{CSS}</style><body>{b}</body>'
 card = lambda i, tp, t: f'<div class="q"><span class="n">{i+1}</span><div class="tp">{tp}</div><div class="t">{t}</div><div class="w"><span class="l">วิธีคิด</span></div><div class="an"><span class="l">ตอบ</span><span class="ln"></span></div></div>'
 C_ = [card(i, tp, t) for i, (tp, t, _) in enumerate(Q)]
-sign = '<div class="sign"><b>✍ ส่งการบ้าน</b><div>วันที่ส่ง</div><div>ลายมือชื่อผู้ปกครอง</div><div>ครูตรวจ / ความเห็น</div><div style="border:0;color:#6b7a95;font-size:10pt">ทำได้ &nbsp;_____ / 7 ข้อ</div></div>'
+sign = '<div class="sign"><b style="grid-row:span 2;align-self:center">✍ ส่งการบ้าน</b><div>วันที่ส่ง</div><div>ลายมือชื่อผู้ปกครอง</div><div>ครูตรวจ / ความเห็น</div><div>ทำได้ &nbsp;&nbsp;&nbsp;&nbsp;/ 7 ข้อ</div></div>'
 foot = lambda n: f'<div class="ft">{n}</div><div class="brand">Math by T\'Yasmin</div>'
 pg = f'''<div class="pg"><img class="wm" src="{SK}/logo.png">{hd('การบ้าน เรื่อง เศษส่วนและทศนิยม')}
 <div class="nm"><span>ชื่อ-นามสกุล</span><span style="flex:.45">ชั้น</span><span style="flex:.35">เลขที่</span><span style="flex:.45">คะแนน &nbsp;&nbsp;&nbsp;&nbsp;/ 7</span></div>
 <div class="part">ตอนที่ 1 ข้อ 1–4 · แสดงวิธีคิดในกรอบ</div><div class="grid">{''.join(C_[:4])}</div>{foot(1)}</div>
-<div class="pg"><img class="wm" src="{SK}/logo.png"><div class="part">ตอนที่ 1 ข้อ 5–7 · แสดงวิธีคิดในกรอบ</div><div class="grid">{''.join(C_[4:])}{sign}</div>{foot(2)}</div>'''
+<div class="pg"><img class="wm" src="{SK}/logo.png"><div class="part">ตอนที่ 1 ข้อ 5–7 · แสดงวิธีคิดในกรอบ</div><div class="grid">{''.join(C_[4:])}</div>{sign}{foot(2)}</div>'''
 open('hw.html', 'w', encoding='utf-8').write(wrap(pg))
 rows = ''.join(f'<div class="row"><span class="k">{i+1}</span><span class="a">{q[2]}</span><span class="s">{s.replace(" · ", "<br>")}<br><small>{q[0]} · ข้อ {SRC[i]} ในข้อสอบต้นแบบ</small></span></div>' for i, (q, s) in enumerate(zip(Q, SOL)))
 kp = f'<div class="pg key"><img class="wm" src="{SK}/logo.png">{hd("เฉลยการบ้าน เศษส่วนและทศนิยม", "เฉลย")}<div style="height:3mm"></div>{rows}<div class="ft">เฉลย</div><div class="brand">Math by T\'Yasmin</div></div>'
