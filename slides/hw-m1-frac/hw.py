@@ -115,7 +115,7 @@ CSS = FF + '''
 hd = lambda t, tag='การบ้าน': f'<div class="hd"><span class="one">1</span><h1>{t}</h1><p>เตรียมสอบเข้า ม.1 · 20 ข้อ</p><span class="tag">{tag}</span></div>'
 wrap = lambda b: f'<!doctype html><meta charset=utf-8><title>hw</title><style>{CSS}</style><body>{b}</body>'
 SRCN = {'CP67': 'Change Plus ปี 2567 (รอบแรก)', 'ชุดรูป': SRC_A}
-src = lambda x: (lambda k, r: f'{SRCN[k]} · {r}')(*x.split(' ', 1))
+src = lambda x: SRCN[x.split(' ', 1)[0]]
 card = lambda i, tp, t, sr: f'<div class="q"><span class="n">{i+1}</span><div class="tp">{tp}</div><div class="t">{t} <span class="src">📌 {src(sr)}</span></div><div class="w"><span class="l">วิธีคิด</span></div><div class="an"><span class="l">ตอบ</span><span class="ln"></span></div></div>'
 C_ = [card(i, q[0], q[1], q[3]) for i, q in enumerate(Q)]
 sign = f'<div class="sign"><b style="grid-row:span 2;align-self:center">✍ ส่งการบ้าน</b><div>วันที่ส่ง</div><div>ลายมือชื่อผู้ปกครอง</div><div>ครูตรวจ / ความเห็น</div><div>ทำได้ &nbsp;&nbsp;&nbsp;&nbsp;/ {N} ข้อ</div></div>'
