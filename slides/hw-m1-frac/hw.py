@@ -33,7 +33,7 @@ SRC_A = 'Change ปี 2559'
 nw = lambda x: f'<span class="nw">{x}</span>'
 Q = [
  ('ทศนิยม', f'จงเขียน {M(fr(12, 60))} เป็นทศนิยม', '0.2', 'CP67 ตอนที่ 1 ข้อ 5'),
- ('ทศนิยม', f'จากทศนิยมที่กำหนด ให้หาว่าตัวน้อยที่สุดและตัวมากที่สุดมีผลบวกเป็นเท่าใด<br><span class="m blk" style="word-spacing:4mm">100.001 &nbsp; 100.0005 &nbsp; 100.01 &nbsp; 100.1 &nbsp; 100.00009</span>', '200.10009', 'CP67 ตอนที่ 1 ข้อ 3'),
+ ('ทศนิยม', f'จากทศนิยมที่กำหนด ให้หาว่าตัวน้อยที่สุดและตัวมากที่สุดมีผลบวกเป็นเท่าใด<br><span class="m">100.001 &nbsp;&nbsp; 100.0005 &nbsp;&nbsp; 100.01 &nbsp;&nbsp; 100.1 &nbsp;&nbsp; 100.00009</span>', '200.10009', 'CP67 ตอนที่ 1 ข้อ 3'),
  ('ทศนิยม', f'จงหาค่าของ {M("(23.58 + 19.82) − (11.46 + 5.28)")}', '26.66', 'CP67 ตอนที่ 1 ข้อ 4'),
  ('ทศนิยม', f'จงหาผลคูณ {M("1.25 × 3.9")}', '4.875', 'CP67 ตอนที่ 1 ข้อ 11'),
  ('ทศนิยม', f'จงหาผลหารของ {M("0.06 ÷ 0.125")}', '0.48', 'CP67 ตอนที่ 1 ข้อ 10'),
@@ -102,7 +102,7 @@ CSS = FF + '''
 .an{display:flex;align-items:flex-end;gap:2mm;margin-top:1.5mm}.an .ln{flex:0 0 32mm;border-bottom:.35mm solid #1c3a6b;height:6mm}
 .sign{margin-top:4mm;border:.4mm dashed #f5b800;border-radius:3mm;padding:3mm 4mm;font-size:11pt;display:grid;grid-template-columns:auto 1fr 1.3fr;gap:3mm 6mm;align-items:end;background:rgba(255,248,224,.7)}
 .sign b{color:#1c3a6b;font-size:12.5pt}.sign div{border-bottom:.3mm dotted #888;padding-bottom:1mm}
-.src{display:inline-block;white-space:nowrap;font-size:9pt;font-weight:600;color:#1c3a6b;background:#fff4cc;border:.25mm solid #f5b800;border-radius:2mm;padding:0 2mm;line-height:1.5;vertical-align:middle}.nw{white-space:nowrap}.m{white-space:nowrap;font-weight:600}
+.src{white-space:nowrap;font-size:10pt;font-weight:600;color:#7a6a2b}.nw{white-space:nowrap}.m{white-space:nowrap;font-weight:600}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.15;margin:0 .4mm}
 .fr>span:first-child{border-bottom:.3mm solid currentColor;padding:0 .6mm}.fr .fr{font-size:.95em}
 .fr.big{font-size:1em}
@@ -111,22 +111,28 @@ CSS = FF + '''
 .key .row{display:grid;grid-template-columns:10mm 30mm 1fr;gap:3mm;align-items:center;border-bottom:.3mm dashed #c8d3e6;padding:2mm 0;position:relative;z-index:1}
 .key .k{width:9mm;height:9mm;border-radius:50%;background:#1c3a6b;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .key .a{font-size:14pt;font-weight:700;color:#c0392b;text-align:center}.key .s{font-size:11pt;line-height:1.75}.key .s small{color:#6b7a95;font-size:9pt}
-'''
+.q{padding:1.2mm 3mm 1.2mm 11mm !important;border-top-width:1.2mm !important}.q .tp{display:none}
+.q .t{font-size:12pt !important;line-height:1.5 !important}.q .n{width:8mm !important;height:8mm !important;font-size:11pt !important;top:1.6mm !important;left:1.5mm !important}
+.grid{display:flex !important;flex-direction:column;gap:2mm !important}.grid .q{flex:1 1 auto;flex-direction:row !important;align-items:stretch;gap:3mm}
+.q .t{flex:1}.an{margin:0 !important;align-self:flex-end;flex:none}.an .ln{flex:0 0 26mm !important}
+.fr.big{font-size:.92em}.q .t .blk{margin:0 1mm}
+.sign{margin-top:2.5mm !important;padding:2mm 4mm !important;gap:1.5mm 6mm !important}'''
 hd = lambda t, tag='การบ้าน': f'<div class="hd"><span class="one">1</span><h1>{t}</h1><p>เตรียมสอบเข้า ม.1 · 20 ข้อ</p><span class="tag">{tag}</span></div>'
 wrap = lambda b: f'<!doctype html><meta charset=utf-8><title>hw</title><style>{CSS}</style><body>{b}</body>'
 SRCN = {'CP67': 'Change Plus ปี 2567 (รอบแรก)', 'ชุดรูป': SRC_A}
 src = lambda x: SRCN[x.split(' ', 1)[0]]
-card = lambda i, tp, t, sr: f'<div class="q"><span class="n">{i+1}</span><div class="tp">{tp}</div><div class="t">{t} <span class="src">📌 {src(sr)}</span></div><div class="w"><span class="l">วิธีคิด</span></div><div class="an"><span class="l">ตอบ</span><span class="ln"></span></div></div>'
+card = lambda i, tp, t, sr: f'<div class="q"><span class="n">{i+1}</span><div class="tp">{tp}</div><div class="t">{t} <span class="src">({src(sr)})</span></div><div class="an"><span class="l">ตอบ</span><span class="ln"></span></div></div>'
 C_ = [card(i, q[0], q[1], q[3]) for i, q in enumerate(Q)]
 sign = f'<div class="sign"><b style="grid-row:span 2;align-self:center">✍ ส่งการบ้าน</b><div>วันที่ส่ง</div><div>ลายมือชื่อผู้ปกครอง</div><div>ครูตรวจ / ความเห็น</div><div>ทำได้ &nbsp;&nbsp;&nbsp;&nbsp;/ {N} ข้อ</div></div>'
 foot = lambda n: f'<div class="ft">{n}</div><div class="brand">Math by T\'Yasmin</div>'
-G = [4, 5, 4, 4, 3]; assert sum(G) == N
+G = [10, 10]; assert sum(G) == N
 pg = ''; k = 0
 for p, g in enumerate(G):
     top = (hd('การบ้าน เรื่อง เศษส่วนและทศนิยม') + f'<div class="nm"><span>ชื่อ-นามสกุล</span><span style="flex:.45">ชั้น</span><span style="flex:.35">เลขที่</span><span style="flex:.45">คะแนน &nbsp;&nbsp;&nbsp;&nbsp;/ {N}</span></div>') if p == 0 else ''
-    pg += f'<div class="pg"><img class="wm" src="{SK}/logo.png">{top}<div class="part">ข้อ {k+1}–{k+g} · แสดงวิธีคิดในกรอบ</div><div class="grid">{"".join(C_[k:k+g])}</div>{sign if p == len(G)-1 else ""}{foot(p+1)}</div>'
+    pg += f'<div class="pg"><img class="wm" src="{SK}/logo.png">{top}<div class="part">ข้อ {k+1}–{k+g} · แสดงวิธีคิดในช่องว่าง</div><div class="grid">{"".join(C_[k:k+g])}</div>{sign if p == len(G)-1 else ""}{foot(p+1)}</div>'
     k += g
 open('hw.html', 'w', encoding='utf-8').write(wrap(pg))
 row = lambda i: f'<div class="row"><span class="k">{i+1}</span><span class="a">{Q[i][2]}</span><span class="s">{SOL[i].replace(" · ", "<br>")}<br><small>{Q[i][0]} · {src(Q[i][3])}</small></span></div>'
 kp = ''.join(f'<div class="pg key"><img class="wm" src="{SK}/logo.png">{hd("เฉลยการบ้าน เศษส่วนและทศนิยม", "เฉลย") if p == 0 else ""}<div style="height:2mm"></div>{"".join(row(i) for i in r)}{foot("เฉลย " + str(p+1))}</div>' for p, r in enumerate((range(0, 10), range(10, 20))))
 open('hw_key.html', 'w', encoding='utf-8').write(wrap(kp)); print('ok')
+
