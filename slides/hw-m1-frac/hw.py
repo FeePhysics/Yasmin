@@ -29,7 +29,7 @@ assert (F(1, 4) * (F(2, 3) + F(2, 5))) / (F(5, 9) - F(1, 5)) == F(3, 4)
 assert [(x, y, z) for x in range(1, 10) for y in range(1, 30) for z in range(1, 30) if x + 1 / (y + 1 / (z + F(3, 4))) == F(46, 39)] == [(1, 5, 1)]
 assert F(1500, 50) * F(25, 2) == 375
 T = [t for t in range(1, 2000) if t % 35 == 0 and (t - F(3, 7) * t) * F(2, 5) == 72]; assert T == [315]; assert F(3, 5) * (T[0] - F(3, 7) * T[0]) == 108
-SRC_A = 'แนวข้อสอบเข้า ม.1'  # ชื่อ/ปีข้อสอบชุดแรก (รอครูยืนยัน)
+SRC_A = 'Change ปี 2559'
 nw = lambda x: f'<span class="nw">{x}</span>'
 Q = [
  ('ทศนิยม', f'จงเขียน {M(fr(12, 60))} เป็นทศนิยม', '0.2', 'CP67 ตอนที่ 1 ข้อ 5'),
