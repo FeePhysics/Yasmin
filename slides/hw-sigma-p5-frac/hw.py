@@ -34,13 +34,13 @@ a10 = F(1, 3) * (T[0] - F(2, 5) * T[0]); assert a10 == 120
 P1 = [
  (f'จงเขียน {M(fr(18, 75))} เป็นทศนิยม', '0.24',
   f'{fr(18,75)} = {fr(6,25)} = {fr(24,100)} = 0.24'),
- (f'จงหาผลบวกของจำนวนที่น้อยที่สุดกับมากที่สุด<br><span class="nw" style="font-size:.86em">50.002 &nbsp;50.0008 &nbsp;50.02 &nbsp;50.2 &nbsp;50.00007</span>', '100.20007',
+ (f'จงหาผลบวกของจำนวนที่น้อยที่สุดกับมากที่สุด<br>50.002, &nbsp;50.0008, &nbsp;50.02, &nbsp;50.2, &nbsp;50.00007', '100.20007',
   'น้อยที่สุด 50.00007 · มากที่สุด 50.2 · 50.2 + 50.00007 = 100.20007'),
  (f'จงหาผลคูณ {M("2.45 × 3.6")}', '8.82',
   '245 × 36 = 8,820 · ทศนิยมรวม 3 ตำแหน่ง → 8.820 = 8.82'),
  (f'จงหาผลหารของ {M("0.084 ÷ 0.24")}', '0.35',
   '0.084 ÷ 0.24 = 8.4 ÷ 24 (เลื่อนจุด 2 ตำแหน่ง) = 0.35'),
- (f'A คือจำนวนนับที่มากที่สุดที่ประมาณเป็นจำนวนเต็มร้อยได้ {nw("4,500")} และ B คือ {nw("37.508")} ประมาณเป็นจำนวนเต็มหน่วย จงหา {nw("A + B")}', '4,587',
+ (f'A คือจำนวนนับที่มากที่สุดที่ประมาณเป็นหลักร้อยได้ {nw("4,500")} และ B คือ {nw("37.508")} ประมาณเป็นจำนวนเต็มหน่วย จงหา {nw("A + B")}', '4,587',
   'ปัดเป็น 4,500 ได้ตั้งแต่ 4,450 ถึง 4,549 → A = 4,549 · 37.508 ≈ 38 → B = 38 · A + B = 4,587'),
  (f'ให้ {M("A = 0.1 + 0.2 + 0.3 + … + 0.9")}<br>{M("B = 1.1 + 1.2 + 1.3 + … + 1.9")}<br>จงหาค่าของ {M("A × B")}', '60.75',
   'A = (0.1 + 0.9) × 9 ÷ 2 = 4.5 · B = (1.1 + 1.9) × 9 ÷ 2 = 13.5 · 4.5 × 13.5 = 60.75'),
@@ -50,7 +50,7 @@ P1 = [
   f'{fr(28,12)} − {fr(10,12)} + {fr(15,12)} = {fr(33,12)} = {fr(11,4)} = {mx(2,3,4)}'),
  (f'จงหาค่าของ {M("(" + mx(2, 1, 4) + " ÷ " + mx(1, 1, 8) + ") × " + fr(3, 4))} (ตอบเป็นจำนวนคละ)', show(a9),
   f'{fr(9,4)} × {fr(8,9)} = 2 · 2 × {fr(3,4)} = {fr(3,2)} = {mx(1,1,2)}'),
- (f'แม่ใช้เงิน {fr(2, 5)} ของเงินทั้งหมดซื้อกับข้าว และใช้ {fr(1, 3)} ของเงินที่เหลือจ่ายค่าน้ำ แม่เหลือเงิน {nw("240 บาท")} แม่จ่ายค่าน้ำกี่บาท', '120 บาท',
+ (f'แม่ใช้เงิน {fr(2, 5)} ของเงินทั้งหมดซื้อกับข้าว และใช้ {fr(1, 3)} ของที่เหลือจ่ายค่าน้ำ ยังเหลือเงิน {nw("240 บาท")} แม่จ่ายค่าน้ำกี่บาท', '120 บาท',
   f'เหลือหลังซื้อกับข้าว {fr(3,5)} · เหลือสุดท้าย {fr(2,3)} × {fr(3,5)} = {fr(2,5)} ของทั้งหมด = 240 → ทั้งหมด 600 บาท · ค่าน้ำ = {fr(1,3)} × 360 = 120 บาท'),
 ]
 
@@ -113,39 +113,54 @@ note = '<div class="note"><b>คำชี้แจง</b> &nbsp;แสดงว�
 sign = '<div class="sign"><span>วันที่ส่ง <i></i></span><span>ลงชื่อผู้ปกครอง <i></i></span><span>ผู้ตรวจ <i></i></span></div>'
 item = lambda i, q: f'<div class="it"><div class="qq"><span class="no">{i+1}.</span><span class="tx">{q[0]}</span></div><div class="ans">ตอบ <i></i></div></div>'
 ft = lambda t: f'<div class="ft"><span>{t}</span><span>ครูยาสมิน</span><span>{BR}</span></div>'
-# ---------- รูปแบบหน้าใบงาน (จัดใหม่: หัวกระดาษกะทัดรัด · กรอบโจทย์ + พื้นที่แสดงวิธีทำ + ช่องตอบ) ----------
-CSS += """
-.pg{padding:9mm 13mm 12mm}
-.hd2{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:.6mm solid #000;padding-bottom:1.5mm}
-.hd2 .l .br{font-size:12.5pt;font-weight:700;letter-spacing:.9mm}
-.hd2 .l h1{font-size:22pt;font-weight:700;line-height:1.05}
-.hd2 .r{text-align:right;font-size:14pt;line-height:1.2}
-.hd2 .r b{display:inline-block;border:.35mm solid #000;border-radius:1.5mm;padding:0 2.5mm;font-size:13pt}
-.info{margin:2mm 0 .5mm;font-size:15pt}
-.inst{font-size:13pt;color:#222;margin-bottom:1.5mm}
-.inst b{font-weight:700}
-.list{gap:2.5mm 4mm;margin-top:0}
-.it{border:.35mm solid #000;border-radius:2mm;padding:0;overflow:hidden}
-.qh{display:flex;gap:2mm;align-items:flex-start;background:#efefef;border-bottom:.3mm solid #000;padding:1.2mm 2.5mm 1.2mm 1.5mm;font-size:14.5pt;line-height:1.28}
-.qh .no{flex:none;width:7mm;height:7mm;border-radius:50%;background:#000;color:#fff;font-weight:700;font-size:13pt;display:flex;align-items:center;justify-content:center;margin-top:.4mm}
-.qh .tx{flex:1;min-width:0}
-.wk{flex:1;min-height:17mm;position:relative;background-image:radial-gradient(circle,#c4c4c4 .28mm,transparent .3mm);background-size:5mm 5mm;background-position:2.5mm 2.5mm}
-.wk span{position:absolute;left:2mm;top:.6mm;font-size:11.5pt;color:#555;background:#fff;padding:0 1mm}
-.an2{position:absolute;right:2.5mm;bottom:2mm;display:flex;align-items:center;gap:2mm;font-size:14pt;font-weight:700;background:#fff;padding-left:1.5mm}
-.an2 i{display:inline-block;width:30mm;height:7mm;border:.3mm solid #000;border-radius:1mm}
-.p2 .qh{font-size:16pt;line-height:1.35;align-items:center}.p2 .qh .no{margin-top:0}.p2 .wk{min-height:30mm}.p2 .list{gap:4mm 5mm}
-.sign{margin-top:2mm;border:0;border-top:.3mm solid #000;border-radius:0;padding:1.2mm 0 0;font-size:14pt}
-"""
-top = lambda t, n: f'<div class="hd2"><div class="l"><div class="br">{BR.upper()}</div><h1>{t}</h1></div><div class="r">ชั้นประถมศึกษาปีที่ 5<br><b>{n} ข้อ</b></div></div>'
-note = '<div class="inst"><b>คำชี้แจง</b> &nbsp;แสดงวิธีทำในพื้นที่ใต้โจทย์ แล้วเขียนคำตอบสุดท้ายลงในกรอบ “ตอบ”</div>'
-item = lambda i, q: f'<div class="it"><div class="qh"><span class="no">{i+1}</span><span class="tx">{q[0]}</span></div><div class="wk"><span>วิธีทำ</span><div class="an2">ตอบ <i></i></div></div></div>'
-T1, T2 = 'การบ้าน เรื่อง เศษส่วนและทศนิยม', 'การบ้าน เรื่อง เศษส่วนซ้อน'
-p1 = f'<div class="pg">{top(T1, 10)}{info(10)}{note}<div class="list">{"".join(item(i, q) for i, q in enumerate(P1))}</div>{sign}{ft(T1)}</div>'
-p2 = f'<div class="pg p2">{top(T2, 6)}{info(6)}{note}<div class="list">{"".join(item(i, q) for i, q in enumerate(P2))}</div>{sign}{ft(T2)}</div>'
+# ---------- รูปแบบหน้า: ติวเนื้อหาเตรียมสอบเข้า ม.1 · เรื่อง เศษส่วนและทศนิยม ----------
+NV = '#1b3461'
+CSS = CSS.split('.key .row')[0] + """
+.pg{padding:0 0 11mm;display:flex;flex-direction:column}
+.band{background:%(nv)s;color:#fff;padding:4mm 14mm 3.5mm;display:flex;align-items:center;justify-content:space-between;border-bottom:1.6mm solid #e0b23a}
+.band .br{font-size:12pt;letter-spacing:1.2mm;color:#e9c76b;font-weight:700}
+.band h1{font-size:23pt;font-weight:700;line-height:1.05}
+.band h2{font-size:17pt;font-weight:400;line-height:1.15;color:#dfe6f3}
+.band .tg{text-align:right;font-size:14pt;line-height:1.35}
+.band .tg b{display:inline-block;background:#e0b23a;color:%(nv)s;border-radius:1.5mm;padding:0 3.5mm;font-size:16pt}
+.body{flex:1;min-height:0;padding:3mm 14mm 0;display:flex;flex-direction:column}
+.info{display:flex;gap:4mm;font-size:15pt;margin:0 0 1.5mm}.info span{white-space:nowrap}.info i{flex:1;border-bottom:.3mm dotted #000;font-style:normal}
+.sec{display:flex;align-items:baseline;justify-content:space-between;border-bottom:.4mm solid %(nv)s;margin-bottom:1mm}
+.sec b{font-size:16.5pt;color:%(nv)s;font-weight:700}.sec span{font-size:13pt;color:#555}
+.list{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(min-content,1fr);column-gap:0}
+.it{min-height:0;display:flex;flex-direction:column;padding:1.8mm 4mm 1.6mm 0;border:0;border-radius:0;border-bottom:.25mm solid #b9c2d3}
+.it:nth-child(2n) .ans{right:0}.it:nth-child(odd) .ans{right:4mm}.it:nth-child(2n){padding:1.8mm 0 1.6mm 4mm;border-left:.25mm solid #b9c2d3}
+.it:nth-last-child(-n+2){border-bottom:0}
+.qq{display:flex;gap:2mm;font-size:14pt;line-height:1.25}
+.qq .no{flex:none;width:6.6mm;height:6.6mm;border-radius:50%%;background:%(nv)s;color:#fff;font-size:12.5pt;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:.5mm}
+.qq .tx{flex:1;min-width:0}
+.sp{flex:1;min-height:12.5mm}.it{position:relative}
+.ans{position:absolute;right:0;bottom:1.6mm;font-size:14.5pt;font-weight:700;color:%(nv)s;white-space:nowrap}
+.ans i{display:inline-block;width:30mm;border-bottom:.35mm solid #000;margin-left:1.5mm}
+.p2 .qq{font-size:16.5pt;line-height:1.35;align-items:center}.p2 .qq .no{margin-top:0}
+.sign{display:flex;justify-content:space-between;font-size:14pt;border:0;border-radius:0;border-top:.4mm solid %(nv)s;padding:1.3mm 0 0;margin-top:1mm}
+.sign span{white-space:nowrap}.sign i{display:inline-block;width:27mm;border-bottom:.3mm dotted #000}
+.ft{position:absolute;bottom:4mm;left:14mm;right:14mm;display:flex;justify-content:space-between;font-size:12pt;color:#666}
+.key .body{padding-top:2mm}
+.key .row{display:grid;grid-template-columns:8mm 30mm 1fr;gap:3mm;border-bottom:.25mm solid #c9cfdb;padding:.3mm 0;align-items:center}
+.key .k{font-weight:700;font-size:15pt;text-align:right;color:%(nv)s}.key .a{font-weight:700;font-size:15pt;text-align:center;border:.3mm solid %(nv)s;border-radius:1mm;padding:.2mm 0}
+.key .s{font-size:12.5pt;line-height:1.1}.key .fr{font-size:.85em;line-height:1}
+.key .sec{margin-top:1.5mm}
+""" % {'nv': NV}
+TITLE, SUB = 'ติวเนื้อหาเตรียมสอบเข้า ม.1', 'เรื่อง เศษส่วนและทศนิยม'
+band = lambda tag: f'<div class="band"><div><div class="br">{BR.upper()}</div><h1>{TITLE}</h1><h2>{SUB}</h2></div><div class="tg"><b>{tag}</b><br>ชั้นประถมศึกษาปีที่ 5</div></div>'
+info = lambda n: f'<div class="info"><span>ชื่อ-นามสกุล</span><i></i><span>เลขที่</span><i style="flex:.2"></i><span>คะแนน</span><i style="flex:.2"></i><span>/ {n}</span></div>'
+sec = lambda t, r: f'<div class="sec"><b>{t}</b><span>{r}</span></div>'
+item = lambda i, q: f'<div class="it"><div class="qq"><span class="no">{i+1}</span><span class="tx">{q[0]}</span></div><div class="sp"></div><div class="ans">ตอบ<i></i></div></div>'
+sign = '<div class="sign"><span>วันที่ส่ง <i></i></span><span>ลงชื่อผู้ปกครอง <i></i></span><span>ผู้ตรวจ <i></i></span></div>'
+ft = lambda n: f'<div class="ft"><span>{TITLE} · {SUB}</span><span>ครูยาสมิน · {BR}</span><span>{n}</span></div>'
+HINT = 'แสดงวิธีทำใต้โจทย์ · เขียนคำตอบบนเส้น'
+p1 = f'<div class="pg">{band("การบ้าน")}<div class="body">{info(10)}{sec("ตอนที่ 1 &nbsp;เศษส่วนและทศนิยม", HINT)}<div class="list">{"".join(item(i, q) for i, q in enumerate(P1))}</div>{sign}</div>{ft("หน้า 1/2")}</div>'
+p2 = f'<div class="pg p2">{band("การบ้าน")}<div class="body">{info(6)}{sec("ตอนที่ 2 &nbsp;เศษส่วนซ้อน", HINT)}<div class="list">{"".join(item(i, q) for i, q in enumerate(P2))}</div>{sign}</div>{ft("หน้า 2/2")}</div>'
 W = lambda b: f'<!doctype html><meta charset=utf-8><title>hw</title><style>{CSS}</style><body>{b}</body>'
 open('hw.html', 'w', encoding='utf-8').write(W(p1 + p2))
 row = lambda i, q: f'<div class="row"><span class="k">{i+1}.</span><span class="a">{q[1]}</span><span class="s">{q[2]}</span></div>'
-kp = (f'<div class="pg key">{top("เฉลยการบ้าน เศษส่วนและทศนิยม · เศษส่วนซ้อน", 16)}'
-      f'<h2>ตอนที่ 1 &nbsp;เศษส่วนและทศนิยม</h2>{"".join(row(i, q) for i, q in enumerate(P1))}'
-      f'<h2>ตอนที่ 2 &nbsp;เศษส่วนซ้อน</h2>{"".join(row(i, q) for i, q in enumerate(P2))}{ft("เฉลย")}</div>')
+kp = (f'<div class="pg key">{band("เฉลย")}<div class="body">'
+      f'{sec("ตอนที่ 1 &nbsp;เศษส่วนและทศนิยม", "คำตอบ · วิธีคิดโดยย่อ")}{"".join(row(i, q) for i, q in enumerate(P1))}'
+      f'{sec("ตอนที่ 2 &nbsp;เศษส่วนซ้อน", "")}{"".join(row(i, q) for i, q in enumerate(P2))}</div>{ft("เฉลย")}</div>')
 open('hw_key.html', 'w', encoding='utf-8').write(W(kp)); print('ok')
