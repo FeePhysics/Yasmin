@@ -7,14 +7,14 @@ DUE_TH = 'วันอังคารที่ 5 มกราคม 2570'
 
 CSS = FONTS + BASE + '''body{font-family:PX}
 .pg{padding:11mm 13mm 9mm}
-.hd{display:flex;justify-content:space-between;align-items:flex-end;padding-left:4mm;border-left:2.2mm solid #000}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;padding-left:4mm;border-left:1mm solid #000}
 .hd .br{font-size:8pt;font-weight:600;letter-spacing:1.1mm;line-height:1.6;color:#333;margin-bottom:1.6mm}
 .hd h1{font-size:17pt;font-weight:600;line-height:1.35}.hd h2{font-size:10.5pt;font-weight:400;line-height:1.5;color:#222}
 .hd .r{text-align:right;font-size:9.5pt;line-height:1.6}.hd .r b{display:inline-block;font-size:11pt;font-weight:600;border:.35mm solid #000;border-radius:5mm;padding:.3mm 4mm;margin-bottom:1mm}
 .due{display:flex;align-items:stretch;margin:4.5mm 0 0;border:.35mm solid #000;border-radius:2.5mm;overflow:hidden;font-size:10pt;line-height:1.5}
-.due .t{background:#000;color:#fff;font-weight:600;padding:1.3mm 4.5mm;display:flex;align-items:center;gap:2mm}
-.due .t i{display:inline-block;width:3.4mm;height:3.4mm;border:.35mm solid #fff;border-radius:.6mm;position:relative}
-.due .t i:before{content:"";position:absolute;left:0;right:0;top:.9mm;border-top:.35mm solid #fff}
+.due .t{font-weight:600;padding:1.3mm 4.5mm;display:flex;align-items:center;gap:2mm;border-right:.35mm solid #000}
+.due .t i{display:inline-block;width:3.4mm;height:3.4mm;border:.35mm solid #000;border-radius:.6mm;position:relative}
+.due .t i:before{content:"";position:absolute;left:0;right:0;top:.9mm;border-top:.35mm solid #000}
 .due .d{flex:1;display:flex;align-items:center;justify-content:space-between;padding:1.3mm 4.5mm}
 .due .d b{font-size:11.5pt;font-weight:600;letter-spacing:.1mm}.due .d span{font-size:9pt;color:#333}
 .info{font-size:10pt;margin:3.5mm 0 3.5mm;color:#222}
