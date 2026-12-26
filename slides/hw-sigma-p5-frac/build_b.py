@@ -50,3 +50,18 @@ kp = (f'<div class="pg key">{hd("เฉลย", "ชั้น ป.5 · 16 ข้
       f'{sec("ตอนที่ 1 &nbsp;เศษส่วนและทศนิยม").replace("แสดงวิธีทำในกรอบ แล้วเขียนคำตอบในช่อง “ตอบ”", "คำตอบ · วิธีคิดโดยย่อ")}{"".join(row(i, q) for i, q in enumerate(P1))}'
       f'{sec("ตอนที่ 2 &nbsp;เศษส่วนซ้อน").replace("แสดงวิธีทำในกรอบ แล้วเขียนคำตอบในช่อง “ตอบ”", "")}{"".join(row(i, q) for i, q in enumerate(P2))}{ft("เฉลย")}</div>')
 open('hw_key.html', 'w', encoding='utf-8').write(W(kp)); print('ok')
+
+# ---------- เฉลยในข้อ: หน้าตาเหมือนการบ้าน คำตอบอยู่ในช่อง "ตอบ" + วิธีคิดในกรอบ ----------
+CSS += """.sol .sp{display:flex;flex-direction:column;justify-content:flex-start;padding:.8mm 0 .6mm 9.5mm;font-size:9pt;line-height:1.42;color:#222}
+.sol .sp .st{display:block;white-space:nowrap}.sol .sp .st:before{content:"▸ ";font-size:.8em;color:#555}.sol .sp .fr{font-size:.85em}
+.sol .ans i{width:auto;min-width:27mm;height:auto;min-height:6.5mm;display:inline-flex;align-items:center;justify-content:center;padding:.3mm 2.5mm;font-style:normal;font-size:10.5pt;font-weight:600;border-width:.5mm}
+.sol .ans i .fr{font-size:.8em}"""
+def itemS(i, q, inline):
+    tx = q[0].replace('<span class="ln">', f'<span class="ln"><span class="no">{i+1}</span>', 1) if inline else q[0]
+    no = '' if inline else f'<span class="no">{i+1}</span>'
+    st = ''.join(f'<span class="st">{x}</span>' for x in q[2].replace(' → ทั้งหมด', ' · ทั้งหมด').split(' · '))
+    return f'<div class="it"><div class="q">{no}<div class="tx">{tx}</div></div><div class="sp">{st}</div><div class="ans">ตอบ <i>{q[1]}</i></div></div>'
+s1 = f'<div class="pg sol">{hd("เฉลย", "ชั้น ป.5 · 2 ตอน · 16 ข้อ")}<div style="height:4mm"></div>{sec("ตอนที่ 1 &nbsp;เศษส่วนและทศนิยม (10 ข้อ)").replace("แสดงวิธีทำในกรอบ แล้วเขียนคำตอบในช่อง “ตอบ”", "เฉลยพร้อมวิธีคิดในแต่ละข้อ")}<div class="list">{"".join(itemS(i, q, False) for i, q in enumerate(P1))}</div>{ft("เฉลย หน้า 1/2")}</div>'
+s2 = f'<div class="pg p2 sol">{hd("เฉลย", "ชั้น ป.5 · 2 ตอน · 16 ข้อ")}<div style="height:4mm"></div>{sec("ตอนที่ 2 &nbsp;เศษส่วนซ้อน (6 ข้อ)").replace("แสดงวิธีทำในกรอบ แล้วเขียนคำตอบในช่อง “ตอบ”", "เฉลยพร้อมวิธีคิดในแต่ละข้อ")}<div class="list">{"".join(itemS(i, q, True) for i, q in enumerate(P2))}</div>{ft("เฉลย หน้า 2/2")}</div>'
+open('hw_sol.html', 'w', encoding='utf-8').write(f'<!doctype html><meta charset=utf-8><title>sol</title><style>{CSS}</style><body>{s1}{s2}</body>')
+print('ok sol')
