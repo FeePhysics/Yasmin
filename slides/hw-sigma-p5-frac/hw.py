@@ -137,7 +137,7 @@ CSS = CSS.split('.key .row')[0] + """
 .sp{flex:1;min-height:12.5mm}.it{position:relative}
 .ans{position:absolute;right:0;bottom:1.6mm;font-size:14.5pt;font-weight:700;color:%(nv)s;white-space:nowrap}
 .ans i{display:inline-block;width:30mm;border-bottom:.35mm solid #000;margin-left:1.5mm}
-.p2 .qq{font-size:16.5pt;line-height:1.35;align-items:center}.p2 .qq .no{margin-top:0}
+.p2 .qq{font-size:16.5pt;line-height:1.35}.p2 .qq .tx{padding-left:8.6mm;text-indent:-8.6mm}.p2 .qq .tx .no{display:inline-flex;vertical-align:middle;margin:0 2mm 0 0;text-indent:0}.p2 .qq .tx>*{text-indent:0}
 .sign{display:flex;justify-content:space-between;font-size:14pt;border:0;border-radius:0;border-top:.4mm solid %(nv)s;padding:1.3mm 0 0;margin-top:1mm}
 .sign span{white-space:nowrap}.sign i{display:inline-block;width:27mm;border-bottom:.3mm dotted #000}
 .ft{position:absolute;bottom:4mm;left:14mm;right:14mm;display:flex;justify-content:space-between;font-size:12pt;color:#666}
@@ -156,7 +156,8 @@ sign = '<div class="sign"><span>วันที่ส่ง <i></i></span><span>
 ft = lambda n: f'<div class="ft"><span>{TITLE} · {SUB}</span><span>ครูยาสมิน · {BR}</span><span>{n}</span></div>'
 HINT = 'แสดงวิธีทำใต้โจทย์ · เขียนคำตอบบนเส้น'
 p1 = f'<div class="pg">{band("การบ้าน")}<div class="body">{info(10)}{sec("ตอนที่ 1 &nbsp;เศษส่วนและทศนิยม", HINT)}<div class="list">{"".join(item(i, q) for i, q in enumerate(P1))}</div>{sign}</div>{ft("หน้า 1/2")}</div>'
-p2 = f'<div class="pg p2">{band("การบ้าน")}<div class="body">{info(6)}{sec("ตอนที่ 2 &nbsp;เศษส่วนซ้อน", HINT)}<div class="list">{"".join(item(i, q) for i, q in enumerate(P2))}</div>{sign}</div>{ft("หน้า 2/2")}</div>'
+item2 = lambda i, q: f'<div class="it"><div class="qq"><span class="tx"><span class="no">{i+1}</span>{q[0]}</span></div><div class="sp"></div><div class="ans">ตอบ<i></i></div></div>'
+p2 = f'<div class="pg p2">{band("การบ้าน")}<div class="body">{info(6)}{sec("ตอนที่ 2 &nbsp;เศษส่วนซ้อน", HINT)}<div class="list">{"".join(item2(i, q) for i, q in enumerate(P2))}</div>{sign}</div>{ft("หน้า 2/2")}</div>'
 W = lambda b: f'<!doctype html><meta charset=utf-8><title>hw</title><style>{CSS}</style><body>{b}</body>'
 open('hw.html', 'w', encoding='utf-8').write(W(p1 + p2))
 row = lambda i, q: f'<div class="row"><span class="k">{i+1}.</span><span class="a">{q[1]}</span><span class="s">{q[2]}</span></div>'
