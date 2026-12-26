@@ -217,7 +217,7 @@ css=ns['css']+f'''
 '''
 DEFS=f'<svg width="0" height="0" style="position:absolute"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{NAVY}"/></marker></defs></svg>'
 def header(no,topic,right):
-    return f'<div class="bar"><span></span><div class="ttl"><span class="main"><b>{no}</b>แบบฝึกหัด เรื่อง เส้นขนาน</span><span class="lev">(คณิตศาสตร์ ป.5 · {topic})</span></div><span class="pill">{right}</span></div>'
+    return f'<div class="bar"><span></span><div class="ttl"><span class="main"><b>{no}</b>แบบฝึกหัด เรื่อง เส้นขนาน</span><span class="lev">{topic} · <b class="hdue">กำหนดส่งการบ้าน วันจันทร์ที่ 4/1/70</b></span></div><span class="pill">{right}</span></div>'
 def part(p,d,s=''):return f'<div class="part"><span class="p">{p}</span><span class="d">{d}</span><span class="s">{s}</span></div>'
 N1=len(I1);N2=len(I2);N3=len(I3);N4=len(I4);N5=0;TOT=N1+N2+N3+N4+N5
 info=f'<div class="info"><span>ชื่อ - นามสกุล</span><span class="fill" style="flex:1"></span><span>ชั้น</span><span class="fill" style="width:16mm"></span><span>เลขที่</span><span class="fill" style="width:14mm"></span><span>คะแนน</span><span class="fill" style="width:16mm"></span><span>/ {TOT}</span></div>'
@@ -227,14 +227,14 @@ N1=len(I1);N2=len(I2);N3=len(I3);N4=len(I4);TOT=N1+N2+N3+N4
 info=f'<div class="info"><span>ชื่อ - นามสกุล</span><span class="fill" style="flex:1"></span><span>ชั้น</span><span class="fill" style="width:16mm"></span><span>เลขที่</span><span class="fill" style="width:14mm"></span><span>คะแนน</span><span class="fill" style="width:16mm"></span><span>/ {TOT}</span></div>'
 EXT='<span class="n exn">ตัวอย่าง</span>'
 DUE='<div class="due"><b>กำหนดส่งการบ้าน</b> วันจันทร์ที่ 4/1/70</div>'
-FDUE='<span class="fdue">กำหนดส่ง วันจันทร์ที่ 4/1/70</span>'
+FDUE='<span style="width:40mm"></span>'
 def FT(n=None):return f'<div class="ft">{FDUE}<span>{n or ""}</span><span style="width:40mm"></span></div>'
 def build(K):
     s1=1;s2=s1+N1;s3=s2+N2;s4=s3+N3
     box1=f'<div class="box nb"><div class="bh">ความรู้ก่อนทำ</div><div class="kp"><b class="kt">เส้นขนาน</b><span class="kd">เส้นตรงสองเส้นในระนาบเดียวกัน ที่<b>ห่างเท่ากันตลอด</b> จึงไม่ตัดกัน · ใช้สัญลักษณ์ <b>//</b> เช่น {nm("l","AB")} // {nm("l","XY")}</span></div><div class="kp"><b class="kt">ระยะห่าง</b><span class="kd">ความยาวของเส้นที่<b>ตั้งฉาก</b>กับเส้นขนานทั้งสองเส้น (มีเครื่องหมายมุมฉาก) · <u>เส้นเอียงไม่ใช่ระยะห่าง</u></span></div><div class="kp"><b class="kt">วิธีวัด</b><span class="kd">วางเลข <b>0</b> ของไม้บรรทัดที่ปลายเส้นตั้งฉากด้านหนึ่ง แล้วอ่านค่าที่ปลายอีกด้าน · ตอบเป็น <b>ซม.</b></span></div></div>'
     e1=f'<div class="it ex">{EXT}<div class="fg mm">{EX1}</div><div class="ans">ระยะห่าง =<span class="bl filled">1.5 ซม.</span></div></div>'
     g1=e1+''.join(f'<div class="it"><span class="n">{s1+i}</span><div class="fg mm">{sv}</div><div class="ans">ระยะห่าง =<span class="bl">{fmt(d)+" ซม." if K else ""}</span></div></div>' for i,(sv,d) in enumerate(I1))
-    p1=f'<div class="pg pg1">{DEFS}<img class="wm" src="logo.png">{header(1,"ระยะห่างระหว่างเส้นขนาน","ตอนที่ 1")}{info}{DUE}{box1}{part("ก","ใช้ไม้บรรทัดวัดระยะห่างระหว่างเส้นขนานต่อไปนี้",f"ข้อ {s1}–{s2-1} · ตอบเป็นเซนติเมตร")}<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))">{g1}</div>{FT(1)}</div>'
+    p1=f'<div class="pg pg1">{DEFS}<img class="wm" src="logo.png">{header(1,"ระยะห่างระหว่างเส้นขนาน","ตอนที่ 1")}{info}{box1}{part("ก","ใช้ไม้บรรทัดวัดระยะห่างระหว่างเส้นขนานต่อไปนี้",f"ข้อ {s1}–{s2-1} · ตอบเป็นเซนติเมตร")}<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))">{g1}</div>{FT(1)}</div>'
     box2=f'<div class="box nb"><div class="bh">วิธีดูเส้นขนาน</div><div class="kp"><b class="kt">ขั้นที่ 1</b><span class="kd">ลองต่อเส้นให้ยาวออกไปในใจ ถ้า<b>ตัดกัน</b>หรือ<b>จะตัดกัน</b> → ไม่ขนาน ทำ <b>×</b></span></div><div class="kp"><b class="kt">ขั้นที่ 2</b><span class="kd">ถ้าเอียง<b>ไปทางเดียวกัน</b>และ<b>ห่างเท่ากันตลอด</b> → ขนาน ทำ <b>✓</b></span></div><div class="kp"><b class="kt">ข้อควรจำ</b><span class="kd">ความยาวของเส้นไม่สำคัญ เส้นสั้นกับเส้นยาวก็ขนานกันได้</span></div></div>'
     e2=f'<div class="it ex">{EXT}<div class="fg">{EX2a}</div><div class="ans"><span class="ck filled">✓</span></div></div>'
     g2=e2+''.join(f'<div class="it"><span class="n">{s2+i}</span><div class="fg">{sv}</div><div class="ans"><span class="ck">{("✓" if p else "×") if K else ""}</span></div></div>' for i,(sv,p) in enumerate(I2))
@@ -254,6 +254,9 @@ def build(K):
     if K: h=h.replace('"pill">ตอนที่','"pill">เฉลย ตอนที่')
     return h
 BW='''
+.bar .lev{white-space:nowrap;font-size:10pt!important;text-decoration:none!important;border:none!important}
+.hdue{border:1.3px solid #000;border-radius:2mm;padding:0 2mm;margin-left:1mm;font-weight:700}
+
 .box.nb{padding:1.6mm 3mm 1.6mm!important;line-height:1.35!important;font-size:8.8pt!important;display:block}
 .bh{display:inline-block;background:#000!important;color:#fff!important;border-radius:3mm;padding:.3mm 3.4mm;font-size:9.2pt;font-weight:700;margin-bottom:1mm}
 .kp{display:grid;grid-template-columns:25mm 1fr;align-items:center;gap:2.4mm;padding:.7mm 0;border-top:1px dotted #888}
