@@ -44,16 +44,26 @@ def build(j):
     good = [it[1] for it in right if it[3] >= .5]
     gc = [c for c, v in s['cat'].items() if v[2] >= .7]
     st = ([f'ทำได้ดีในหมวด {", ".join(gc)}'] if gc else []) + ([f'ทำ<b>ข้อยาก</b>ได้ (เพื่อนทำได้ไม่ถึงครึ่งห้อง): {", ".join(hard)}'] if hard else [])
+    if not gc:
+        bc = max(s['cat'].items(), key=lambda x: (x[1][2], x[1][0]))
+        if bc[1][0] > 0: st.insert(0, f'หมวดที่ทำได้ดีที่สุด: <b>{bc[0]}</b> ({bc[1][0]}/{bc[1][1]} ข้อ)')
+    if good and len(st) < 2: st.append(f'ทำข้อพื้นฐานได้ถูก: {", ".join(list(dict.fromkeys(good))[:4])}')
+    st = st or ['—']
     wcat = OrderedDict()
     for it in wrong:
         if it[3] < .6: wcat.setdefault(TOP2CAT[it[1]], 0); wcat[TOP2CAT[it[1]]] += 1
-    wk = [f'<b>{c}</b> (พลาด {k} ข้อ)' for c, k in sorted(wcat.items(), key=lambda x: -x[1])] or ['—']
+    ws = sorted(wcat.items(), key=lambda x: -x[1])
+    wk = [f'<b>{c}</b> (พลาด {k} ข้อ)' for c, k in ws[:3]]
+    if len(ws) == 4: wk.append(f'<b>{ws[3][0]}</b> (พลาด {ws[3][1]} ข้อ)')
+    elif len(ws) > 4: wk.append(f'<b>{", ".join(c for c, _ in ws[3:])}</b> (พลาดหัวข้อละ {ws[-1][1]}{'' if ws[-1][1]==ws[3][1] else '–'+str(ws[3][1])} ข้อ)')
+    wk = wk or ['—']
     dev = []
     if care: dev.append(f'ข้อที่เพื่อนส่วนใหญ่ทำได้ แต่น้องยังทำผิด: <b>{", ".join(care)}</b> → ควรเพิ่มความรอบคอบและทวนพื้นฐาน')
     nd = [it[1] for it in wrong if it[2] == 'n']
     if nd: dev.append(f'ข้อที่ยังทำไม่ได้ (ไม่ได้ตอบ): {", ".join(nd)}')
-    for t in s['tests']:
-        if t[1] is not None and t[1] < t[3]: dev.append(f'คะแนน{t[0]} ({t[1]}/{t[2]}) ต่ำกว่าคะแนนเฉลี่ยของเพื่อนทั้งห้อง ({t[3]:.1f} คะแนน)')
+    low = [t for t in s['tests'] if t[1] is not None and t[1] < t[3]]
+    if len(low) == 1: t = low[0]; dev.append(f'คะแนน{t[0]} ({t[1]}/{t[2]}) ต่ำกว่าคะแนนเฉลี่ยของเพื่อนทั้งห้อง ({t[3]:.1f} คะแนน)')
+    elif low: dev.append('คะแนนทั้ง 2 ชุดต่ำกว่าคะแนนเฉลี่ยของเพื่อนทั้งห้อง (' + ', '.join(f'{t[0].replace("ทดสอบหลังติว ", "")}: {t[1]}/{t[2]} เทียบกับ {t[3]:.1f}' for t in low) + ')')
     weakc = list(dict.fromkeys(TOP2CAT[it[1]] for it in wrong))
     tips = [TIPS[c] for c in weakc if c in TIPS][:2] + ['ให้น้องอธิบายวิธีคิดให้ผู้ปกครองฟังวันละ 1 ข้อ']
     rk_note = f'คะแนนเท่ากับเพื่อนอีก {tied} คน' if tied else ''
@@ -82,8 +92,8 @@ body{{font-family:N;font-weight:500;color:#1f2a3d;background:#fff;width:794px;he
 .card{{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(22,48,90,.08)}}
 .stu{{margin:-44px 40px 0;position:relative;display:grid;grid-template-columns:1.15fr .85fr 1.35fr .85fr;align-items:center;padding:14px 8px}}
 .stu>div{{padding:0 16px;border-left:1px solid #e6ebf3}}.stu>div:first-child{{border:0}}
-.stu .lb{{font-size:11.5px;color:#8592a8}}.stu .nm{{font-size:28px;font-weight:700;color:#16305a;line-height:1.25}}
-.stu .v{{font-size:26px;font-weight:700;color:#16305a;line-height:1.2}}.stu .v small{{font-size:15px;color:#8592a8;font-weight:500}}
+.stu .lb{{font-size:11.5px;color:#8592a8}}.stu .nm{{white-space:nowrap;overflow:hidden;font-size:28px;font-weight:700;color:#16305a;line-height:1.25}}
+.stu .v{{white-space:nowrap;font-size:26px;font-weight:700;color:#16305a;line-height:1.2}}.stu .v small{{font-size:15px;color:#8592a8;font-weight:500}}
 .stu .rk .v{{color:#c7901a}}.cmp{{font-size:11.5px;font-weight:700;white-space:nowrap}}.stu .lb{{white-space:nowrap}}.cmp.up{{color:#23936a}}.cmp.dn{{color:#d0622f}}.cmp.eq{{color:#6f8cc0}}
 .sec{{padding:13px 40px 0}}.sec h2{{font-size:16px;font-weight:700;color:#16305a;margin-bottom:8px;display:flex;align-items:center;gap:8px}}
 .sec h2 i{{width:22px;height:22px;border-radius:7px;background:#16305a;color:#f5c542;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center}}
@@ -122,7 +132,7 @@ body{{font-family:N;font-weight:500;color:#1f2a3d;background:#fff;width:794px;he
 <div class="card bx y"><h3>🎯 จุดที่ต้องพัฒนา</h3><ul>{li(dev)}</ul></div>
 <div class="card bx bl"><h3>🏠 คำแนะนำสำหรับฝึกที่บ้าน</h3><ul>{li(tips)}</ul></div></div>
 <div class="ft"><span>* อันดับเรียงจากร้อยละข้อที่ทำถูกรวมทั้ง 2 ชุด เทียบกับเพื่อนทั้งห้อง {N} คน</span><span>ครูยาสมิน · <b>Sigma Junior Class</b></span></div>
-</div></body>'''
+</div><script>document.fonts.ready.then(()=>{{const pg=document.querySelector('.pg');const n=document.querySelector('.stu .nm');let z=28;while(n.scrollWidth>n.clientWidth&&z>16){{z--;n.style.fontSize=z+'px'}}let f=12.8;while(pg.scrollHeight>1123&&f>11){{f-=.2;document.querySelectorAll('.bx ul').forEach(u=>{{u.style.fontSize=f+'px';u.style.lineHeight='1.42'}})}}document.body.dataset.fit=1}})</script></body>'''
     open(f'r_{j}.html', 'w', encoding='utf-8').write(html)
     return s
 if __name__ == '__main__':
