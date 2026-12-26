@@ -142,8 +142,8 @@ NV = '#000'
 CSS = CSS.split('.key .row')[0] + """
 .pg{padding:0 0 11mm;display:flex;flex-direction:column}
 .band{background:#fff;color:#000;margin:0 14mm;padding:7mm 0 2.5mm;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:.7mm double #000;border-bottom-width:1.4mm;border-bottom-style:double}
-.band .br{font-size:12pt;letter-spacing:1.2mm;color:#000;font-weight:700}
-.band h1{font-size:23pt;font-weight:700;line-height:1.05}
+.band .br{font-size:12pt;letter-spacing:1.2mm;color:#000;font-weight:700;line-height:1.2;margin-bottom:2.2mm}
+.band h1{font-size:23pt;font-weight:700;line-height:1.2}
 .band h2{font-size:17pt;font-weight:400;line-height:1.15;color:#000}
 .band .tg{text-align:right;font-size:14pt;line-height:1.35}
 .band .tg b{display:inline-block;background:#fff;color:#000;border:.4mm solid #000;border-radius:1.5mm;padding:0 3.5mm;font-size:16pt}
@@ -155,28 +155,28 @@ CSS = CSS.split('.key .row')[0] + """
 .it{min-height:0;display:flex;flex-direction:column;padding:1.8mm 4mm 1.6mm 0;border:0;border-radius:0;border-bottom:.25mm solid #888}
 .it:nth-child(2n) .ans{right:0}.it:nth-child(odd) .ans{right:4mm}.it:nth-child(2n){padding:1.8mm 0 1.6mm 4mm;border-left:.25mm solid #888}
 .it:nth-last-child(-n+2){border-bottom:0}
-.qq{display:flex;gap:2.2mm;font-size:14.5pt;line-height:1.38}.ln{display:block;white-space:nowrap}.nums{display:flex;justify-content:space-between;width:100%%;font-size:.95em}.nums b{font-weight:400}
+.qq{display:flex;gap:2.2mm;font-size:13.5pt;line-height:1.4}.ln{display:block;white-space:nowrap}.nums{display:flex;justify-content:space-between;width:100%%;font-size:.95em}.nums b{font-weight:400}
 .qq .no{flex:none;width:6.6mm;height:6.6mm;border-radius:50%%;background:%(nv)s;color:#fff;font-size:12.5pt;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:.5mm}
 .qq .tx{flex:1;min-width:0;padding-left:8.8mm}.qq .ln>.no{display:inline-flex !important;vertical-align:middle;margin:0 2.2mm 0 -8.8mm !important}
 .sp{flex:1;min-height:12.5mm}.it{position:relative}
 .ans{position:absolute;right:0;bottom:1.6mm;font-size:14.5pt;font-weight:700;color:%(nv)s;white-space:nowrap}
 .ans i{display:inline-block;width:30mm;border-bottom:.35mm solid #000;margin-left:1.5mm}
-.p2 .qq{font-size:16pt;line-height:1.4}
+.p2 .qq{font-size:14.5pt;line-height:1.4}
 .sign{display:flex;justify-content:space-between;font-size:14pt;border:0;border-radius:0;border-top:.4mm solid %(nv)s;padding:1.3mm 0 0;margin-top:1mm}
 .sign span{white-space:nowrap}.sign i{display:inline-block;width:27mm;border-bottom:.3mm dotted #000}
-.ft{position:absolute;bottom:4mm;left:14mm;right:14mm;display:flex;justify-content:space-between;font-size:12pt;color:#000}
+.ft{position:absolute;bottom:4mm;left:14mm;right:14mm;display:flex;justify-content:space-between;font-size:12pt;color:#000;white-space:nowrap}
 .key .body{padding-top:2mm}
 .key .row{display:grid;grid-template-columns:8mm 30mm 1fr;gap:3mm;border-bottom:.25mm solid #888;padding:.3mm 0;align-items:center}
 .key .k{font-weight:700;font-size:15pt;text-align:right;color:%(nv)s}.key .a{font-weight:700;font-size:15pt;text-align:center;border:.3mm solid %(nv)s;border-radius:1mm;padding:.2mm 0}
 .key .s{font-size:12.5pt;line-height:1.1}.key .fr{font-size:.85em;line-height:1}
 .key .sec{margin-top:1.5mm}
 """ % {'nv': NV}
-TITLE, SUB = 'ติวเนื้อหาเตรียมสอบเข้า ม.1', 'เรื่อง เศษส่วนและทศนิยม'
+TITLE, SUB = 'ติวเนื้อหาเตรียมสอบเข้า ม.1', 'เรื่อง เศษส่วนและทศนิยม (โจทย์คล้ายข้อสอบจริง)'
 band = lambda tag: f'<div class="band"><div><div class="br">{BR.upper()}</div><h1>{TITLE}</h1><h2>{SUB}</h2></div><div class="tg"><b>{tag}</b><br>ชั้นประถมศึกษาปีที่ 5</div></div>'
-info = lambda n: f'<div class="info"><span>ชื่อ-นามสกุล</span><i></i><span>เลขที่</span><i style="flex:.2"></i><span>คะแนน</span><i style="flex:.2"></i><span>/ {n}</span></div>'
+info = lambda n: f'<div class="info"><span>ชื่อ-นามสกุล</span><i></i><span>รร.</span><i style="flex:.75"></i><span>คะแนน</span><i style="flex:.2"></i><span>/ {n}</span></div>'
 sec = lambda t, r: f'<div class="sec"><b>{t}</b><span>{r}</span></div>'
 sign = '<div class="sign"><span>วันที่ส่ง <i></i></span><span>ลงชื่อผู้ปกครอง <i></i></span><span>ผู้ตรวจ <i></i></span></div>'
-ft = lambda n: f'<div class="ft"><span>{TITLE} · {SUB}</span><span>ครูยาสมิน · {BR}</span><span>{n}</span></div>'
+ft = lambda n: f'<div class="ft"><span>{TITLE} · เรื่อง เศษส่วนและทศนิยม</span><span>ครูยาสมิน · {BR}</span><span>{n}</span></div>'
 HINT = 'แสดงวิธีทำใต้โจทย์ · เขียนคำตอบบนเส้น'
 p1 = f'<div class="pg">{band("การบ้าน")}<div class="body">{info(10)}{sec("ตอนที่ 1 &nbsp;เศษส่วนและทศนิยม", HINT)}<div class="list">{"".join(item(i, q) for i, q in enumerate(P1))}</div>{sign}</div>{ft("หน้า 1/2")}</div>'
 item2 = item
