@@ -3,7 +3,7 @@ src=open('/home/user/Yasmin/.claude/skills/CreatedbookbyYasmin/gen3.py').read().
 seg='\n'.join(src[86:src.index([l for l in src if l.startswith('def sol')][0])])
 ns={'html':html};exec(seg,ns)
 R=random.Random(5151)
-NAVY='#1c3a6b';BLUE='#4a86e0';RED='#d0342c'
+NAVY='#111';BLUE='#111';RED='#000'
 def V(a):return (math.cos(math.radians(a)),-math.sin(math.radians(a)))
 add=lambda p,q,k=1:(p[0]+k*q[0],p[1]+k*q[1])
 class Fig:
@@ -81,7 +81,7 @@ def pair_item(par):
         u=V(a);n=V(a+90);f.line(add((0,0),u,-48),add((0,0),u,48),kinds[0]);c=add((0,0),n,14);f.line(c,add(c,n,48),kinds[1])
     return f.svg(),typ=='par'
 flags=[True]*12+[False]*12;R.shuffle(flags)
-I2=[pair_item(p) for p in flags]
+I2=[pair_item(p) for p in flags]+[pair_item(p) for p in (True,False,True)]
 # ---------------- part 3: shapes ----------------
 def rot(ps,deg):
     c=math.cos(math.radians(deg));s=math.sin(math.radians(deg))
@@ -91,7 +91,7 @@ SH=[('rect',rot([(-40,-24),(40,-24),(40,24),(-40,24)],0)),('para',rot([(-42,20),
     ('circle',None),('trap',[(-22,-24),(22,-24),(44,24),(-44,24)]),('kite',[(0,-38),(26,-8),(0,40),(-26,-8)]),('hex',reg(6,36,0)),
     ('rtrap',[(-36,-24),(14,-24),(40,24),(-36,24)]),('sq',rot([(-28,-28),(28,-28),(28,28),(-28,28)],20)),('pent',reg(5,36)),
     ('rtri',[(-34,-30),(-34,30),(40,30)]),('quad',[(-36,-20),(30,-34),(40,22),(-20,30)]),('rhom',[(0,-40),(28,0),(0,40),(-28,0)]),
-    ('oct',reg(8,36,22.5)),('semi',None),('trap2',[(-10,-24),(34,-24),(44,24),(-44,24)]),('para2',rot([(-40,18),(20,18),(40,-18),(-20,-18)],-35)),('rect2',rot([(-38,-20),(38,-20),(38,20),(-38,20)],30))]
+    ('oct',reg(8,36,22.5)),('semi',None),('trap2',[(-10,-24),(34,-24),(44,24),(-44,24)]),('para2',rot([(-40,18),(20,18),(40,-18),(-20,-18)],-35)),('rect2',rot([(-38,-20),(38,-20),(38,20),(-38,20)],30)),('trap3',rot([(-20,-22),(20,-22),(42,22),(-42,22)],90)),('obtri',[(-44,20),(44,20),(-20,-22)]),('para3',rot([(-36,20),(24,20),(36,-20),(-24,-20)],70)),('sq2',rot([(-26,-26),(26,-26),(26,26),(-26,26)],45)),('hex2',reg(6,36,30))]
 def parpairs(ps):
     n=len(ps);E=[(ps[(i+1)%n][0]-ps[i][0],ps[(i+1)%n][1]-ps[i][1]) for i in range(n)];c=0
     for i in range(n):
@@ -221,27 +221,55 @@ def header(no,topic,right):
 def part(p,d,s=''):return f'<div class="part"><span class="p">{p}</span><span class="d">{d}</span><span class="s">{s}</span></div>'
 N1=len(I1);N2=len(I2);N3=len(I3);N4=len(I4);N5=0;TOT=N1+N2+N3+N4+N5
 info=f'<div class="info"><span>ชื่อ - นามสกุล</span><span class="fill" style="flex:1"></span><span>ชั้น</span><span class="fill" style="width:16mm"></span><span>เลขที่</span><span class="fill" style="width:14mm"></span><span>คะแนน</span><span class="fill" style="width:16mm"></span><span>/ {TOT}</span></div>'
+I1=I1[:14]
+I4=[x for i,x in enumerate(I4) if i!=14]
+N1=len(I1);N2=len(I2);N3=len(I3);N4=len(I4);TOT=N1+N2+N3+N4
+info=f'<div class="info"><span>ชื่อ - นามสกุล</span><span class="fill" style="flex:1"></span><span>ชั้น</span><span class="fill" style="width:16mm"></span><span>เลขที่</span><span class="fill" style="width:14mm"></span><span>คะแนน</span><span class="fill" style="width:16mm"></span><span>/ {TOT}</span></div>'
+EXT='<span class="n exn">ตัวอย่าง</span>'
 def build(K):
-    s1=1;s2=s1+N1;s3=s2+N2;s4=s3+N3;s5=s4+N4
+    s1=1;s2=s1+N1;s3=s2+N2;s4=s3+N3
     box1=f'<div class="box"><b class="h">เส้นขนาน</b>เส้นขนาน คือ เส้นตรงสองเส้นที่อยู่ในระนาบเดียวกัน และมี<b>ระยะห่างเท่ากันตลอด</b> (ต่อให้ยาวเท่าไรก็ไม่ตัดกัน) · เขียนแทนด้วยสัญลักษณ์ <i>//</i> เช่น {nm("l","AB")} // {nm("l","XY")}<br><b>ระยะห่างระหว่างเส้นขนาน</b> = ความยาวของส่วนของเส้นตรงที่<b>ตั้งฉาก</b>กับเส้นขนานทั้งสองเส้น (ดูเครื่องหมายมุมฉาก) · เส้นที่เอียงไม่ใช่ระยะห่าง<br><b>วิธีวัด</b> วางเลข 0 ของไม้บรรทัดที่ปลายเส้นตั้งฉากด้านหนึ่ง แล้วอ่านค่าที่ปลายอีกด้าน (หน่วย ซม.)</div>'
-    g1=''.join(f'<div class="it"><span class="n c{i%3}">{s1+i}</span><div class="fg mm">{sv}</div><div class="ans">ระยะห่าง =<span class="bl">{fmt(d)+" ซม." if K else ""}</span></div></div>' for i,(sv,d) in enumerate(I1))
-    p1=f'<div class="pg pg1">{DEFS}<img class="wm" src="logo.png">{header(1,"ระยะห่างระหว่างเส้นขนาน","ตอนที่ 1")}{info}<div class="boxw">{box1}{X1}</div>{part("ก","ใช้ไม้บรรทัดวัดระยะห่างระหว่างเส้นขนานต่อไปนี้",f"ข้อ {s1}–{s2-1} · ตอบเป็นเซนติเมตร")}<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))">{g1}</div>{ns["footer"](1)}</div>'
-    box2=f'<div class="box"><b class="h">วิธีดูว่าเป็นเส้นขนานหรือไม่</b>① ต่อเส้นให้ยาวออกไปในใจ ถ้า<b>ตัดกันหรือจะตัดกัน</b> → ไม่ขนาน &nbsp; ② ถ้าเอียง<b>ไปทางเดียวกัน</b>และ<b>ห่างเท่ากันตลอด</b> → ขนาน · ความยาวของเส้นไม่สำคัญ (สั้น-ยาว ก็ขนานกันได้)</div>'
-    g2=''.join(f'<div class="it"><span class="n c{i%3}">{s2+i}</span><div class="fg">{sv}</div><div class="ans"><span class="ck">{("✓" if p else "×") if K else ""}</span></div></div>' for i,(sv,p) in enumerate(I2))
-    p2=f'<div class="pg">{DEFS}<img class="wm" src="logo.png">{header(2,"เส้นขนานหรือไม่","ตอนที่ 2")}<div class="boxw">{box2}{X2}</div>{part("ข","ทำเครื่องหมาย ✓ ถ้าเป็นเส้นขนาน และ × ถ้าไม่เป็นเส้นขนาน",f"ข้อ {s2}–{s3-1}")}<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))">{g2}</div>{ns["footer"](2)}</div>'
-    box3=f'<div class="box"><b class="h">ด้านที่ขนานกันในรูปเรขาคณิต</b>ดูด้าน<b>ที่อยู่ตรงข้ามกัน</b> ถ้าห่างเท่ากันตลอด → ขนานกัน 1 คู่ · สี่เหลี่ยมผืนผ้า/จัตุรัส/ด้านขนาน/ขนมเปียกปูน มี <i>2 คู่</i> · คางหมู มี <i>1 คู่</i> · สามเหลี่ยม วงกลม ว่าว <i>ไม่มี</i></div>'
-    g3=''.join(f'<div class="it"><span class="n c{i%3}">{s3+i}</span><div class="fg">{sv}</div><div class="ans"><span class="ck">{("✓" if c else "×") if K else ""}</span>&nbsp;ขนาน<span class="bl" style="min-width:9mm">{c if K else ""}</span>คู่</div></div>' for i,(sv,c) in enumerate(I3))
-    p3=f'<div class="pg">{DEFS}<img class="wm" src="logo.png">{header(3,"ด้านที่ขนานกันในรูปเรขาคณิต","ตอนที่ 3")}<div class="boxw">{box3}{X3}</div>{part("ค","ทำ ✓ ถ้ารูปมีด้านที่ขนานกัน ทำ × ถ้าไม่มี แล้วบอกว่ามีด้านที่ขนานกันกี่คู่",f"ข้อ {s3}–{s4-1}")}<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))">{g3}</div>{ns["footer"](3)}</div>'
+    e1=f'<div class="it ex">{EXT}<div class="fg mm">{EX1}</div><div class="ans">ระยะห่าง =<span class="bl filled">1.5 ซม.</span></div></div>'
+    g1=e1+''.join(f'<div class="it"><span class="n">{s1+i}</span><div class="fg mm">{sv}</div><div class="ans">ระยะห่าง =<span class="bl">{fmt(d)+" ซม." if K else ""}</span></div></div>' for i,(sv,d) in enumerate(I1))
+    p1=f'<div class="pg pg1">{DEFS}<img class="wm" src="logo.png">{header(1,"ระยะห่างระหว่างเส้นขนาน","ตอนที่ 1")}{info}{box1}{part("ก","ใช้ไม้บรรทัดวัดระยะห่างระหว่างเส้นขนานต่อไปนี้",f"ข้อ {s1}–{s2-1} · ตอบเป็นเซนติเมตร")}<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))">{g1}</div>{ns["footer"](1)}</div>'
+    box2=f'<div class="box"><b class="h">วิธีดูว่าเป็นเส้นขนานหรือไม่</b>① ต่อเส้นให้ยาวออกไปในใจ ถ้า<b>ตัดกันหรือจะตัดกัน</b> → ไม่ขนาน (×) &nbsp; ② ถ้าเอียง<b>ไปทางเดียวกัน</b>และ<b>ห่างเท่ากันตลอด</b> → ขนาน (✓) · ความยาวของเส้นไม่สำคัญ (สั้น-ยาว ก็ขนานกันได้)</div>'
+    e2=f'<div class="it ex">{EXT}<div class="fg">{EX2a}</div><div class="ans"><span class="ck filled">✓</span></div></div>'
+    g2=e2+''.join(f'<div class="it"><span class="n">{s2+i}</span><div class="fg">{sv}</div><div class="ans"><span class="ck">{("✓" if p else "×") if K else ""}</span></div></div>' for i,(sv,p) in enumerate(I2))
+    p2=f'<div class="pg">{DEFS}<img class="wm" src="logo.png">{header(2,"เส้นขนานหรือไม่","ตอนที่ 2")}{box2}{part("ข","ทำเครื่องหมาย ✓ ถ้าเป็นเส้นขนาน และ × ถ้าไม่เป็นเส้นขนาน",f"ข้อ {s2}–{s3-1}")}<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr))">{g2}</div>{ns["footer"](2)}</div>'
+    box3=f'<div class="box"><b class="h">ด้านที่ขนานกันในรูปเรขาคณิต</b>ดูด้าน<b>ที่อยู่ตรงข้ามกัน</b> ถ้าห่างเท่ากันตลอด → ขนานกัน 1 คู่ · สี่เหลี่ยมผืนผ้า/จัตุรัส/ด้านขนาน/ขนมเปียกปูน มี <i>2 คู่</i> · คางหมู มี <i>1 คู่</i> · สามเหลี่ยม วงกลม ว่าว <i>ไม่มี</i> · รูปที่หมุนเอียงก็ยังขนานเหมือนเดิม</div>'
+    e3=f'<div class="it ex">{EXT}<div class="fg">{EX3a}</div><div class="ans"><span class="ck filled">✓</span>&nbsp;ขนาน<span class="bl filled" style="min-width:9mm">1</span>คู่</div></div>'
+    g3=e3+''.join(f'<div class="it"><span class="n">{s3+i}</span><div class="fg">{sv}</div><div class="ans"><span class="ck">{("✓" if c else "×") if K else ""}</span>&nbsp;ขนาน<span class="bl" style="min-width:9mm">{c if K else ""}</span>คู่</div></div>' for i,(sv,c) in enumerate(I3))
+    p3=f'<div class="pg">{DEFS}<img class="wm" src="logo.png">{header(3,"ด้านที่ขนานกันในรูปเรขาคณิต","ตอนที่ 3")}{box3}{part("ค","ทำ ✓ ถ้ารูปมีด้านที่ขนานกัน ทำ × ถ้าไม่มี แล้วบอกว่ามีด้านที่ขนานกันกี่คู่",f"ข้อ {s3}–{s4-1}")}<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))">{g3}</div>{ns["footer"](3)}</div>'
     box4=f'<div class="box"><b class="h">การเขียนชื่อเส้นที่ขนานกัน</b>เส้นตรง ใช้ {nm("l","AB")} · ส่วนของเส้นตรง ใช้ {nm("s","AB")} · เขียนคู่ที่ขนานกันด้วย // เช่น {nm("s","AB")} // {nm("s","DC")} (อ่านว่า AB ขนานกับ DC) · ถ้ามีหลายคู่ให้เขียนทุกคู่</div>'
     def l4(i,x):
         rows=x[1]; ln=''.join(f'<div class="wl">{pr(r) if K else ""}</div>' for r in rows) if K else '<div class="wl"></div>'*max(2,len(rows))
-        return f'<div class="it"><span class="n c{i%3}">{s4+i}</span><div class="fg">{x[0]}</div>{ln}</div>'
-    g4=''.join(l4(i,x) for i,x in enumerate(I4))
-    g5=''.join(f'<div class="sy"><span class="n c{i%3}">{s5+i}</span><span>{t}</span><span style="margin-left:auto">เขียนว่า</span><div class="wl" style="max-width:36mm">{pr(a) if K else ""}</div></div>' for i,(t,a) in enumerate(SYM))
-    p4=f'<div class="pg">{DEFS}<img class="wm" src="logo.png">{header(4,"การเขียนชื่อเส้นขนาน","ตอนที่ 4")}<div class="boxw">{box4}{X4}</div>{part("ง","บอกชื่อเส้นตรงหรือส่วนของเส้นตรงที่ขนานกัน",f"ข้อ {s4}–{s5-1}")}<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))">{g4}</div>{ns["footer"](4)}</div>'
+        return f'<div class="it"><span class="n">{s4+i}</span><div class="fg">{x[0]}</div>{ln}</div>'
+    e4=f'<div class="it ex">{EXT}<div class="fg">{EX4}</div><div class="wl filled">{pr(("s","PQ","SR"))}</div><div class="wl filled">{pr(("s","PS","QR"))}</div></div>'
+    g4=e4+''.join(l4(i,x) for i,x in enumerate(I4))
+    p4=f'<div class="pg">{DEFS}<img class="wm" src="logo.png">{header(4,"การเขียนชื่อเส้นขนาน","ตอนที่ 4")}{box4}{part("ง","บอกชื่อเส้นตรงหรือส่วนของเส้นตรงที่ขนานกัน",f"ข้อ {s4}–{TOT}")}<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))">{g4}</div>{ns["footer"](4)}</div>'
     h=p1+p2+p3+p4
     if K: h=h.replace('"pill">ตอนที่','"pill">เฉลย ตอนที่')
     return h
+BW='''
+*{color:#000!important}
+body,.pg{background:#fff!important}
+.wm{display:block!important;filter:grayscale(1);opacity:.1!important;mix-blend-mode:multiply}
+.bar{background:#fff!important;border:1.6px solid #000!important;border-bottom:1.6mm solid #000!important}
+.bar .main b{background:#fff!important;border:1.4px solid #000!important;box-shadow:none!important}
+.pill,.part .p{background:#fff!important;border:1.4px solid #000!important}
+.info{background:transparent!important;border:1.2px solid #000!important;border-left:1.6mm solid #000!important}.info .fill{border-bottom-color:#000!important}
+.box{background:transparent!important;border:1.2px solid #000!important;border-left:1.6mm solid #000!important}
+.box i{color:#000!important;text-decoration:underline}
+.it{background:transparent!important;border:1.2px solid #888!important;border-radius:2.4mm}
+.it.ex{border:1.6px dashed #000!important;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(0,0,0,.035) 6px 7px)!important}
+.n{background:#fff!important;border:1.3px solid #000!important}
+.exn{width:auto!important;padding:0 1.8mm;border-radius:3mm!important;background:#000!important;color:#fff!important;font-size:7.6pt!important;white-space:nowrap}
+.bl,.ck{background:#fff!important;border-color:#000!important}
+.filled{font-weight:700}.it.ex .bl,.it.ex .ck{background:#eee!important}
+.wl{border-bottom-color:#555!important}
+.ft .brand{display:none!important}
+.part .s{color:#333!important}
+'''
 for K,nmf in ((False,'ws'),(True,'key')):
-    open(nmf+'.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css}</style>'+build(K))
+    open(nmf+'.html','w').write(f'<!doctype html><meta charset=utf-8><style>{css}{BW}</style>'+build(K))
 print('total',TOT,'p1',[d for _,d in I1]);print('p2',[int(p) for _,p in I2]);print('p3',[(k,c) for (k,_),(_,c) in zip(SH,I3)])
