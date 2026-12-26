@@ -226,31 +226,43 @@ I4=[x for i,x in enumerate(I4) if i!=14]
 N1=len(I1);N2=len(I2);N3=len(I3);N4=len(I4);TOT=N1+N2+N3+N4
 info=f'<div class="info"><span>ชื่อ - นามสกุล</span><span class="fill" style="flex:1"></span><span>ชั้น</span><span class="fill" style="width:16mm"></span><span>เลขที่</span><span class="fill" style="width:14mm"></span><span>คะแนน</span><span class="fill" style="width:16mm"></span><span>/ {TOT}</span></div>'
 EXT='<span class="n exn">ตัวอย่าง</span>'
+DUE='<div class="due"><b>กำหนดส่งการบ้าน</b> วันจันทร์ที่ 4/1/70</div>'
+FDUE='<span class="fdue">กำหนดส่ง วันจันทร์ที่ 4/1/70</span>'
+def FT(n=None):return f'<div class="ft">{FDUE}<span>{n or ""}</span><span style="width:40mm"></span></div>'
 def build(K):
     s1=1;s2=s1+N1;s3=s2+N2;s4=s3+N3
-    box1=f'<div class="box"><b class="h">เส้นขนาน</b>เส้นขนาน คือ เส้นตรงสองเส้นที่อยู่ในระนาบเดียวกัน และมี<b>ระยะห่างเท่ากันตลอด</b> (ต่อให้ยาวเท่าไรก็ไม่ตัดกัน) · เขียนแทนด้วยสัญลักษณ์ <i>//</i> เช่น {nm("l","AB")} // {nm("l","XY")}<br><b>ระยะห่างระหว่างเส้นขนาน</b> = ความยาวของส่วนของเส้นตรงที่<b>ตั้งฉาก</b>กับเส้นขนานทั้งสองเส้น (ดูเครื่องหมายมุมฉาก) · เส้นที่เอียงไม่ใช่ระยะห่าง<br><b>วิธีวัด</b> วางเลข 0 ของไม้บรรทัดที่ปลายเส้นตั้งฉากด้านหนึ่ง แล้วอ่านค่าที่ปลายอีกด้าน (หน่วย ซม.)</div>'
+    box1=f'<div class="box nb"><div class="bh">ความรู้ก่อนทำ</div><div class="kp"><b class="kt">เส้นขนาน</b><span class="kd">เส้นตรงสองเส้นในระนาบเดียวกัน ที่<b>ห่างเท่ากันตลอด</b> จึงไม่ตัดกัน · ใช้สัญลักษณ์ <b>//</b> เช่น {nm("l","AB")} // {nm("l","XY")}</span></div><div class="kp"><b class="kt">ระยะห่าง</b><span class="kd">ความยาวของเส้นที่<b>ตั้งฉาก</b>กับเส้นขนานทั้งสองเส้น (มีเครื่องหมายมุมฉาก) · <u>เส้นเอียงไม่ใช่ระยะห่าง</u></span></div><div class="kp"><b class="kt">วิธีวัด</b><span class="kd">วางเลข <b>0</b> ของไม้บรรทัดที่ปลายเส้นตั้งฉากด้านหนึ่ง แล้วอ่านค่าที่ปลายอีกด้าน · ตอบเป็น <b>ซม.</b></span></div></div>'
     e1=f'<div class="it ex">{EXT}<div class="fg mm">{EX1}</div><div class="ans">ระยะห่าง =<span class="bl filled">1.5 ซม.</span></div></div>'
     g1=e1+''.join(f'<div class="it"><span class="n">{s1+i}</span><div class="fg mm">{sv}</div><div class="ans">ระยะห่าง =<span class="bl">{fmt(d)+" ซม." if K else ""}</span></div></div>' for i,(sv,d) in enumerate(I1))
-    p1=f'<div class="pg pg1">{DEFS}<img class="wm" src="logo.png">{header(1,"ระยะห่างระหว่างเส้นขนาน","ตอนที่ 1")}{info}{box1}{part("ก","ใช้ไม้บรรทัดวัดระยะห่างระหว่างเส้นขนานต่อไปนี้",f"ข้อ {s1}–{s2-1} · ตอบเป็นเซนติเมตร")}<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))">{g1}</div>{ns["footer"](1)}</div>'
-    box2=f'<div class="box"><b class="h">วิธีดูว่าเป็นเส้นขนานหรือไม่</b>① ต่อเส้นให้ยาวออกไปในใจ ถ้า<b>ตัดกันหรือจะตัดกัน</b> → ไม่ขนาน (×) &nbsp; ② ถ้าเอียง<b>ไปทางเดียวกัน</b>และ<b>ห่างเท่ากันตลอด</b> → ขนาน (✓) · ความยาวของเส้นไม่สำคัญ (สั้น-ยาว ก็ขนานกันได้)</div>'
+    p1=f'<div class="pg pg1">{DEFS}<img class="wm" src="logo.png">{header(1,"ระยะห่างระหว่างเส้นขนาน","ตอนที่ 1")}{info}{DUE}{box1}{part("ก","ใช้ไม้บรรทัดวัดระยะห่างระหว่างเส้นขนานต่อไปนี้",f"ข้อ {s1}–{s2-1} · ตอบเป็นเซนติเมตร")}<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))">{g1}</div>{FT(1)}</div>'
+    box2=f'<div class="box nb"><div class="bh">วิธีดูเส้นขนาน</div><div class="kp"><b class="kt">ขั้นที่ 1</b><span class="kd">ลองต่อเส้นให้ยาวออกไปในใจ ถ้า<b>ตัดกัน</b>หรือ<b>จะตัดกัน</b> → ไม่ขนาน ทำ <b>×</b></span></div><div class="kp"><b class="kt">ขั้นที่ 2</b><span class="kd">ถ้าเอียง<b>ไปทางเดียวกัน</b>และ<b>ห่างเท่ากันตลอด</b> → ขนาน ทำ <b>✓</b></span></div><div class="kp"><b class="kt">ข้อควรจำ</b><span class="kd">ความยาวของเส้นไม่สำคัญ เส้นสั้นกับเส้นยาวก็ขนานกันได้</span></div></div>'
     e2=f'<div class="it ex">{EXT}<div class="fg">{EX2a}</div><div class="ans"><span class="ck filled">✓</span></div></div>'
     g2=e2+''.join(f'<div class="it"><span class="n">{s2+i}</span><div class="fg">{sv}</div><div class="ans"><span class="ck">{("✓" if p else "×") if K else ""}</span></div></div>' for i,(sv,p) in enumerate(I2))
-    p2=f'<div class="pg">{DEFS}<img class="wm" src="logo.png">{header(2,"เส้นขนานหรือไม่","ตอนที่ 2")}{box2}{part("ข","ทำเครื่องหมาย ✓ ถ้าเป็นเส้นขนาน และ × ถ้าไม่เป็นเส้นขนาน",f"ข้อ {s2}–{s3-1}")}<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr))">{g2}</div>{ns["footer"](2)}</div>'
-    box3=f'<div class="box"><b class="h">ด้านที่ขนานกันในรูปเรขาคณิต</b>ดูด้าน<b>ที่อยู่ตรงข้ามกัน</b> ถ้าห่างเท่ากันตลอด → ขนานกัน 1 คู่ · สี่เหลี่ยมผืนผ้า/จัตุรัส/ด้านขนาน/ขนมเปียกปูน มี <i>2 คู่</i> · คางหมู มี <i>1 คู่</i> · สามเหลี่ยม วงกลม ว่าว <i>ไม่มี</i> · รูปที่หมุนเอียงก็ยังขนานเหมือนเดิม</div>'
+    p2=f'<div class="pg">{DEFS}<img class="wm" src="logo.png">{header(2,"เส้นขนานหรือไม่","ตอนที่ 2")}{box2}{part("ข","ทำเครื่องหมาย ✓ ถ้าเป็นเส้นขนาน และ × ถ้าไม่เป็นเส้นขนาน",f"ข้อ {s2}–{s3-1}")}<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr))">{g2}</div>{FT(2)}</div>'
+    box3=f'<div class="box nb"><div class="bh">ด้านที่ขนานกัน</div><div class="kp"><b class="kt">วิธีดู</b><span class="kd">ดูด้าน<b>ที่อยู่ตรงข้ามกัน</b> ถ้าห่างเท่ากันตลอด นับเป็นด้านที่ขนานกัน <b>1 คู่</b></span></div><div class="kp"><b class="kt">จำให้ได้</b><span class="kd"><b>2 คู่</b> สี่เหลี่ยมผืนผ้า จัตุรัส ด้านขนาน ขนมเปียกปูน · <b>1 คู่</b> คางหมู · <b>ไม่มี</b> สามเหลี่ยม วงกลม ว่าว</span></div><div class="kp"><b class="kt">ข้อควรจำ</b><span class="kd">รูปที่หมุนเอียง ด้านที่ขนานกันก็ยังขนานกันเหมือนเดิม</span></div></div>'
     e3=f'<div class="it ex">{EXT}<div class="fg">{EX3a}</div><div class="ans"><span class="ck filled">✓</span>&nbsp;ขนาน<span class="bl filled" style="min-width:9mm">1</span>คู่</div></div>'
     g3=e3+''.join(f'<div class="it"><span class="n">{s3+i}</span><div class="fg">{sv}</div><div class="ans"><span class="ck">{("✓" if c else "×") if K else ""}</span>&nbsp;ขนาน<span class="bl" style="min-width:9mm">{c if K else ""}</span>คู่</div></div>' for i,(sv,c) in enumerate(I3))
-    p3=f'<div class="pg">{DEFS}<img class="wm" src="logo.png">{header(3,"ด้านที่ขนานกันในรูปเรขาคณิต","ตอนที่ 3")}{box3}{part("ค","ทำ ✓ ถ้ารูปมีด้านที่ขนานกัน ทำ × ถ้าไม่มี แล้วบอกว่ามีด้านที่ขนานกันกี่คู่",f"ข้อ {s3}–{s4-1}")}<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))">{g3}</div>{ns["footer"](3)}</div>'
-    box4=f'<div class="box"><b class="h">การเขียนชื่อเส้นที่ขนานกัน</b>เส้นตรง ใช้ {nm("l","AB")} · ส่วนของเส้นตรง ใช้ {nm("s","AB")} · เขียนคู่ที่ขนานกันด้วย // เช่น {nm("s","AB")} // {nm("s","DC")} (อ่านว่า AB ขนานกับ DC) · ถ้ามีหลายคู่ให้เขียนทุกคู่</div>'
+    p3=f'<div class="pg">{DEFS}<img class="wm" src="logo.png">{header(3,"ด้านที่ขนานกันในรูปเรขาคณิต","ตอนที่ 3")}{box3}{part("ค","ทำ ✓ ถ้ารูปมีด้านที่ขนานกัน ทำ × ถ้าไม่มี แล้วบอกว่ามีด้านที่ขนานกันกี่คู่",f"ข้อ {s3}–{s4-1}")}<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))">{g3}</div>{FT(3)}</div>'
+    box4=f'<div class="box nb"><div class="bh">การเขียนชื่อเส้นขนาน</div><div class="kp"><b class="kt">เส้นตรง</b><span class="kd">เขียนลูกศรสองทางไว้ด้านบน เช่น {nm("l","AB")}</span></div><div class="kp"><b class="kt">ส่วนของเส้นตรง</b><span class="kd">เขียนขีดไว้ด้านบน เช่น {nm("s","AB")}</span></div><div class="kp"><b class="kt">การเขียนคู่</b><span class="kd">ใช้ <b>//</b> คั่น เช่น {nm("s","AB")} // {nm("s","DC")} อ่านว่า AB ขนานกับ DC · ถ้ามีหลายคู่ เขียนบรรทัดละ 1 คู่</span></div></div>'
     def l4(i,x):
         rows=x[1]; ln=''.join(f'<div class="wl">{pr(r) if K else ""}</div>' for r in rows) if K else '<div class="wl"></div>'*max(2,len(rows))
         return f'<div class="it"><span class="n">{s4+i}</span><div class="fg">{x[0]}</div>{ln}</div>'
     e4=f'<div class="it ex">{EXT}<div class="fg">{EX4}</div><div class="wl filled">{pr(("s","PQ","SR"))}</div><div class="wl filled">{pr(("s","PS","QR"))}</div></div>'
     g4=e4+''.join(l4(i,x) for i,x in enumerate(I4))
-    p4=f'<div class="pg">{DEFS}<img class="wm" src="logo.png">{header(4,"การเขียนชื่อเส้นขนาน","ตอนที่ 4")}{box4}{part("ง","บอกชื่อเส้นตรงหรือส่วนของเส้นตรงที่ขนานกัน",f"ข้อ {s4}–{TOT}")}<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))">{g4}</div>{ns["footer"](4)}</div>'
+    p4=f'<div class="pg">{DEFS}<img class="wm" src="logo.png">{header(4,"การเขียนชื่อเส้นขนาน","ตอนที่ 4")}{box4}{part("ง","บอกชื่อเส้นตรงหรือส่วนของเส้นตรงที่ขนานกัน",f"ข้อ {s4}–{TOT}")}<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))">{g4}</div>{FT(4)}</div>'
     h=p1+p2+p3+p4
     if K: h=h.replace('"pill">ตอนที่','"pill">เฉลย ตอนที่')
     return h
 BW='''
+.box.nb{padding:1.6mm 3mm 1.6mm!important;line-height:1.35!important;font-size:8.8pt!important;display:block}
+.bh{display:inline-block;background:#000!important;color:#fff!important;border-radius:3mm;padding:.3mm 3.4mm;font-size:9.2pt;font-weight:700;margin-bottom:1mm}
+.kp{display:grid;grid-template-columns:25mm 1fr;align-items:center;gap:2.4mm;padding:.7mm 0;border-top:1px dotted #888}
+.bh+.kp{border-top:none}
+.kt{font-size:8.8pt;font-weight:700;border-right:1.4px solid #000;padding:.2mm 2mm .2mm 0;align-self:stretch;display:flex;align-items:center}
+.kd{font-weight:500}.kd b{font-weight:700}.kd u{text-decoration:underline}
+.due{align-self:flex-end;border:1.6px solid #000;border-radius:2.4mm;padding:.5mm 3.4mm;font-size:10pt;font-weight:600;margin-top:-.4mm}.due b{font-weight:700;margin-right:1.6mm}
+.fdue{font-size:8.6pt;font-weight:700;border:1.2px solid #000;border-radius:2mm;padding:.2mm 2.4mm}
+
 *{color:#000!important}
 body,.pg{background:#fff!important}
 .wm{display:block!important;filter:grayscale(1);opacity:.1!important;mix-blend-mode:multiply}
