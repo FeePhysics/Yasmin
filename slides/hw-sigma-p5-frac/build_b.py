@@ -24,7 +24,7 @@ CSS = FONTS + BASE + '''body{font-family:PX}
 .q{display:flex;gap:2.5mm;font-size:10.3pt;line-height:1.62}
 .q .no{flex:none;font-size:13pt;font-weight:600;line-height:1.2;width:7mm;border-right:.3mm solid #000;margin-top:.4mm;height:6.2mm}
 .ans{align-self:flex-end;font-size:9.5pt;font-weight:600;display:flex;align-items:center;gap:1.5mm}.ans i{display:inline-block;width:27mm;height:6.5mm;border:.3mm solid #000;border-radius:1.5mm}
-.p2 .q{font-size:11pt;line-height:1.7}.p2 .fr.big{font-size:.95em;line-height:1.15}.p2 .q .no{margin-top:1.2mm}
+.p2 .q{font-size:11pt;line-height:1.7}.p2 .fr.big{font-size:.95em;line-height:1.15}.p2 .q .tx{padding-left:9.5mm}.p2 .ln>.no{display:inline-flex;align-items:center;vertical-align:middle;width:7mm;height:6.2mm;margin:0 2.5mm 0 -9.5mm;font-size:13pt;font-weight:600;line-height:1.2;border-right:.3mm solid #000}
 .sign{font-size:9.5pt;margin-top:3mm;color:#222}
 .ft{position:absolute;bottom:4.5mm;left:13mm;right:13mm;display:flex;justify-content:space-between;font-size:8pt;color:#555}
 .key .row{display:grid;grid-template-columns:7mm 27mm 1fr;gap:3mm;align-items:center;border-bottom:.25mm solid #ccc;padding:1.1mm 0}
@@ -38,9 +38,10 @@ due = f'<div class="due"><div class="t"><i></i>กำหนดส่งการ
 info = lambda n: INFO.replace('/ 10', f'/ {n}')
 sec = lambda t: f'<div class="sec"><b>{t}</b><span>แสดงวิธีทำในกรอบ แล้วเขียนคำตอบในช่อง “ตอบ”</span></div>'
 ft = lambda n: f'<div class="ft"><span>Sigma Junior Class · ครูยาสมิน</span><span>{n}</span></div>'
-lst = lambda P: '<div class="list">' + ''.join(item(i, q) for i, q in enumerate(P)) + '</div>'
+item2 = lambda i, q: f'<div class="it"><div class="q"><div class="tx">' + q[0].replace('<span class="ln">', f'<span class="ln"><span class="no">{i+1}</span>', 1) + '</div></div><div class="sp"></div><div class="ans">ตอบ <i></i></div></div>'
+lst = lambda P, it=item: '<div class="list">' + ''.join(it(i, q) for i, q in enumerate(P)) + '</div>'
 p1 = f'<div class="pg">{hd("การบ้าน", "ชั้น ป.5 · 2 ตอน · 16 ข้อ")}{due}{info(10)}{sec("ตอนที่ 1 &nbsp;เศษส่วนและทศนิยม (10 ข้อ)")}{lst(P1)}{SIGN}{ft("หน้า 1/2")}</div>'
-p2 = f'<div class="pg p2">{hd("การบ้าน", "ชั้น ป.5 · 2 ตอน · 16 ข้อ")}{due}{info(6)}{sec("ตอนที่ 2 &nbsp;เศษส่วนซ้อน (6 ข้อ)")}{lst(P2)}{SIGN}{ft("หน้า 2/2")}</div>'
+p2 = f'<div class="pg p2">{hd("การบ้าน", "ชั้น ป.5 · 2 ตอน · 16 ข้อ")}{due}{info(6)}{sec("ตอนที่ 2 &nbsp;เศษส่วนซ้อน (6 ข้อ)")}{lst(P2, item2)}{SIGN}{ft("หน้า 2/2")}</div>'
 W = lambda b: f'<!doctype html><meta charset=utf-8><title>hw</title><style>{CSS}</style><body>{b}</body>'
 open('hw.html', 'w', encoding='utf-8').write(W(p1 + p2))
 row = lambda i, q: (f'<div class="row"><span class="k">{i+1}</span><span class="a">{q[1]}</span><span class="s">'
