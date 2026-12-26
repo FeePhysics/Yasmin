@@ -1,4 +1,4 @@
-# รายงานผลการเรียนรายบุคคล (รูปภาพ) · Math by T'Yasmin
+# รายงานผลการเรียนรายบุคคล (รูปภาพ) · Sigma Junior Class
 import sys
 exec(open('data.py', encoding='utf-8').read())
 TESTS = TESTS[:2]  # ใช้เฉพาะชีต TEST (ทดสอบหลังติว ชุดที่ 1–2)
@@ -74,7 +74,7 @@ def build(j):
 .hd{{background:#1c3a6b;border-bottom:6px solid #f5b800;color:#fff;padding:16px 30px;display:flex;align-items:center;gap:18px}}
 .hd img{{width:62px;height:62px;border-radius:50%;background:#fff;object-fit:contain;padding:4px}}
 .hd h1{{font-size:26px;font-weight:700;line-height:1.3}}.hd p{{color:#ffe9a8;font-size:15px}}
-.hd .br{{margin-left:auto;font-family:F;font-size:20px;color:#f5b800;text-align:right;line-height:1.2}}
+.hd .br{{margin-left:auto;white-space:nowrap;font-family:F;font-size:19px;color:#f5b800;text-align:right;line-height:1.2}}
 .sec{{padding:12px 30px 2px}}.sec h2{{font-size:18px;font-weight:700;color:#1c3a6b;margin-bottom:10px;display:flex;align-items:center;gap:8px}}
 .sec h2:before{{content:'';width:6px;height:22px;background:#f5b800;border-radius:3px}}
 .who{{display:flex;align-items:center;gap:16px;padding:10px 30px 0}}.who .nm{{font-size:28px;font-weight:700;color:#1c3a6b}}.who .cl{{color:#6b7a95;font-size:17px}}
@@ -105,7 +105,7 @@ th{{font-size:14px;color:#6b7a95;text-align:left;padding:0 6px 4px;font-weight:5
 .lg span.avg:before{{width:3px;height:14px;background:#f5b800;vertical-align:middle}}
 .ft{{display:flex;justify-content:space-between;align-items:flex-end;padding:6px 30px 10px;font-size:13px;color:#6b7a95}}.ft b{{font-family:F;color:#1c3a6b;font-size:19px}}
 </style><body><div class="wrap">
-<div class="hd"><img src="logo.png"><div><h1>รายงานผลการเรียนรายบุคคล</h1><p>วิชาคณิตศาสตร์ · ทดสอบหลังติว (ข้อคล้าย TEDET) · ประจำเดือน{MONTH}</p></div><div class="br">Math by<br>T'Yasmin</div></div>
+<div class="hd"><img src="logo.png"><div><h1>รายงานผลการเรียนรายบุคคล</h1><p>วิชาคณิตศาสตร์ · ทดสอบหลังติว (ข้อคล้ายข้อสอบ TEDET ป.6 ปี 2564)<br>ประจำเดือน{MONTH}</p></div><div class="br">Sigma Junior<br>Class</div></div>
 <div class="who"><div><div class="nm">{nm}</div><div class="cl">ชั้น ป.5 · ทดสอบหลังติว {sum(t[1] is not None for t in s["tests"])} ชุด ({b} ข้อ)</div></div></div>
 <div class="tiles"><div class="tile"><div class="v">{a}<small> / {b}</small></div><div class="l">ข้อที่ทำถูกทั้งหมด</div></div>
 <div class="tile"><div class="v">{pct}<small>%</small></div><div class="l">ร้อยละที่ทำถูก (ห้องเฉลี่ย {round(100*sum(OVP)/len(OVP))}%)</div></div>
@@ -116,7 +116,7 @@ th{{font-size:14px;color:#6b7a95;text-align:left;padding:0 6px 4px;font-weight:5
 <div class="bx o"><h3>⚠️ จุดอ่อน</h3><ul>{li(wk)}</ul></div>
 <div class="bx o" style="--c:#a8741a;--b:#fffaeb"><h3>🎯 จุดที่ต้องพัฒนา</h3><ul>{li(dev)}</ul></div>
 <div class="bx bl"><h3>🏠 คำแนะนำสำหรับฝึกที่บ้าน</h3><ul>{li(tips)}</ul></div></div>
-<div class="ft"><span>* อันดับคิดจากร้อยละข้อที่ทำถูกรวมทุกชุดที่เข้าสอบ (ชุดที่ 1–2)</span><span>ครูยาสมิน · <b>Math by T'Yasmin</b></span></div>
+<div class="ft"><span>* อันดับคิดจากร้อยละข้อที่ทำถูกรวมทุกชุดที่เข้าสอบ (ชุดที่ 1–2)</span><span>ครูยาสมิน · <b>Sigma Junior Class</b></span></div>
 </div></body>'''
     open(f'r_{j}.html', 'w', encoding='utf-8').write(html)
     return s
