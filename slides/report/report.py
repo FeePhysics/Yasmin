@@ -66,6 +66,7 @@ def build(j):
     tcards = ''.join(f'<div class="card tcd"><div class="tn">{t[0]}</div><div class="tv"><b>{t[1]}</b>/{t[2]}</div><div class="bar"><i style="width:{100*t[1]/t[2]:.0f}%"></i><u style="left:{100*t[3]/t[2]:.0f}%"></u></div><div class="mut">เพื่อนทั้งห้องได้เฉลี่ย {t[3]:.1f} คะแนน · อันดับ <b>{t[4]}</b>/{t[5]}</div></div>' if t[1] is not None else f'<div class="card tcd"><div class="tn">{t[0]}</div><div class="mut">ไม่ได้เข้าสอบ</div></div>' for t in s['tests'])
     li = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)
     avg_all = round(100 * sum(OVP) / len(OVP))
+    cmp = ('up', '▲ สูงกว่าค่าเฉลี่ยของห้อง') if pct >= avg_all + 3 else ('dn', '▼ ต่ำกว่าค่าเฉลี่ยของห้อง') if pct <= avg_all - 3 else ('eq', '● ใกล้เคียงค่าเฉลี่ยของห้อง')
     html = f'''<!doctype html><meta charset=utf-8><style>
 @font-face{{font-family:N;font-weight:500;src:url(ff/noto-sans-thai-looped-thai-500-normal.woff2)}}@font-face{{font-family:N;font-weight:500;src:url(ff/noto-sans-thai-looped-latin-500-normal.woff2);unicode-range:U+0000-00FF}}
 @font-face{{font-family:N;font-weight:700;src:url(ff/noto-sans-thai-looped-thai-700-normal.woff2)}}@font-face{{font-family:N;font-weight:700;src:url(ff/noto-sans-thai-looped-latin-700-normal.woff2);unicode-range:U+0000-00FF}}
@@ -79,12 +80,12 @@ body{{font-family:N;font-weight:500;color:#1f2a3d;background:#fff;width:794px;he
 .hd p{{font-size:13.5px;color:#c9d6ec;line-height:1.5}}
 .hd .mo{{position:absolute;right:40px;top:26px;border:1.5px solid rgba(245,197,66,.8);color:#f5c542;border-radius:20px;padding:3px 14px;font-size:13px}}
 .card{{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(22,48,90,.08)}}
-.stu{{margin:-44px 40px 0;position:relative;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;align-items:center;padding:14px 8px}}
+.stu{{margin:-44px 40px 0;position:relative;display:grid;grid-template-columns:1.15fr .85fr 1.35fr .85fr;align-items:center;padding:14px 8px}}
 .stu>div{{padding:0 16px;border-left:1px solid #e6ebf3}}.stu>div:first-child{{border:0}}
 .stu .lb{{font-size:11.5px;color:#8592a8}}.stu .nm{{font-size:28px;font-weight:700;color:#16305a;line-height:1.25}}
 .stu .v{{font-size:26px;font-weight:700;color:#16305a;line-height:1.2}}.stu .v small{{font-size:15px;color:#8592a8;font-weight:500}}
-.stu .rk .v{{color:#c7901a}}
-.sec{{padding:16px 40px 0}}.sec h2{{font-size:16px;font-weight:700;color:#16305a;margin-bottom:8px;display:flex;align-items:center;gap:8px}}
+.stu .rk .v{{color:#c7901a}}.cmp{{font-size:11.5px;font-weight:700;white-space:nowrap}}.stu .lb{{white-space:nowrap}}.cmp.up{{color:#23936a}}.cmp.dn{{color:#d0622f}}.cmp.eq{{color:#6f8cc0}}
+.sec{{padding:13px 40px 0}}.sec h2{{font-size:16px;font-weight:700;color:#16305a;margin-bottom:8px;display:flex;align-items:center;gap:8px}}
 .sec h2 i{{width:22px;height:22px;border-radius:7px;background:#16305a;color:#f5c542;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center}}
 .tc{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 .tcd{{padding:10px 16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}}
@@ -99,7 +100,7 @@ body{{font-family:N;font-weight:500;color:#1f2a3d;background:#fff;width:794px;he
 .bar.big{{height:11px}}.bar.big i{{background:#6f8cc0}}.bar.big i.hi{{background:#23936a}}.bar.big i.lo{{background:#e07a3f}}
 .cv{{text-align:right}}.cv b{{font-size:15px}}.cv small{{color:#8592a8;font-size:11.5px}}
 .note{{font-size:11px;color:#8592a8;margin-top:5px;border-top:1px dashed #e1e7f0;padding-top:5px}}
-.boxes{{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 40px 0;flex:1;align-content:start}}
+.boxes{{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 40px 0;flex:1;align-content:start}}
 .bx{{padding:11px 16px 11px 18px;border-left:5px solid var(--c);border-radius:12px}}
 .bx h3{{font-size:14.5px;color:var(--c);margin-bottom:4px;font-weight:700}}
 .bx ul{{padding-left:16px;font-size:12.8px;line-height:1.5;color:#2c3850}}.bx li::marker{{color:var(--c)}}
@@ -111,7 +112,7 @@ body{{font-family:N;font-weight:500;color:#1f2a3d;background:#fff;width:794px;he
 <p>วิชาคณิตศาสตร์ · ทดสอบหลังติว (ข้อคล้ายข้อสอบ TEDET ป.6 ปี 2564)</p><span class="mo">ประจำเดือน{MONTH}</span></div>
 <div class="card stu"><div><div class="lb">ชื่อนักเรียน</div><div class="nm">{nm}</div><div class="lb">ชั้น ป.5 · ทดสอบ {sum(t[1] is not None for t in s["tests"])} ชุด ({b} ข้อ)</div></div>
 <div><div class="lb">ทำถูกทั้งหมด</div><div class="v">{a}<small> / {b} ข้อ</small></div></div>
-<div><div class="lb">ร้อยละที่ทำถูก</div><div class="v">{pct}<small>%</small></div><div class="lb">เพื่อนทั้งห้องเฉลี่ย {avg_all}%</div></div>
+<div><div class="lb">ร้อยละที่ทำถูก</div><div class="v">{pct}<small>%</small></div><div class="cmp {cmp[0]}">{cmp[1]}</div><div class="lb">เด็กในห้องทำถูกเฉลี่ย {avg_all}%</div></div>
 <div class="rk"><div class="lb">อันดับในห้อง</div><div class="v">{s["rank"]}<small> / {N} คน</small></div>{f'<div class="lb">{rk_note}</div>' if rk_note else ''}</div></div>
 <div class="sec"><h2><i>1</i>คะแนนแต่ละชุด</h2><div class="tc">{tcards}</div></div>
 <div class="sec"><h2><i>2</i>ผลตามหัวข้อ</h2><div class="card ch"><div class="lg"><span style="--c:#23936a">ทำได้ดี (70% ขึ้นไป)</span><span style="--c:#6f8cc0">พอใช้ (50–69%)</span><span style="--c:#e07a3f">ควรพัฒนา (ต่ำกว่า 50%)</span><span class="avg">เฉลี่ยของเพื่อนทั้งห้อง</span></div>{crow}
