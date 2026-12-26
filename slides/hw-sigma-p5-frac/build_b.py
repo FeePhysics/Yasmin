@@ -52,9 +52,9 @@ kp = (f'<div class="pg key">{hd("เฉลย", "ชั้น ป.5 · 16 ข้
 open('hw_key.html', 'w', encoding='utf-8').write(W(kp)); print('ok')
 
 # ---------- เฉลยในข้อ: หน้าตาเหมือนการบ้าน คำตอบอยู่ในช่อง "ตอบ" + วิธีคิดในกรอบ ----------
-CSS += """.sol .sp{display:flex;flex-direction:column;justify-content:flex-start;padding:.8mm 0 .6mm 9.5mm;font-size:9pt;line-height:1.42;color:#222}
-.sol .sp .st{display:block;white-space:nowrap}.sol .sp .st:before{content:"▸ ";font-size:.8em;color:#555}.sol .sp .fr{font-size:.85em}
-.sol .ans i{width:auto;min-width:27mm;height:auto;min-height:6.5mm;display:inline-flex;align-items:center;justify-content:center;padding:.3mm 2.5mm;font-style:normal;font-size:10.5pt;font-weight:600;border-width:.5mm}
+CSS += """.sol .sp{display:flex;flex-direction:column;justify-content:flex-start;padding:.8mm 0 .6mm 9.5mm;font-size:9pt;line-height:1.42;color:#c8102e}
+.sol .sp .st{display:block;white-space:nowrap}.sol .sp .st:before{content:"▸ ";font-size:.8em;color:#c8102e}.sol .fr>span:first-child{border-color:currentColor}.sol .sp .fr{font-size:.85em}
+.sol .ans i{width:auto;min-width:27mm;height:auto;min-height:6.5mm;display:inline-flex;align-items:center;justify-content:center;padding:.3mm 2.5mm;font-style:normal;font-size:10.5pt;font-weight:600;border-width:.5mm;color:#c8102e;border-color:#c8102e}
 .sol .ans i .fr{font-size:.8em}"""
 def itemS(i, q, inline):
     tx = q[0].replace('<span class="ln">', f'<span class="ln"><span class="no">{i+1}</span>', 1) if inline else q[0]
