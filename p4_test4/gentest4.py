@@ -60,5 +60,25 @@ kcss='''.c15{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));g
 .o1 .ab .bl{display:inline-flex;align-items:center;justify-content:center;width:16mm;height:6.6mm;border:1.2px solid #7c97c8;border-radius:1.8mm;background:#eef3fc;color:#d0342c;font-size:11pt}'''
 kit=''.join(f'<div class="o1 c{(i//5)%3}"><span class="n">{i+1}</span><span class="eq">{side_html(q["lhs"])}&nbsp;=&nbsp;{side_html(q["rhs"])}</span><span class="st">{html.escape(q["st"])}</span><span class="ab">{q["L"]} =<span class="bl">{q["ans"]}</span></span></div>' for i,q in enumerate(Q))
 key=f'<div class="pg"><img class="wm" src="logo.png">{header("เฉลย")}<div class="sec"><span class="p">ข้อ 1–30</span><span class="h">บวก ↔ ลบ · คูณ ↔ หาร</span></div><div class="c15">{kit}</div>{ns["footer"](None)}</div>'
-w=lambda b,extra='':f'<!doctype html><meta charset=utf-8><style>{css}{extra}</style>'+b
+BW='''
+*{color:#000!important;text-shadow:none!important}
+body,.pg{background:#fff!important}
+.wm{filter:grayscale(1);opacity:.12!important;mix-blend-mode:multiply}
+.bar{background:#fff!important;border:1.6px solid #000!important;border-bottom:1.6mm solid #000!important}
+.bar .main b{background:#fff!important;border:1.4px solid #000!important;box-shadow:none!important}
+.pill,.sec .p{background:#fff!important;border:1.4px solid #000!important}
+.info{background:transparent!important;border:1.2px solid #000!important;border-left:1.6mm solid #000!important}.info .fill{border-bottom-color:#000!important}
+.cmd b{background:#000!important;color:#fff!important}
+.sec{border-bottom-color:#000!important}
+.c3,.o1{border-color:#888!important;border-top-color:#000!important;background:transparent!important}
+.o1{border-left-color:#000!important;border-top-color:#888!important}
+.n{background:#fff!important;border:1.3px solid #000!important}
+.c3 .eq{border-bottom-color:#bbb!important}
+.wb i{border-bottom-color:#666!important}
+.ar .bl,.o1 .ab .bl{background:transparent!important;border-color:#000!important}
+.o1 .ab .bl{font-weight:700}
+.fr span:first-child{border-bottom-color:#000!important}
+.ft .brand{display:none!important}
+'''
+w=lambda b,extra='':f'<!doctype html><meta charset=utf-8><style>{css}{extra}{BW}</style>'+b
 open('t4.html','w').write(w(ws));open('t4key.html','w').write(w(key,kcss))
