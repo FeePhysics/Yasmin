@@ -37,7 +37,7 @@ css=css0+'''
 .wb i{flex:1;border-bottom:1.2px dotted #7c97c8}.wb i:first-of-type{margin-left:11mm}
 .ar{display:flex;justify-content:flex-end;align-items:center;gap:1.4mm;margin-top:1.4mm;font-weight:700;font-size:11pt;color:#1c3a6b;font-family:Mali}
 .ar .ta{margin-right:auto;font-family:Mali;font-size:9pt;color:#4a6aa8}.pg{--rh:42.5mm}
-.wm{opacity:.5!important}.o1{background:transparent!important}
+.wm{opacity:.34!important}.o1{background:transparent!important}
 .ar .bl{display:inline-block;width:22mm;height:6mm;border:1.2px solid #7c97c8;border-radius:1.8mm;background:rgba(238,243,252,.55)}
 '''
 def header(right):
