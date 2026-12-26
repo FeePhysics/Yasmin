@@ -92,7 +92,7 @@ body{{font-family:N;font-weight:500;color:#1f2a3d;background:#fff;width:794px;he
 .card{{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(22,48,90,.08)}}
 .stu{{margin:-44px 40px 0;position:relative;display:grid;grid-template-columns:1.15fr .85fr 1.35fr .85fr;align-items:center;padding:14px 8px}}
 .stu>div{{padding:0 16px;border-left:1px solid #e6ebf3}}.stu>div:first-child{{border:0}}
-.stu .lb{{font-size:11.5px;color:#8592a8}}.stu .nm{{white-space:nowrap;overflow:hidden;font-size:28px;font-weight:700;color:#16305a;line-height:1.25}}
+.stu .lb{{font-size:11.5px;color:#8592a8}}.stu .nm{{white-space:nowrap;font-size:28px;font-weight:700;color:#16305a;line-height:1.5}}
 .stu .v{{white-space:nowrap;font-size:26px;font-weight:700;color:#16305a;line-height:1.2}}.stu .v small{{font-size:15px;color:#8592a8;font-weight:500}}
 .stu .rk .v{{color:#c7901a}}.cmp{{font-size:11.5px;font-weight:700;white-space:nowrap}}.stu .lb{{white-space:nowrap}}.cmp.up{{color:#23936a}}.cmp.dn{{color:#d0622f}}.cmp.eq{{color:#6f8cc0}}
 .sec{{padding:13px 40px 0}}.sec h2{{font-size:16px;font-weight:700;color:#16305a;margin-bottom:8px;display:flex;align-items:center;gap:8px}}
