@@ -26,28 +26,29 @@ def side_html(sd):
 css=css0+'''
 .bar .main{font-size:18pt}.bar .lev.sub{font-size:12.5pt;color:#fff;margin-top:.6mm}
 .cmd{font-weight:700;font-size:9.6pt;color:#10244a;padding:0 1mm}.cmd b{display:inline-block;background:#1c3a6b;color:#fff;border-radius:2mm;padding:1.2mm 2.4mm .5mm;line-height:1.25;margin-right:1.5mm}.cmd i{font-style:normal;color:#4a6aa8}
-.g3{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:2.6mm 2.6mm;min-height:0;margin-bottom:3.5mm}
-.c3{position:relative;border:1.3px solid #c6d4ee;border-top:1.6mm solid var(--c);border-radius:3.4mm;background:rgba(255,255,255,.6);display:flex;flex-direction:column;padding:2mm 2.6mm 1.6mm;min-height:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,var(--rh));gap:3mm 3mm;margin-top:1mm}
+.c3{position:relative;border:1.3px solid #c6d4ee;border-top:1.6mm solid var(--c);border-radius:3.4mm;background:rgba(255,255,255,.7);display:flex;flex-direction:column;padding:1.6mm 3mm 2mm;min-height:0}
 .c3 .n{left:-1.2mm;top:-1.6mm}
-.c3 .eq{font-family:Mali;font-weight:700;font-size:12.6pt;color:#10244a;padding-left:5.4mm;white-space:nowrap;display:flex;align-items:center;min-height:10mm}
+.c3 .eq{font-family:Mali;font-weight:700;font-size:12.6pt;color:#10244a;padding-left:5.4mm;white-space:nowrap;display:flex;align-items:center;justify-content:center;height:11mm;border-bottom:1.2px solid #e3eaf7;margin:0 -1mm}
 .fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;margin:0 .6mm;font-size:.92em;vertical-align:middle}
 .fr span:first-child{border-bottom:1.4px solid #10244a;padding:0 1mm .2em}.fr span{padding:0 1mm}.fr.tl span:first-child{padding-bottom:.6em;line-height:.9}
-.wb{position:relative;flex:1;margin-top:2.4mm;border:1.1px solid #9db6e0;border-radius:2mm;display:flex;flex-direction:column;padding:2.6mm 2.4mm .6mm}
-.wb>span{position:absolute;left:2.4mm;top:-2.4mm;background:#fff;padding:0 1mm;font-size:7.6pt;color:#4a6aa8;font-weight:700}
-.wb i{flex:1;border-bottom:1px solid #b9c9e6}
-.ar{display:flex;justify-content:flex-end;align-items:center;gap:1.4mm;margin-top:1.6mm;font-weight:700;font-size:11pt;color:#1c3a6b;font-family:Mali}
-.ar .bl{display:inline-block;width:22mm;height:6.4mm;border:1.2px solid #7c97c8;border-radius:1.8mm;background:#eef3fc}
+.wb{position:relative;flex:1;margin-top:.4mm;display:flex;flex-direction:column;padding:0 .6mm}
+.wb>span{position:absolute;left:.6mm;top:1.2mm;font-size:7.6pt;color:#4a6aa8;font-weight:700}
+.wb i{flex:1;border-bottom:1.2px dotted #7c97c8}.wb i:first-of-type{margin-left:11mm}
+.ar{display:flex;justify-content:flex-end;align-items:center;gap:1.4mm;margin-top:1.4mm;font-weight:700;font-size:11pt;color:#1c3a6b;font-family:Mali}
+.ar .ta{margin-right:auto;font-family:Mali;font-size:9pt;color:#4a6aa8}.pg{--rh:42.5mm}
+.ar .bl{display:inline-block;width:22mm;height:6mm;border:1.2px solid #7c97c8;border-radius:1.8mm;background:#eef3fc}
 '''
 def header(right):
     return f'<div class="bar"><span></span><div class="ttl"><span class="main"><b>4</b>ทดสอบ 4</span><span class="lev sub">การแก้สมการ บวก ลบ คูณ หาร</span></div><span class="pill">{right}</span></div>'
 info='<div class="info"><span>ชื่อ - นามสกุล</span><span class="fill" style="flex:1"></span><span>ชั้น</span><span class="fill" style="width:16mm"></span><span>เลขที่</span><span class="fill" style="width:14mm"></span><span>คะแนน</span><span class="fill" style="width:16mm"></span><span>/ 30</span></div><div class="cmd"><b>คำสั่ง</b>ให้นักเรียนหาค่าของตัวแปรในแต่ละสมการ พร้อมแสดงวิธีทำ <i>(คำตอบทุกข้อเป็นจำนวนบวก)</i></div>'
 def card(i):
     q=Q[i]
-    return f'<div class="c3 c{i%3}"><span class="n">{i+1}</span><span class="eq">{side_html(q["lhs"])}&nbsp;=&nbsp;{side_html(q["rhs"])}</span><div class="wb"><span>วิธีทำ</span><i></i><i></i><i></i><i></i></div><div class="ar">{q["L"]} =<span class="bl"></span></div></div>'
+    return f'<div class="c3 c{i%3}"><span class="n">{i+1}</span><span class="eq">{side_html(q["lhs"])}&nbsp;=&nbsp;{side_html(q["rhs"])}</span><div class="wb"><span>วิธีทำ</span><i></i><i></i><i></i></div><div class="ar"><span class="ta">ตอบ</span>{q["L"]} =<span class="bl"></span></div></div>'
 ws=''
 for p in range(2):
     a=p*15
-    ws+=f'<div class="pg"><img class="wm" src="logo.png">{header("30 คะแนน")}{info if p==0 else ""}<div class="sec"><span class="p">ข้อ {a+1}–{a+15}</span><span class="h">ข้อละ 1 คะแนน</span></div><div class="g3">{"".join(card(a+j) for j in range(15))}</div>{ns["footer"](p+1)}</div>'
+    ws+=f'<div class="pg"><img class="wm" src="logo.png">{header("30 คะแนน")}{info}<div class="sec"><span class="p">ข้อ {a+1}–{a+15}</span><span class="h">ข้อละ 1 คะแนน</span></div><div class="g3">{"".join(card(a+j) for j in range(15))}</div>{ns["footer"](p+1)}</div>'
 # key: one page, 2 cols x 15
 kcss='''.c15{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(15,minmax(0,1fr));gap:1.5mm 2.4mm;min-height:0;margin-bottom:3mm}
 .o1{display:flex;align-items:center;gap:1.2mm;border:1.2px solid #c6d4ee;border-left:1.6mm solid var(--c);border-radius:2.4mm;background:rgba(255,255,255,.8);padding:0 2.2mm;min-height:0}
