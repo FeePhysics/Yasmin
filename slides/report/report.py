@@ -5,6 +5,12 @@ TESTS = TESTS[:2]  # ใช้เฉพาะชีต TEST (ทดสอบห�
 _a = open('analyze.py', encoding='utf-8').read().split("if __name__")[0]
 exec(_a[_a.index('\n') + 1:])
 MONTH = 'ธันวาคม 2569'
+# ความเห็นครู / การขาดเรียน (ไฟล์ notes.py ไม่ขึ้น git) : COMMENT = {ชื่อ: ข้อความ}, ABSENT = {ชื่อ: จำนวนครั้ง}
+COMMENT, ABSENT, PREVIEW = {}, {}, False
+import os
+if os.path.exists('notes.py'): exec(open('notes.py', encoding='utf-8').read())
+GROUPS = [(7, 'กลุ่มบน', 'top'), (14, 'กลุ่มกลาง', 'mid'), (99, 'กลุ่มเสริม', 'sup')]
+import math
 TIPS = {
  'ปริมาตร': 'ฝึกวาดรูปทรงก่อนคำนวณ และท่องสูตร กว้าง × ยาว × สูง ให้แม่น',
  'พื้นที่': 'ฝึกแบ่งรูปประกอบเป็นสี่เหลี่ยม/สามเหลี่ยมย่อย แล้วค่อยรวมพื้นที่',
@@ -66,14 +72,23 @@ def build(j):
     elif low: dev.append('คะแนนทั้ง 2 ชุดต่ำกว่าคะแนนเฉลี่ยของเพื่อนทั้งห้อง (' + ', '.join(f'{t[0].replace("ทดสอบหลังติว ", "")}: {t[1]}/{t[2]} เทียบกับ {t[3]:.1f}' for t in low) + ')')
     weakc = list(dict.fromkeys(TOP2CAT[it[1]] for it in wrong))
     tips = [TIPS[c] for c in weakc if c in TIPS][:2] + ['ให้น้องอธิบายวิธีคิดให้ผู้ปกครองฟังวันละ 1 ข้อ']
-    rk_note = f'คะแนนเท่ากับเพื่อนอีก {tied} คน' if tied else ''
+    grp = next(g for g in GROUPS if s['rank'] <= g[0])
+    goal = min(100, 5 * math.ceil((pct + 8) / 5))
+    focus = [c for c, _ in ws[:2]]
+    if pct >= 80: gl = [f'รักษาระดับให้ได้ <b>{max(goal, 85)}%</b> ขึ้นไป และลองทำโจทย์ท้าทายเพิ่ม']
+    else: gl = []
+    if focus: gl.append('หัวข้อที่ต้องเน้น: <b>' + ', '.join(focus) + '</b>')
+    gbar = f'<div class="gb"><span>เดือนนี้</span><div class="bar"><i style="width:{pct}%"></i></div><b>{pct}%</b></div><div class="gb"><span>เป้าหมาย</span><div class="bar tg"><i style="width:{goal if pct < 80 else max(goal,85)}%"></i></div><b>{goal if pct < 80 else max(goal,85)}%</b></div>'
+    cm = COMMENT.get(nm) or ('(พื้นที่สำหรับความเห็นจากครู)' if PREVIEW else '')
+    ab = ABSENT.get(nm, 0)
+    att = (f'ขาดเรียน {ab} ครั้ง' if ab else 'มาเรียนครบทุกครั้ง 👏') if (ABSENT or PREVIEW) else ''
     mark = {'1': '<span class="ok">✓</span>', '0': '<span class="ng">✗</span>', 'n': '<span class="nd">–</span>'}
     def qrow(it): return f'<div class="qi {"w" if it[2] != "1" else ""}"><span class="qn">{it[0]}</span><span class="qt">{it[1]}</span>{mark[it[2]]}<span class="qp">{round(100*it[3])}%</span></div>'
     cols = ''.join(f'<div class="qc"><div class="tt"><b>{TESTS[ti][0]}</b><span>ได้ <b>{s["tests"][ti][1]}</b>/{s["tests"][ti][2]} · เฉลี่ยห้อง {s["tests"][ti][3]:.1f} · อันดับ <b>{s["tests"][ti][4]}</b>/{s["tests"][ti][5]}</span></div><div class="qh"><span>หัวข้อ</span><span>ผล</span><span>เพื่อนทำถูก</span></div>{"".join(qrow(it) for it in items if it[4] == ti)}</div>' for ti in range(len(TESTS)) if any(it[4] == ti for it in items))
     cats = sorted(s['cat'].items(), key=lambda x: (-x[1][2], -x[1][1]))
     cl = lambda p: 'hi' if p >= .7 else 'lo' if p < .5 else ''
     crow = ''.join(f'<div class="cr"><span class="cn">{c}</span><div class="bar big"><i style="width:{max(100*v[2],1.5):.0f}%" class="{cl(v[2])}"></i><u style="left:{100*v[3]:.0f}%"></u></div><span class="cv"><b>{round(100*v[2])}%</b> <small>({v[0]}/{v[1]} ข้อ)</small></span></div>' for c, v in cats)
-    tcards = ''.join(f'<div class="card tcd"><div class="tn">{t[0]}</div><div class="tv"><b>{t[1]}</b>/{t[2]}</div><div class="bar"><i style="width:{100*t[1]/t[2]:.0f}%"></i><u style="left:{100*t[3]/t[2]:.0f}%"></u></div><div class="mut">เพื่อนทั้งห้องได้เฉลี่ย {t[3]:.1f} คะแนน · อันดับ <b>{t[4]}</b>/{t[5]}</div></div>' if t[1] is not None else f'<div class="card tcd"><div class="tn">{t[0]}</div><div class="mut">ไม่ได้เข้าสอบ</div></div>' for t in s['tests'])
+    tcards = ''.join(f'<div class="card tcd"><div class="tn">{t[0]}</div><div class="tv"><b>{t[1]}</b>/{t[2]}</div><div class="bar"><i style="width:{100*t[1]/t[2]:.0f}%"></i><u style="left:{100*t[3]/t[2]:.0f}%"></u></div><div class="mut">เพื่อนทั้งห้องได้เฉลี่ย {t[3]:.1f} คะแนน</div></div>' if t[1] is not None else f'<div class="card tcd"><div class="tn">{t[0]}</div><div class="mut">ไม่ได้เข้าสอบ</div></div>' for t in s['tests'])
     li = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)
     avg_all = round(100 * sum(OVP) / len(OVP))
     cmp = ('up', '▲ สูงกว่าค่าเฉลี่ยของห้อง') if pct >= avg_all + 3 else ('dn', '▼ ต่ำกว่าค่าเฉลี่ยของห้อง') if pct <= avg_all - 3 else ('eq', '● ใกล้เคียงค่าเฉลี่ยของห้อง')
@@ -84,7 +99,7 @@ def build(j):
 *{{box-sizing:border-box;margin:0}}
 body{{font-family:N;font-weight:500;color:#1f2a3d;background:#fff;width:794px;height:1123px;overflow:hidden}}
 .pg{{height:1123px;display:flex;flex-direction:column;background:#f7f9fc}}
-.hd{{background:linear-gradient(135deg,#16305a 0%,#1f4580 100%);color:#fff;padding:24px 40px 62px;position:relative}}
+.hd{{background:linear-gradient(135deg,#16305a 0%,#1f4580 100%);color:#fff;padding:18px 40px 58px;position:relative}}
 .hd .brand{{font-family:F;font-size:14px;letter-spacing:3px;color:#f5c542;text-transform:uppercase}}
 .hd h1{{font-size:28px;font-weight:700;line-height:1.25;margin-top:4px}}
 .hd p{{font-size:13.5px;color:#c9d6ec;line-height:1.5}}
@@ -94,28 +109,32 @@ body{{font-family:N;font-weight:500;color:#1f2a3d;background:#fff;width:794px;he
 .stu>div{{padding:0 16px;border-left:1px solid #e6ebf3}}.stu>div:first-child{{border:0}}
 .stu .lb{{font-size:11.5px;color:#8592a8}}.stu .nm{{white-space:nowrap;font-size:28px;font-weight:700;color:#16305a;line-height:1.5}}
 .stu .v{{white-space:nowrap;font-size:26px;font-weight:700;color:#16305a;line-height:1.2}}.stu .v small{{font-size:15px;color:#8592a8;font-weight:500}}
-.stu .rk .v{{color:#c7901a}}.cmp{{font-size:11.5px;font-weight:700;white-space:nowrap}}.stu .lb{{white-space:nowrap}}.cmp.up{{color:#23936a}}.cmp.dn{{color:#d0622f}}.cmp.eq{{color:#6f8cc0}}
-.sec{{padding:13px 40px 0}}.sec h2{{font-size:16px;font-weight:700;color:#16305a;margin-bottom:8px;display:flex;align-items:center;gap:8px}}
+.gv{{display:inline-block;margin:3px 0 2px;padding:2px 14px;border-radius:14px;font-size:19px;font-weight:700;white-space:nowrap}}.top .gv{{background:#fdf3d6;color:#a87412}}.mid .gv{{background:#e6eefb;color:#1f4580}}.sup .gv{{background:#fde9de;color:#b5531f}}.cmp{{font-size:11.5px;font-weight:700;white-space:nowrap}}.stu .lb{{white-space:nowrap}}.cmp.up{{color:#23936a}}.cmp.dn{{color:#d0622f}}.cmp.eq{{color:#6f8cc0}}
+.sec{{padding:10px 40px 0}}.sec h2{{font-size:16px;font-weight:700;color:#16305a;margin-bottom:8px;display:flex;align-items:center;gap:8px}}
 .sec h2 i{{width:22px;height:22px;border-radius:7px;background:#16305a;color:#f5c542;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center}}
 .tc{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
-.tcd{{padding:10px 16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}}
+.tcd{{padding:7px 16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}}
 .tcd .tn{{font-weight:700;color:#16305a;font-size:14.5px;white-space:nowrap}}.tcd .tv{{font-size:13px;color:#8592a8;text-align:right}}.tcd .tv b{{font-size:22px;color:#16305a}}
 .tcd .bar{{grid-column:1/3}}.tcd .mut{{grid-column:1/3;font-size:12px;color:#6b778c;white-space:nowrap}}.tcd .mut b{{color:#16305a}}
 .bar{{position:relative;height:10px;background:#e8edf5;border-radius:5px}}.bar i{{position:absolute;left:0;top:0;bottom:0;background:#16305a;border-radius:5px}}
 .bar u{{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:#f5b800;border-radius:2px}}
-.ch{{padding:12px 18px 10px}}
-.lg{{display:flex;gap:16px;font-size:11.5px;color:#4a5670;margin-bottom:6px;flex-wrap:wrap}}.lg span:before{{content:'';display:inline-block;width:12px;height:9px;border-radius:3px;margin-right:5px;background:var(--c)}}
+.ch{{padding:10px 18px 8px}}
+.lg{{display:flex;gap:12px;font-size:11.5px;color:#4a5670;margin-bottom:6px;flex-wrap:wrap}}.lg span:before{{content:'';display:inline-block;width:12px;height:9px;border-radius:3px;margin-right:5px;background:var(--c)}}
 .lg span.avg:before{{width:3px;height:13px;background:#f5b800;vertical-align:middle}}
-.cr{{display:grid;grid-template-columns:200px 1fr 110px;align-items:center;gap:12px;padding:2px 0;font-size:13.8px}}
+.cr{{display:grid;grid-template-columns:200px 1fr 110px;align-items:center;gap:12px;padding:0;font-size:13.4px;line-height:1.42}}
 .bar.big{{height:11px}}.bar.big i{{background:#6f8cc0}}.bar.big i.hi{{background:#23936a}}.bar.big i.lo{{background:#e07a3f}}
 .cv{{text-align:right}}.cv b{{font-size:15px}}.cv small{{color:#8592a8;font-size:11.5px}}
 .note{{font-size:11px;color:#8592a8;margin-top:5px;border-top:1px dashed #e1e7f0;padding-top:5px}}
-.boxes{{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 40px 0;flex:1;align-content:start}}
+.boxes{{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 40px 0;align-content:start}}
 .bx{{padding:11px 16px 11px 18px;border-left:5px solid var(--c);border-radius:12px}}
 .bx h3{{font-size:14.5px;color:var(--c);margin-bottom:4px;font-weight:700}}
 .bx ul{{padding-left:16px;font-size:12.8px;line-height:1.5;color:#2c3850}}.bx li::marker{{color:var(--c)}}
 .g{{--c:#23936a}}.o{{--c:#d0622f}}.y{{--c:#b8860b}}.bl{{--c:#1f4580}}
-.ft{{display:flex;justify-content:space-between;align-items:center;margin:0 40px;padding:10px 0 16px;border-top:1px solid #e1e7f0;font-size:11px;color:#8592a8}}
+.row3{{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;padding:10px 40px 8px}}
+.tc2{{--c:#7a4fb5}}.gl{{--c:#23936a}}.cmt{{font-size:13px;line-height:1.55;color:#2c3850;min-height:38px}}.att{{font-size:12.5px;color:#4a5670;margin-top:4px}}
+.gb{{display:grid;grid-template-columns:52px 1fr 36px;align-items:center;gap:6px;font-size:11.5px;color:#6b778c;margin:2px 0}}.gb b{{color:#16305a;text-align:right}}.bar.tg i{{background:#23936a}}
+.gl ul{{margin-top:3px}}
+.ft{{display:flex;justify-content:space-between;align-items:center;margin:auto 40px 0;padding:7px 0 12px;border-top:1px solid #e1e7f0;font-size:11px;color:#8592a8}}
 .ft b{{font-family:F;color:#16305a;font-size:15px;letter-spacing:.5px}}
 </style><body><div class="pg">
 <div class="hd"><div class="brand">Sigma Junior Class</div><h1>รายงานผลการเรียนรายบุคคล</h1>
@@ -123,15 +142,17 @@ body{{font-family:N;font-weight:500;color:#1f2a3d;background:#fff;width:794px;he
 <div class="card stu"><div><div class="lb">ชื่อนักเรียน</div><div class="nm">{nm}</div><div class="lb">ชั้น ป.5 · ทดสอบ {sum(t[1] is not None for t in s["tests"])} ชุด ({b} ข้อ)</div></div>
 <div><div class="lb">ทำถูกทั้งหมด</div><div class="v">{a}<small> / {b} ข้อ</small></div></div>
 <div><div class="lb">ร้อยละที่ทำถูก</div><div class="v">{pct}<small>%</small></div><div class="cmp {cmp[0]}">{cmp[1]}</div><div class="lb">เด็กในห้องทำถูกเฉลี่ย {avg_all}%</div></div>
-<div class="rk"><div class="lb">อันดับในห้อง</div><div class="v">{s["rank"]}<small> / {N} คน</small></div>{f'<div class="lb">{rk_note}</div>' if rk_note else ''}</div></div>
+<div class="rk {grp[2]}"><div class="lb">กลุ่มในห้อง</div><div class="gv">{grp[1]}</div><div class="lb">บน · กลาง · เสริม</div></div></div>
+
 <div class="sec"><h2><i>1</i>คะแนนแต่ละชุด</h2><div class="tc">{tcards}</div></div>
-<div class="sec"><h2><i>2</i>ผลตามหัวข้อ</h2><div class="card ch"><div class="lg"><span style="--c:#23936a">ทำได้ดี (70% ขึ้นไป)</span><span style="--c:#6f8cc0">พอใช้ (50–69%)</span><span style="--c:#e07a3f">ควรพัฒนา (ต่ำกว่า 50%)</span><span class="avg">เฉลี่ยของเพื่อนทั้งห้อง</span></div>{crow}
-<div class="note">เส้นสีเหลือง = เพื่อนทั้งห้องทำถูกเฉลี่ยกี่เปอร์เซ็นต์ในหัวข้อนั้น · ถ้าแถบยาวเกินเส้นเหลือง แปลว่าน้องทำได้ดีกว่าค่าเฉลี่ยของห้อง</div></div></div>
+<div class="sec"><h2><i>2</i>ผลตามหัวข้อ</h2><div class="card ch"><div class="lg"><span style="--c:#23936a">ทำได้ดี (70% ขึ้นไป)</span><span style="--c:#6f8cc0">พอใช้ (50–69%)</span><span style="--c:#e07a3f">ควรพัฒนา (ต่ำกว่า 50%)</span><span class="avg">เส้นเหลือง = เพื่อนทั้งห้องทำถูกเฉลี่ย (แถบยาวเกินเส้น = ดีกว่าค่าเฉลี่ย)</span></div>{crow}</div></div>
 <div class="boxes"><div class="card bx g"><h3>✅ จุดแข็ง</h3><ul>{li(st)}</ul></div>
 <div class="card bx o"><h3>⚠️ จุดอ่อน</h3><ul>{li(wk)}</ul></div>
 <div class="card bx y"><h3>🎯 จุดที่ต้องพัฒนา</h3><ul>{li(dev)}</ul></div>
 <div class="card bx bl"><h3>🏠 คำแนะนำสำหรับฝึกที่บ้าน</h3><ul>{li(tips)}</ul></div></div>
-<div class="ft"><span>* อันดับเรียงจากร้อยละข้อที่ทำถูกรวมทั้ง 2 ชุด เทียบกับเพื่อนทั้งห้อง {N} คน</span><span>ครูยาสมิน · <b>Sigma Junior Class</b></span></div>
+<div class="row3"><div class="card bx tc2"><h3>💬 ความเห็นจากครู</h3><p class="cmt">{cm}</p>{f'<p class="att">📅 การเข้าเรียน: {att}</p>' if att else ''}</div>
+<div class="card bx gl"><h3>🚩 เป้าหมายเดือนหน้า</h3>{gbar}<ul>{li(gl)}</ul></div></div>
+<div class="ft"><span>* แบ่งกลุ่มจากร้อยละข้อที่ทำถูกรวมทั้ง 2 ชุด เทียบกับเพื่อนทั้งห้อง {N} คน (กลุ่มละประมาณ 1 ใน 3)</span><span>ครูยาสมิน · <b>Sigma Junior Class</b></span></div>
 </div><script>document.fonts.ready.then(()=>{{const pg=document.querySelector('.pg');const n=document.querySelector('.stu .nm');let z=28;while(n.scrollWidth>n.clientWidth&&z>16){{z--;n.style.fontSize=z+'px'}}let f=12.8;while(pg.scrollHeight>1123&&f>11){{f-=.2;document.querySelectorAll('.bx ul').forEach(u=>{{u.style.fontSize=f+'px';u.style.lineHeight='1.42'}})}}document.body.dataset.fit=1}})</script></body>'''
     open(f'r_{j}.html', 'w', encoding='utf-8').write(html)
     return s
