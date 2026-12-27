@@ -11,6 +11,16 @@ import os
 if os.path.exists('notes.py'): exec(open('notes.py', encoding='utf-8').read())
 GROUPS = [(7, 'กลุ่มบน', 'top'), (14, 'กลุ่มกลาง', 'mid'), (99, 'กลุ่มเสริม', 'sup')]
 import math
+import re
+def J(h):
+    '''จัดคำไทยให้ตัดบรรทัดเฉพาะช่องว่างระหว่างวลี (ไม่ตัดกลางคำ/กลางวลี)'''
+    out = []
+    for t in re.split(r'(<[^>]+>|&[a-z]+;)', h):
+        if not t or t[0] in '<&': out.append(t); continue
+        t = re.sub(r'\(([^)]*)\)', lambda m: '(' + (m.group(1).replace(' ', '\u00a0') if len(m.group(1)) <= 14 else m.group(1)) + ')', t)
+        t = re.sub(r'(?<=\d) (?=[\u0E00-\u0E7F.]{1,6}(?:[\s),]|$)|ครั้ง|ข้อ|ชุด|คน|บาท|วัน|เท่า|นาที)|(?<=\S) (?=[\d(→=+–-])|(?<=[→=+–-]) ', '\u00a0', t)
+        out.append(re.sub(r'(?<=\S)(?=\S)', '\u2060', t))
+    return ''.join(out)
 TIPS = {
  'ปริมาตร': 'ฝึกวาดรูปทรงก่อนคำนวณ และท่องสูตร กว้าง × ยาว × สูง ให้แม่น',
  'พื้นที่': 'ฝึกแบ่งรูปประกอบเป็นสี่เหลี่ยม/สามเหลี่ยมย่อย แล้วค่อยรวมพื้นที่',
@@ -89,7 +99,7 @@ def build(j):
     cl = lambda p: 'hi' if p >= .7 else 'lo' if p < .5 else ''
     crow = ''.join(f'<div class="cr"><span class="cn">{c}</span><div class="bar big"><i style="width:{max(100*v[2],1.5):.0f}%" class="{cl(v[2])}"></i><u style="left:{100*v[3]:.0f}%"></u></div><span class="cv"><b>{round(100*v[2])}%</b> <small>({v[0]}/{v[1]} ข้อ)</small></span></div>' for c, v in cats)
     tcards = ''.join(f'<div class="card tcd"><div class="tn">{t[0]}</div><div class="tv"><b>{t[1]}</b>/{t[2]}</div><div class="bar"><i style="width:{100*t[1]/t[2]:.0f}%"></i><u style="left:{100*t[3]/t[2]:.0f}%"></u></div><div class="mut">เพื่อนทั้งห้องได้เฉลี่ย {t[3]:.1f} คะแนน</div></div>' if t[1] is not None else f'<div class="card tcd"><div class="tn">{t[0]}</div><div class="mut">ไม่ได้เข้าสอบ</div></div>' for t in s['tests'])
-    li = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)
+    li = lambda xs: ''.join(f'<li>{J(x)}</li>' for x in xs)
     avg_all = round(100 * sum(OVP) / len(OVP))
     cmp = ('up', '▲ สูงกว่าค่าเฉลี่ยของห้อง') if pct >= avg_all + 3 else ('dn', '▼ ต่ำกว่าค่าเฉลี่ยของห้อง') if pct <= avg_all - 3 else ('eq', '● ใกล้เคียงค่าเฉลี่ยของห้อง')
     html = f'''<!doctype html><meta charset=utf-8><style>
@@ -125,12 +135,12 @@ body{{font-family:N;font-weight:500;color:#1f2a3d;background:#fff;width:794px;he
 .bar.big{{height:11px}}.bar.big i{{background:#6f8cc0}}.bar.big i.hi{{background:#23936a}}.bar.big i.lo{{background:#e07a3f}}
 .cv{{text-align:right}}.cv b{{font-size:15px}}.cv small{{color:#8592a8;font-size:11.5px}}
 .note{{font-size:11px;color:#8592a8;margin-top:5px;border-top:1px dashed #e1e7f0;padding-top:5px}}
-.boxes{{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 40px 0;align-content:start}}
+.boxes{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px 40px 0;align-content:start}}
 .bx{{padding:11px 16px 11px 18px;border-left:5px solid var(--c);border-radius:12px}}
 .bx h3{{font-size:14.5px;color:var(--c);margin-bottom:4px;font-weight:700}}
-.bx ul{{padding-left:16px;font-size:12.8px;line-height:1.5;color:#2c3850}}.bx li::marker{{color:var(--c)}}
+.bx ul{{padding-left:16px;font-size:12.8px;line-height:1.5;color:#2c3850}}.bx li::marker{{color:var(--c)}}.bx li,.cmt{{overflow-wrap:anywhere}}
 .g{{--c:#23936a}}.o{{--c:#d0622f}}.y{{--c:#b8860b}}.bl{{--c:#1f4580}}
-.row3{{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;padding:10px 40px 8px}}
+.row3{{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;padding:10px 40px 8px}}
 .tc2{{--c:#7a4fb5}}.gl{{--c:#23936a}}.cmt{{font-size:13px;line-height:1.55;color:#2c3850;min-height:38px}}.att{{font-size:12.5px;color:#4a5670;margin-top:4px}}
 .gb{{display:grid;grid-template-columns:52px 1fr 36px;align-items:center;gap:6px;font-size:11.5px;color:#6b778c;margin:2px 0}}.gb b{{color:#16305a;text-align:right}}.bar.tg i{{background:#23936a}}
 .gl ul{{margin-top:3px}}
@@ -150,10 +160,10 @@ body{{font-family:N;font-weight:500;color:#1f2a3d;background:#fff;width:794px;he
 <div class="card bx o"><h3>⚠️ จุดอ่อน</h3><ul>{li(wk)}</ul></div>
 <div class="card bx y"><h3>🎯 จุดที่ต้องพัฒนา</h3><ul>{li(dev)}</ul></div>
 <div class="card bx bl"><h3>🏠 คำแนะนำสำหรับฝึกที่บ้าน</h3><ul>{li(tips)}</ul></div></div>
-<div class="row3"><div class="card bx tc2"><h3>💬 ความเห็นจากครู</h3><p class="cmt">{cm}</p>{f'<p class="att">📅 การเข้าเรียน: {att}</p>' if att else ''}</div>
+<div class="row3"><div class="card bx tc2"><h3>💬 ความเห็นจากครู</h3><p class="cmt">{J(cm)}</p>{f'<p class="att">📅 การเข้าเรียน: {att}</p>' if att else ''}</div>
 <div class="card bx gl"><h3>🚩 เป้าหมายเดือนหน้า</h3>{gbar}<ul>{li(gl)}</ul></div></div>
 <div class="ft"><span>* แบ่งกลุ่มจากร้อยละข้อที่ทำถูกรวมทั้ง 2 ชุด เทียบกับเพื่อนทั้งห้อง {N} คน (กลุ่มละประมาณ 1 ใน 3)</span><span>ครูยาสมิน · <b>Sigma Junior Class</b></span></div>
-</div><script>document.fonts.ready.then(()=>{{const pg=document.querySelector('.pg');const n=document.querySelector('.stu .nm');let z=28;while(n.scrollWidth>n.clientWidth&&z>16){{z--;n.style.fontSize=z+'px'}}let f=12.8;while(pg.scrollHeight>1123&&f>11){{f-=.2;document.querySelectorAll('.bx ul').forEach(u=>{{u.style.fontSize=f+'px';u.style.lineHeight='1.42'}})}}document.body.dataset.fit=1}})</script></body>'''
+</div><script>document.fonts.ready.then(()=>{{const pg=document.querySelector('.pg');const n=document.querySelector('.stu .nm');let z=28;while(n.scrollWidth>n.clientWidth&&z>16){{z--;n.style.fontSize=z+'px'}}let f=12.8,c=13;const cm=document.querySelector('.cmt');while(pg.scrollHeight>1123&&f>10.4){{f-=.2;c=Math.max(11.8,c-.12);cm.style.fontSize=c+'px';cm.style.lineHeight='1.5';document.querySelectorAll('.bx ul').forEach(u=>{{u.style.fontSize=f+'px';u.style.lineHeight='1.4'}})}}document.body.dataset.fit=1}})</script></body>'''
     open(f'r_{j}.html', 'w', encoding='utf-8').write(html)
     return s
 if __name__ == '__main__':
