@@ -1,0 +1,109 @@
+<!doctype html><meta charset=utf-8><title>ชุดฝึกทำ ชุดที่ 2</title><style>@font-face{font-family:PX;font-weight:400;src:url(ff2/ibm-plex-sans-thai-thai-400-normal.woff2)}@font-face{font-family:PX;font-weight:400;src:url(ff2/ibm-plex-sans-thai-latin-400-normal.woff2);unicode-range:U+0000-00FF}@font-face{font-family:PX;font-weight:600;src:url(ff2/ibm-plex-sans-thai-thai-600-normal.woff2)}@font-face{font-family:PX;font-weight:600;src:url(ff2/ibm-plex-sans-thai-latin-600-normal.woff2);unicode-range:U+0000-00FF}@font-face{font-family:THSarabun;font-weight:400;src:url(ff/THSarabunNew-webfont.woff)}@font-face{font-family:THSarabun;font-weight:600 700;src:url(ff/THSarabunNew_bold-webfont.woff)}@font-face{font-family:Looped;font-weight:400;src:url(ff/noto-sans-thai-looped-thai-400-normal.woff2)}@font-face{font-family:Looped;font-weight:400;src:url(ff/noto-sans-thai-looped-latin-400-normal.woff2)}@font-face{font-family:Looped;font-weight:600;src:url(ff/noto-sans-thai-looped-thai-600-normal.woff2)}@font-face{font-family:Looped;font-weight:600;src:url(ff/noto-sans-thai-looped-latin-600-normal.woff2)}@font-face{font-family:Looped;font-weight:700;src:url(ff/noto-sans-thai-looped-thai-700-normal.woff2)}@font-face{font-family:Looped;font-weight:700;src:url(ff/noto-sans-thai-looped-latin-700-normal.woff2)}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:THSarabun,sans-serif;font-size:13.0pt;color:#1b1b1b;background:#fff;line-height:1.55;font-variant-numeric:tabular-nums lining-nums}
+#pool{position:absolute;left:-9999px;top:0;width:80mm}
+.page{width:210mm;height:297mm;position:relative;page-break-after:always;overflow:hidden}
+.page .hd{position:absolute;left:12mm;right:12mm;top:4.5mm;font-size:9.4pt;color:#444;display:flex;justify-content:space-between}
+.page .frame{position:absolute;left:12mm;right:12mm;top:11mm;bottom:16mm;border:.35mm solid #222;border-radius:2mm;display:flex;flex-direction:column;padding:4mm 4mm 3mm}
+.page .ft{position:absolute;left:0;right:0;bottom:5.5mm;text-align:center;font-size:10.9pt;line-height:1.25;font-weight:600}
+.page .ft small{display:block;font-size:7.8pt;color:#777;letter-spacing:.4mm;font-weight:400}
+.title{text-align:center;margin-bottom:3mm;line-height:1.45}
+.title img{height:17mm}
+.title h1{font-size:17.7pt;margin:1mm 0 0;font-weight:700}
+.title .msg{display:inline-block;margin:1mm 0 1.5mm;padding:.6mm 5mm;border:.3mm dashed #555;border-radius:4mm;font-size:12.5pt;color:#333}
+.title h2{font-size:13.5pt;margin:0;font-weight:600}
+.title .set{display:inline-block;margin-top:1.5mm;background:#222;color:#fff;border-radius:5mm;padding:.3mm 6mm;font-weight:700;font-size:12.0pt}
+.who{display:flex;border:.35mm solid #222;border-radius:1.5mm;margin:0 0 3mm;overflow:hidden}
+.who div{flex:1;padding:1.5mm 3mm;font-size:12.0pt;color:#333}.who div+div{border-left:.35mm solid #222;flex:.8}
+.cols{flex:1;min-height:0;display:flex;gap:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;padding:0 4.5mm;overflow:hidden}
+.col+.col{border-left:.3mm solid #222}
+.note{border:.35mm solid #222;border-radius:2mm;padding:2mm 3.5mm;font-size:10.4pt;line-height:1.55;margin:1mm 0 4mm;background:#f5f5f5}
+.note b{font-size:11.4pt}.note ol{margin:.5mm 0 0;padding-left:4.5mm}
+.q{flex:0 0 auto;display:flex;gap:2.2mm;padding:1.5mm 0 3mm;border-bottom:.25mm dotted #b5b5b5}
+.q:last-child{border-bottom:0}
+.q.grow{flex-grow:1}
+.q .n{flex:0 0 7.5mm;height:7.5mm;margin-top:.6mm;border:.4mm solid #222;border-radius:1.8mm;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.0pt;line-height:1}
+.q .b{flex:1;min-width:0}
+.num{font-weight:600;white-space:nowrap}
+.q .fig{text-align:center;margin:2.5mm 0 1.5mm}
+.q .fig svg text{font-family:THSarabun,sans-serif !important;font-weight:600}
+.q .fig svg,.q .fig img{filter:grayscale(1) contrast(1.05);max-width:100%;height:auto}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;font-size:.92em;margin:0 .8mm}
+.fr i{font-style:normal;padding:0 .9mm;font-weight:600}.fr i:first-child{border-bottom:.35mm solid #1b1b1b;padding-bottom:.2mm}
+.nw,.math.one{white-space:nowrap}
+.math{display:table;margin:2.5mm auto;border:.35mm solid #222;border-radius:3mm;padding:1.2mm 3mm;text-align:center;font-size:13.5pt;word-spacing:.6mm;background:#f5f5f5}
+table.tb{border-collapse:collapse;margin:2.5mm auto;font-size:11.4pt;line-height:1.35}
+table.tb th,table.tb td{border:.3mm solid #222;padding:1mm 1.2mm;text-align:center;font-weight:400}
+table.tb th{background:#e8e8e8;font-weight:600}
+table.mt{border-collapse:separate;border-spacing:1.3mm;margin:2.5mm auto;font-size:14.0pt}
+table.mt td{width:7mm;height:7.5mm;text-align:center;padding:0;font-weight:600}
+table.mt td.fill{border:.4mm solid #222;border-radius:1mm;font-size:0}
+ul.opts{list-style:none;padding:0;margin:2mm 0 0;display:grid;gap:1.5mm 3mm}
+ul.opts li{display:flex;align-items:flex-start;gap:1.5mm;line-height:1.45}
+ul.opts li .c{flex:0 0 auto;font-size:14.6pt;line-height:1}
+ul.opts.c1{grid-template-columns:1fr}ul.opts.c2{grid-template-columns:1fr 1fr}ul.opts.c3{grid-template-columns:repeat(3,1fr)}
+/* กระดาษคำตอบ / เฉลย */
+.sheet{flex:1;display:flex;flex-direction:column}
+.sheet h3{text-align:center;font-size:15.6pt;margin:1mm 0 3mm}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(15,1fr);gap:0 10mm;flex:1}
+.row{display:flex;align-items:center;gap:3.5mm;border-bottom:.25mm dotted #aaa;padding:1mm 0}
+.row .k{flex:0 0 8mm;height:8mm;border:.4mm solid #222;border-radius:1.8mm;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11.4pt}
+.row .bx{width:36mm;height:9mm;border:.35mm solid #222;border-radius:1.5mm}
+.row .mc{display:flex;gap:3mm;font-size:16.6pt}
+.row .a{font-weight:700;font-size:15.6pt;min-width:12mm}
+.row .s{font-size:9.9pt;color:#444}
+
+body{font-family:PX,sans-serif;color:#000;font-size:10.4pt;line-height:1.6;font-variant-numeric:normal}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:10mm 12mm 12mm;page-break-after:always}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;padding-left:4mm;border-left:1mm solid #000}
+.hd .br{font-size:8pt;font-weight:600;letter-spacing:1.1mm;line-height:1.6;color:#333;margin-bottom:1.6mm}
+.hd h1{font-size:17pt;font-weight:600;line-height:1.35}.hd h2{font-size:10.5pt;font-weight:400;line-height:1.5;color:#222}
+.hd .r{text-align:right;font-size:9.5pt;line-height:1.6}.hd .r b{display:inline-block;font-size:11pt;font-weight:600;border:.35mm solid #000;border-radius:5mm;padding:.3mm 4mm;margin-bottom:1mm}
+.hd.mini{align-items:center;padding:.4mm 0 .4mm 3mm;border-left-width:.8mm;margin-bottom:3mm}
+.hd.mini .t{font-size:10pt;font-weight:600}.hd.mini .t small{font-size:8pt;font-weight:600;letter-spacing:.9mm;color:#333;margin-right:2.5mm}
+.hd.mini .r{font-size:9pt;color:#333}
+.due{display:flex;align-items:stretch;margin:4mm 0 0;border:.35mm solid #000;border-radius:2.5mm;overflow:hidden;font-size:10pt;line-height:1.5}
+.due .t{font-weight:600;padding:1.2mm 4.5mm;display:flex;align-items:center;gap:2mm;border-right:.35mm solid #000;white-space:nowrap}
+.due .t i{display:inline-block;width:3.4mm;height:3.4mm;border:.35mm solid #000;border-radius:.6mm;position:relative}
+.due .t i:before{content:"";position:absolute;left:0;right:0;top:.9mm;border-top:.35mm solid #000}
+.due .d{flex:1;display:flex;align-items:center;justify-content:space-between;gap:3mm;padding:1.2mm 4.5mm}
+.due .d b{font-size:11.5pt;font-weight:600;white-space:nowrap}.due .d span{font-size:8.8pt;color:#333;text-align:right}
+.info{display:flex;align-items:flex-end;gap:3mm;font-size:10pt;margin:3.5mm 0 3.5mm;color:#222}.info span{white-space:nowrap}.info i{flex:1;border-bottom:.25mm dotted #000}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3mm}
+.col{display:flex;flex-direction:column;gap:3mm;min-height:0;padding:0;overflow:visible}.col+.col{border:0}
+.it{flex:1 1 auto;display:flex;flex-direction:column;border:.3mm solid #bbb;border-radius:3mm;padding:2.4mm 3.5mm 2mm 3mm;min-height:0}
+.qq{display:flex;gap:2.5mm}
+.qq .no{flex:none;font-size:13pt;font-weight:600;line-height:1.2;width:7mm;height:6.2mm;border-right:.3mm solid #000;margin-top:.3mm}
+.qq .tx{flex:1;min-width:0}
+.sp{flex:1;min-height:12mm;position:relative}
+.sp:after{content:"แสดงวิธีคิด";position:absolute;left:9.5mm;top:1mm;font-size:7.5pt;color:#999}
+.num{font-weight:600;white-space:nowrap}
+.fig{text-align:center;margin:2mm 0 1mm}
+.fig svg text{font-family:THSarabun,sans-serif !important;font-weight:600}
+.fig svg,.fig img{filter:grayscale(1) contrast(1.05);max-width:100%;height:auto}
+.math{white-space:nowrap;font-size:11pt;background:none;border:.3mm solid #000;border-radius:2.5mm;margin:2mm auto}
+.math.stones{white-space:nowrap;font-family:DejaVu Sans,sans-serif;font-size:11pt;font-weight:400;word-spacing:0}
+table.tb{font-size:9.5pt;margin:2mm auto}table.tb th{background:none;font-weight:600}
+table.mt{font-size:12pt;margin:1.5mm auto}
+.cond{border:.3mm solid #000;border-radius:2mm;padding:1mm 3mm;margin:1.5mm 0;line-height:1.5}
+.fr{font-size:.9em}.fr i{font-weight:600}
+.sign{display:flex;justify-content:space-between;font-size:9.5pt;margin-top:3mm;color:#222}.sign span{white-space:nowrap}.sign i{display:inline-block;width:26mm;border-bottom:.25mm dotted #000}
+.ft{position:absolute;bottom:5mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-size:8pt;color:#555}
+.nt{font-size:9.5pt;color:#222;margin:-1mm 0 2.5mm}
+/* กระดาษคำตอบ */
+.ag{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(8,1fr);gap:0 10mm;margin-top:1mm}
+.ar{display:flex;align-items:center;gap:4mm;border-bottom:.25mm dotted #999}
+.ar .k{font-size:13pt;font-weight:600;width:8mm;text-align:right;border-right:.3mm solid #000;padding-right:2.5mm;line-height:1.3}
+.ar .bx{width:34mm;height:10mm;border:.3mm solid #000;border-radius:2mm}
+.ar .c{margin-left:auto;font-size:8pt;color:#888;display:flex;align-items:center;gap:1.5mm}.ar .c i{display:inline-block;width:6mm;height:6mm;border:.3mm solid #999;border-radius:1mm}
+.score{display:flex;align-items:center;justify-content:flex-end;gap:3mm;font-size:10.5pt;font-weight:600}.score i{display:inline-block;width:20mm;height:9mm;border:.3mm solid #000;border-radius:2mm}
+/* เฉลย */
+.kl{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin-top:2mm}
+.kr{display:grid;grid-template-columns:7mm 16mm minmax(0,1fr);gap:3mm;align-items:center;border-bottom:.25mm solid #ccc;padding:1mm 0}
+.kr .k{font-size:11.5pt;font-weight:600;text-align:right}
+.kr .a{border:.3mm solid #c8102e;color:#c8102e;border-radius:1.5mm;text-align:center;font-weight:600;font-size:11.5pt;padding:.3mm 0}
+.kr .s{font-size:8.8pt;line-height:1.5}.kr .s .tp{color:#666}.kr .s .st{white-space:nowrap}
+.kr .fr{font-size:.85em}
+</style><body><div class="pg"><div class="hd"><div><div class="br">SIGMA JUNIOR CLASS</div><h1>ชุดฝึกทำเพื่อเสริมความเข้าใจ</h1><h2>คณิตศาสตร์ ชั้นประถมศึกษาปีที่ 5 · โจทย์คล้ายข้อสอบ TEDET ปี 2564</h2></div><div class="r"><b>เฉลย</b><br>ชุดที่ 2 · สำหรับครู</div></div><div class="kl"><div class="kr"><span class="k">1</span><span class="a">73</span><span class="s"><span class="tp">จำนวนเรียงกันสองจำนวน · ข้อจริง 16 — </span><span class="st">สองหน้าที่เปิดเป็นเลขเรียงกัน</span> · <span class="st"><span class="num">36</span> × <span class="num">37</span> = <span class="num">1,332</span></span> · <span class="st"><span class="num">36</span> + <span class="num">37</span> = <span class="num">73</span></span></span></div><div class="kr"><span class="k">2</span><span class="a">684</span><span class="s"><span class="tp">ทศนิยม (เลื่อนจุด) · ข้อจริง 17 — </span><span class="st">ค่าผิด = <span class="num">10</span> เท่าของค่าถูก → ต่างกัน <span class="num">9</span> เท่า</span> · <span class="st">ค่าถูก = <span class="num">61.56</span> ÷ <span class="num">9</span> = <span class="num">6.84</span> → abc = <span class="num">684</span></span></span></div><div class="kr"><span class="k">3</span><span class="a">35</span><span class="s"><span class="tp">การคูณ (หาเลขที่หายไป) · ข้อจริง 18 — </span><span class="st"><span class="num">576</span> × <span class="num">46</span> = <span class="num">26,496</span></span> · <span class="st">แถวกลาง <span class="num">3,456</span> และ <span class="num">2,304</span></span> · <span class="st">เลขที่เติม <span class="num">6,</span> <span class="num">4,</span> <span class="num">3,</span> <span class="num">4,</span> <span class="num">5,</span> <span class="num">3,</span> <span class="num">0,</span> <span class="num">6,</span> <span class="num">4</span> รวม <span class="num">35</span></span></span></div><div class="kr"><span class="k">4</span><span class="a">17</span><span class="s"><span class="tp">รูปหลายเหลี่ยมด้านเท่า · ข้อจริง 19 — </span><span class="st">ด้านละ (<span class="num">55</span> − <span class="num">30</span>) ÷ <span class="num">5</span> = <span class="num">5</span> ซม.</span> · <span class="st"><span class="num">30</span> ÷ <span class="num">5</span> = <span class="num">6</span> ด้าน, <span class="num">55</span> ÷ <span class="num">5</span> = <span class="num">11</span> ด้าน</span> · <span class="st"><span class="num">6</span> + <span class="num">11</span> = <span class="num">17</span></span></span></div><div class="kr"><span class="k">5</span><span class="a">72</span><span class="s"><span class="tp">ความยาวรอบรูปน้อยที่สุด · ข้อจริง 20 — </span><span class="st">จัด <span class="num">4</span> × <span class="num">5</span> แผ่น (ใกล้จัตุรัสที่สุด)</span> · <span class="st">รอบรูป = <span class="num">2</span> × (<span class="num">4</span> + <span class="num">5</span>) × <span class="num">4</span> = <span class="num">72</span></span></span></div><div class="kr"><span class="k">6</span><span class="a">15</span><span class="s"><span class="tp">ระบบจำนวน (หมากล้อม) · ข้อจริง 21 — </span><span class="st"><span class="num">31</span> − <span class="num">10</span> = <span class="num">21</span> = <span class="num">16</span> + <span class="num">4</span> + <span class="num">1</span> → ①③⑤</span> · <span class="st"><span class="num">1</span> × <span class="num">3</span> × <span class="num">5</span> = <span class="num">15</span></span></span></div><div class="kr"><span class="k">7</span><span class="a">12</span><span class="s"><span class="tp">แบบรูปเรขาคณิต (ขั้นบันได) · ข้อจริง 22 — </span><span class="st">รูปที่ <span class="num">8</span> รอบรูปเท่าจัตุรัส <span class="num">8</span> × <span class="num">8</span> = <span class="num">32</span> ด้าน</span> · <span class="st"><span class="num">384</span> ÷ <span class="num">32</span> = <span class="num">12</span></span></span></div><div class="kr"><span class="k">8</span><span class="a">180</span><span class="s"><span class="tp">แบบรูปในตาราง · ข้อจริง 23 — </span><span class="st">แถวที่ <span class="num">14</span> หลักที่ <span class="num">1</span> = <span class="num">13</span> × <span class="num">13</span> + <span class="num">1</span> = <span class="num">170</span></span> · <span class="st">หลักที่ <span class="num">11</span> = <span class="num">170</span> + <span class="num">10</span> = <span class="num">180</span></span></span></div><div class="kr"><span class="k">9</span><span class="a">80</span><span class="s"><span class="tp">การนับเลขโดด · ข้อจริง 24 — </span><span class="st">มี <span class="num">10</span> × <span class="num">10</span> × <span class="num">4</span> = <span class="num">400</span> จำนวน</span> · <span class="st">ตำแหน่งที่ <span class="num">1</span> เป็น <span class="num">0</span>: <span class="num">40</span> ตัว</span> · <span class="st">ตำแหน่งที่ <span class="num">2</span> เป็น <span class="num">0</span>: <span class="num">40</span> ตัว</span> · <span class="st">รวม <span class="num">80</span></span></span></div><div class="kr"><span class="k">10</span><span class="a">71</span><span class="s"><span class="tp">แบบรูปเศษส่วน · ข้อจริง 25 — </span><span class="st">เศษ +<span class="num">6</span> ส่วน −<span class="num">4</span> → เข้าใกล้กัน <span class="num">10</span></span> · <span class="st">เริ่มห่าง <span class="num">697</span> → ต้องผ่าน <span class="num">70</span> รอบ</span> · <span class="st">ตัวที่ <span class="num">71</span> = <span class="fr"><i><span class="num">423</span></i><i><span class="num">420</span></i></span> > <span class="num">1</span></span></span></div><div class="kr"><span class="k">11</span><span class="a">4</span><span class="s"><span class="tp">แผนภูมิแท่งและเงื่อนไข · ข้อจริง 26 — </span><span class="st">มะม่วง + <span class="num">2</span> × กล้วย = <span class="num">13</span></span> · <span class="st"><span class="num">4</span> < มะม่วง < <span class="num">12</span> → <span class="num">5,</span> <span class="num">7,</span> <span class="num">9,</span> <span class="num">11</span></span> · <span class="st"><span class="num">4</span> แบบ</span></span></div><div class="kr"><span class="k">12</span><span class="a">18</span><span class="s"><span class="tp">การนับรูปสี่เหลี่ยมจัตุรัส · ข้อจริง 27 — </span><span class="st">ตั้งตรง <span class="num">1</span> × <span class="num">1</span>: <span class="num">10</span> รูป, <span class="num">2</span> × <span class="num">2</span>: <span class="num">4</span> รูป</span> · <span class="st">เอียง <span class="num">4</span> รูป</span> · <span class="st">รวม <span class="num">18</span></span></span></div><div class="kr"><span class="k">13</span><span class="a">30</span><span class="s"><span class="tp">ค่าเฉลี่ย (อสมการ) · ข้อจริง 28 — </span><span class="st">นัด <span class="num">6</span>–<span class="num">9</span> รวม <span class="num">72</span> (เฉลี่ย <span class="num">18</span>)</span> · <span class="st"><span class="num">5</span> นัดแรกรวมไม่เกิน <span class="num">89</span></span> · <span class="st">นัดที่ <span class="num">10</span> ≥ <span class="num">191</span> − <span class="num">89</span> − <span class="num">72</span> = <span class="num">30</span></span></span></div><div class="kr"><span class="k">14</span><span class="a">41</span><span class="s"><span class="tp">แบบรูปเศษส่วน (จัดกลุ่ม) · ข้อจริง 29 — </span><span class="st">จัดกลุ่มตามผลบวกเศษ + ส่วน</span> · <span class="st"><span class="fr"><i><span class="num">5</span></i><i><span class="num">6</span></i></span> อยู่กลุ่มผลบวก <span class="num">11</span> เป็นตัวที่ <span class="num">5</span></span> · <span class="st"><span class="num">1</span> + <span class="num">2</span> + … + <span class="num">8</span> + <span class="num">5</span> = <span class="num">41</span></span></span></div><div class="kr"><span class="k">15</span><span class="a">34</span><span class="s"><span class="tp">แบบรูปในตาราง (ชิ้นส่วน T) · ข้อจริง 30 — </span><span class="st">หัวซ้าย: <span class="num">4</span>x + <span class="num">35</span> = <span class="num">139</span> → x = <span class="num">26</span></span> · <span class="st">ปิด <span class="num">26,</span> <span class="num">35,</span> <span class="num">44</span> และ <span class="num">34</span></span> · <span class="st">ส่วนลวดลาย = <span class="num">34</span></span></span></div></div><div class="ft"><span>Sigma Junior Class · ครูยาสมิน</span><span>เฉลย</span></div></div><script>document.fonts.ready.then(()=>{document.querySelectorAll('.tx .math,.tx table').forEach(el=>{const pw=el.closest('.tx').clientWidth,w=el.getBoundingClientRect().width;if(w>pw)el.style.zoom=(pw/w*0.97).toFixed(3);});document.body.dataset.done=1;});</script></body>
