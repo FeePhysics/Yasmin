@@ -47,19 +47,21 @@ C5 = {(r, c): 'f' for r in range(2, 5) for c in range(1, 5)}
 C5.update({(1, 2): 'f', (1, 3): 'f', (1, 1): 'br', (1, 4): 'bl', (0, 2): 'br', (0, 3): 'bl',
            (1, 7): 'br', (1, 8): 'bl', (2, 7): 'tr', (2, 8): 'tl', (4, 6): 'f', (4, 7): 'f', (4, 8): 'f', (4, 9): 'f', (3, 6): 'br', (3, 9): 'bl'})
 add(5, 'พื้นที่บนกระดาษกราฟ', D.item5(C5, 5, 11), sol='ช่องเต็ม 18 ช่อง · ครึ่งช่อง 10 ชิ้น = 5 ช่อง · 18 + 5 = 23')
-add(6, 'ลบเศษส่วนคละ', D.item6(8, 3, 4, 1, 2, 6), sol=f'8{fr("★", 6)} − 3{fr("▲", 6)} = 4{fr(3, 6)} · {fr("6 + ★ − ▲", 6)} = {fr(3, 6)} → ▲ = ★ + 3 · ★ = 2, ▲ = 5 → ★ + ▲ = 7')
+add(6, 'ลบเศษส่วนคละ', D.item6(8, 3, 4, 1, 2, 6), sol=f'8{fr("★", 6)} − 3{fr("▲", 6)} = 4{fr(1, 2)} = 4{fr(3, 6)} · ยืม 1: {fr("6 + ★ − ▲", 6)} = {fr(3, 6)} → ▲ = ★ + 3 · ได้ (1, 4), (2, 5) → มากสุด 2 + 5 = 7')
 add(7, 'ความยาวด้านจากรูปที่ต่อกัน', D.item7(6), sol='จัตุรัสเล็กด้านละ 6 → ขวาบนด้านละ 12 · จัตุรัสใหญ่ด้านละ 12 + 6 = 18 · ABCD = 30 × 18 = 540')
 add(8, 'เศษส่วนของจำนวน', D.item8(3, 5, 12, 160, 'มะลิ'), sol=f'{fr(3, 12)} + {fr(5, 12)} = {fr(8, 12)} ของทั้งเล่ม · 8 ส่วน = 160 → 1 ส่วน = 20 · ทั้งเล่ม 12 × 20 = 240')
 add(9, 'เศษส่วนจากข้อมูล', D.item9(15, 20, 10, 'y', [(1, 4), (5, 12), (1, 3), (2, 5), (1, 2)]), mc=True,
     sol=f'สีฟ้า 15 + 10 = 25 · ทั้งหมด 15 + 20 + 25 = 60 · สีเหลือง {fr(20, 60)} = {fr(1, 3)} → ③')
-add(10, 'พื้นที่และความยาวรอบรูป', D.item10(9, 14, 141), fig=fig10(9, 14, 12), sol='ผืนผ้ากว้าง 14 − 9 = 5 · 141 − 81 = 60 → สูง 60 ÷ 5 = 12 · รอบรูป = 2 × (14 + 12) = 52')
+it = D.item10(9, 14, 141)
+it['q'] = it['q'].replace('จงหาความยาวรอบรูป', 'จงหาว่ารูปหกเหลี่ยมนี้มีความยาวรอบรูปกี่เซนติเมตร')
+add(10, 'พื้นที่และความยาวรอบรูป', it, fig=fig10(9, 14, 12), sol='ผืนผ้ากว้าง 14 − 9 = 5 · 141 − 81 = 60 → สูง 60 ÷ 5 = 12 · รอบรูป = 2 × (14 + 12) = 52')
 it = D.item11(11, 5, 66)
 it['q'] = 'รูปเรขาคณิตดังรูป (ด้านที่อยู่ติดกันตั้งฉากกันทุกคู่) สูง 11 เซนติเมตร ช่องเว้าลึก 5 เซนติเมตร ถ้ามีความยาวรอบรูป 66 เซนติเมตร จงหาว่า ด้าน AB ยาวกี่เซนติเมตร'
 add(11, 'ความยาวรอบรูปมุมฉาก', it, fig=size_fig(f11(11, 5, 17)), sol='แนวตั้ง 11 + 11 = 22 · แนวนอน 2 × AB + 5 + 5 · 2 × AB = 66 − 22 − 10 = 34 → AB = 17')
 it = D.item13([40, None, 70, 50, 80], 300, 4)
 it['q'] = it['q'].replace('ถ้าเขียนแผนภูมิแท่ง', 'ถ้าเขียนแผนภูมิแท่งดังรูป ')
-add(13, 'แผนภูมิแท่ง (มาตราส่วน)', it, fig=f13(D13, 4).replace('height:44mm;width:auto', 'width:72mm;height:auto'), sol='อังคาร = 300 − 40 − 70 − 50 − 80 = 60 นาที · 40 นาที = 4 ช่อง → 1 ช่อง = 10 นาที · 60 ÷ 10 = 6 ช่อง')
-add(14, 'กำไรเป็นเศษส่วนของราคาขาย', D.item14(140, 1, 7, 2600, 'ข้าวกล่อง'), sol=f'กำไรต่อชุด {fr(1, 7)} × 140 = 20 บาท · 2,600 ÷ 20 = 130 ชุด')
+add(13, 'แผนภูมิแท่ง (มาตราส่วน)', it, fig=f13(D13, 4).replace('height:44mm;width:auto', 'width:72mm;height:auto'), sol='อังคาร = 300 − 40 − 70 − 50 − 80 = 60 · 40 นาที = 4 ช่อง → 1 ช่อง = 10 นาที · 60 ÷ 10 = 6 ช่อง')
+add(14, 'กำไรจากราคาขาย', D.item14(140, 1, 7, 2600, 'ข้าวกล่อง'), sol=f'กำไรต่อชุด {fr(1, 7)} × 140 = 20 บาท · 2,600 ÷ 20 = 130 ชุด')
 add(15, 'เวลา (ตัดและพัก)', D.item15(7, 1, 1, 5, 1, 2), sol='7 ท่อน ตัด 6 ครั้ง พัก 5 ครั้ง · ตัด 1 ครั้ง = 72 วินาที, พัก = 30 วินาที · 6 × 72 + 5 × 30 = 432 + 150 = 582')
 
 assert [q['src'] for q in Q] == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15]
@@ -70,7 +72,7 @@ assert all(q['mc'] or 0 < q['ans'] < 1000 for q in Q)
 
 # ---------------- จัดหน้า ----------------
 GRADE = 'ประถมศึกษาปีที่ 5'; SET = 'ทดสอบหลังติว ชุดที่ 1'; N = len(Q); MIN = 45
-def render(pages, out, title_sheet=True):
+def render(pages, out, title_sheet=True, start=0):
     qs = ''
     for n, it in enumerate(Q, 1):
         q = numfmt(one_line_math(fix_opts(it['q'])))
@@ -102,7 +104,7 @@ def render(pages, out, title_sheet=True):
     hd = f'<div class="hd"><span>วิชาคณิตศาสตร์ {GRADE}</span><span>{SET}</span></div>'
     js = """<script>
 document.fonts.ready.then(()=>{
- const pool=document.getElementById('pool'),T=document.getElementById('tpl'),HD=T.dataset.hd;let pg=0,cols=[];
+ const pool=document.getElementById('pool'),T=document.getElementById('tpl'),HD=T.dataset.hd;let pg=+(T.dataset.start||0),cols=[];
  function newPage(first){pg++;const p=document.createElement('div');p.className='page';
    p.innerHTML=`${HD}<div class="frame">${first?T.dataset.title:''}<div class="cols"><div class="col"></div><div class="col"></div></div></div><div class="ft">${pg}<small>Sigma Junior Class</small></div>`;
    document.body.insertBefore(p,pool);cols=[...p.querySelectorAll('.col')];
@@ -126,11 +128,11 @@ document.fonts.ready.then(()=>{
 </script>"""
     esc = lambda s: s.replace('&', '&amp;').replace('"', '&quot;')
     html = (f'<!doctype html><meta charset=utf-8><title>{SET} · TEDET ป.5 2564</title><style>{CSS}ul.opts.c1 li{{white-space:nowrap;font-size:.9em}}</style><body>'
-            f'<div id="tpl" data-pages="{esc(json.dumps(pages))}" data-hd="{esc(hd)}" data-title="{esc(title)}" data-note="{esc(note)}"></div>'
+            f'<div id="tpl" data-start="{start}" data-pages="{esc(json.dumps(pages))}" data-hd="{esc(hd)}" data-title="{esc(title)}" data-note="{esc(note)}"></div>'
             f'<template id="sheet">{sheet}</template><template id="key">{key}</template>'
             f'<div id="pool">{qs}</div>{js}</body>')
     open(out, 'w', encoding='utf-8').write(html)
 
 render(['q', 'sheet'], 'post_t5_1.html')
-render(['key'], 'post_t5_1_key.html')
+render(['key'], 'post_t5_1_key.html', start=4)
 print('ok', N)
