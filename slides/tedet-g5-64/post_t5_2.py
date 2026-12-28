@@ -107,7 +107,7 @@ assert all(0 < q['ans'] < 1000 for q in Q)
 print(got)
 
 # ---------------- จัดหน้า ----------------
-GRADE = 'ประถมศึกษาปีที่ 5'; SET = 'ทดสอบหลังติว ชุดที่ 2'; N = len(Q); MIN = 45
+GRADE = 'ประถมศึกษาปีที่ 5'; SET = 'ชุดฝึกทำ ชุดที่ 2'; DUE = 'วันจันทร์ที่ 4 มกราคม 2570'; N = len(Q); MIN = 45
 def render(pages, out, title_sheet=True, start=0):
     qs = ''
     for n, it in enumerate(Q, 1):
@@ -117,19 +117,19 @@ def render(pages, out, title_sheet=True, start=0):
             i = q.index("<ul class='opts"); body = q[:i] + f'<div class="fig">{fig}</div>' + q[i:]
         else: body = q + (f'<div class="fig">{fig}</div>' if fig else '')
         qs += f'<div class="q" data-n="{n}"><div class="n">{n}</div><div class="b">{body}</div></div>'
-    title = f'''<div class="title"><h1>ข้อสอบเสมือนเพื่อทดสอบความเข้าใจ</h1><div class="msg">ข้อสอบคล้าย TEDET ชั้นประถมศึกษาปีที่ 5 ปี 2564</div>
-<h2>วิชาคณิตศาสตร์ ชั้น{GRADE}</h2><div class="set">{SET}</div></div>
+    title = f'''<div class="title"><h1>ชุดฝึกทำเพื่อเสริมความเข้าใจ</h1><div class="msg">โจทย์คล้าย TEDET ชั้นประถมศึกษาปีที่ 5 ปี 2564</div>
+<h2>วิชาคณิตศาสตร์ ชั้น{GRADE}</h2><div class="set">{SET}</div><div class="due"><b>กำหนดส่ง</b>{DUE}</div></div>
 <div class="who"><div>ชื่อ-นามสกุล</div><div>โรงเรียน</div></div>'''
     note = f'''<div class="note"><b>คำชี้แจง</b><ol>
-<li>ข้อสอบคณิตศาสตร์ มีทั้งหมด {N} ข้อ</li>
-<li>กรณีที่ข้อสอบเป็นแบบมีตัวเลือก ให้ตอบหมายเลขข้อที่ถูกต้องที่สุดเพียงข้อเดียว</li>
-<li>กรณีที่ข้อสอบต้องคำนวณหาคำตอบ คำตอบที่ได้จะเป็นจำนวนที่ไม่เกิน 3 หลักเท่านั้น คือ หลักหน่วย หลักสิบ และหลักร้อย</li>
-<li>เวลาในการทำข้อสอบคณิตศาสตร์ {MIN} นาที</li></ol></div>'''
+<li>ชุดฝึกทำนี้มีทั้งหมด {N} ข้อ</li>
+<li>ทุกข้อเป็นแบบคำนวณหาคำตอบ คำตอบที่ได้จะเป็นจำนวนที่ไม่เกิน 3 หลัก คือ หลักหน่วย หลักสิบ และหลักร้อย</li>
+<li>แสดงวิธีคิดในช่องว่างของแต่ละข้อ แล้วเขียนคำตอบลงในกระดาษคำตอบหน้าสุดท้าย</li>
+<li>กำหนดส่ง <b>{DUE}</b></li></ol></div>'''
     half = (N + 1) // 2
     rows = lambda f: ''.join(f(n, it) for n, it in enumerate(Q, 1))
     sheet_row = lambda n, it: f'<div class="row"><span class="k">{n}</span>' + (f'<span class="mc">{"".join(CIRC)}</span>' if it['mc'] else '<span class="bx"></span>') + '</div>'
     key_row = lambda n, it: f'<div class="row"><span class="k">{n}</span><span class="a">{CIRC[it["ans"] - 1] if it["mc"] else it["ans"]}</span><span class="s">{it["topic"]} · ข้อจริง {it["src"]}</span></div>'
-    sheet = f'<div class="sheet"><h3>กระดาษคำตอบ · {SET}</h3><div class="who"><div>ชื่อ-นามสกุล</div><div>โรงเรียน</div></div><div class="grid" style="grid-template-rows:repeat({half},1fr)">{rows(sheet_row)}</div></div>'
+    sheet = f'<div class="sheet"><h3>กระดาษคำตอบ · {SET}</h3><div class="due sd"><b>กำหนดส่ง</b>{DUE}</div><div class="who"><div>ชื่อ-นามสกุล</div><div>โรงเรียน</div></div><div class="grid" style="grid-template-rows:repeat({half},1fr)">{rows(sheet_row)}</div></div>'
     key_row2 = lambda n, it: (f'<div class="kr"><div class="kh"><span class="k">{n}</span><span class="a">{CIRC[it["ans"] - 1] if it["mc"] else it["ans"]}</span>'
         f'<span class="s">{it["topic"]} · ข้อจริง {it["src"]}</span></div><div class="ks">{"".join(f'<div>{numfmt(x)}</div>' for x in it["sol"].split(" · "))}</div></div>')
     key = (f'<div class="sheet"><h3>เฉลยพร้อมวิธีคิด · {SET}</h3><div class="grid kg" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat({half},1fr)">{rows(key_row2)}</div></div>'
@@ -163,7 +163,7 @@ document.fonts.ready.then(()=>{
  pool.remove();document.body.dataset.pages=pg;document.body.dataset.done=1;});
 </script>"""
     esc = lambda s: s.replace('&', '&amp;').replace('"', '&quot;')
-    html = (f'<!doctype html><meta charset=utf-8><title>{SET} · TEDET ป.5 2564</title><style>{CSS}ul.opts.c1 li{{white-space:nowrap;font-size:.9em}}.ks{{font-size:10.2pt !important;line-height:1.25 !important}}.math.stones{{white-space:nowrap;font-family:DejaVu Sans,sans-serif;font-size:12.5pt;font-weight:400;letter-spacing:0;padding-left:1mm;padding-right:1mm}}.cond{{border:.3mm solid #444;border-radius:2mm;padding:1mm 3mm;margin:1.5mm 0;line-height:1.45}}</style><body>'
+    html = (f'<!doctype html><meta charset=utf-8><title>{SET} · TEDET ป.5 2564</title><style>{CSS}ul.opts.c1 li{{white-space:nowrap;font-size:.9em}}.ks{{font-size:10.2pt !important;line-height:1.25 !important}}.due{{display:inline-flex;align-items:center;gap:2.5mm;margin-top:1.6mm;border:.35mm solid #222;border-radius:2mm;padding:.4mm 3.5mm;font-size:12.5pt}}.due b{{border-right:.35mm solid #222;padding-right:2.5mm}}.sheet .due.sd{{display:flex;width:max-content;margin:0 auto 2mm}}.math.stones{{white-space:nowrap;font-family:DejaVu Sans,sans-serif;font-size:12.5pt;font-weight:400;letter-spacing:0;padding-left:1mm;padding-right:1mm}}.cond{{border:.3mm solid #444;border-radius:2mm;padding:1mm 3mm;margin:1.5mm 0;line-height:1.45}}</style><body>'
             f'<div id="tpl" data-start="{start}" data-pages="{esc(json.dumps(pages))}" data-hd="{esc(hd)}" data-title="{esc(title)}" data-note="{esc(note)}"></div>'
             f'<template id="sheet">{sheet}</template><template id="key">{key}</template>'
             f'<div id="pool">{qs}</div>{js}</body>')
