@@ -40,7 +40,11 @@ h1{{font-size:21pt;font-weight:700;line-height:1.3;margin-top:2.5mm}}h1 em{{font
 .goal .ln{{height:8.4mm}}
 .goal.pk{{border-color:{PK}}}.goal.pk small{{color:{PK}}}.goal.bl{{border-color:{BL}}}.goal.bl small{{color:{BL}}}
 .steps div{{display:flex;align-items:flex-end;gap:2.5mm;height:8.2mm;border-bottom:.3mm dotted #B3AECB}}
-.steps div:before{{content:"";flex:none;width:4mm;height:4mm;border:.4mm solid {INK};border-radius:1mm;margin-bottom:1.4mm}}
+.steps em{{font-style:normal;font-size:9pt;font-weight:700;margin-bottom:1mm;flex:none}}.steps em.pk,.trk td.pk{{color:{PK}}}.steps em.bl,.trk td.bl{{color:{BL}}}.steps em.pu,.trk td.pu{{color:{PU}}}
+.how{{font-size:8.6pt;font-weight:500;color:#5B5680;margin-top:1mm;line-height:1.45}}.how b{{font-weight:700;color:{PU}}}
+.trk{{width:100%;border-collapse:collapse;margin-top:1.6mm;table-layout:fixed}}.trk th{{font-size:8pt;font-weight:600;color:#5B5680;padding-bottom:.6mm}}.trk th:first-child,.trk td:first-child{{width:17mm;text-align:left;font-size:8.6pt;font-weight:700}}
+.trk td{{text-align:center;height:5.6mm;padding:0}}.trk td span{{display:inline-block;width:5.2mm;height:5.2mm;border:.35mm solid #B3AECB;border-radius:1.2mm}}
+.trk tr.st td{{height:9mm}}.trk tr.st td:first-child{{font-size:8pt;color:{PU}}}.trk tr.st svg{{width:8.6mm;height:8.6mm;vertical-align:middle}}
 .say{{display:flex;flex-wrap:wrap;gap:1.6mm;margin-top:1.8mm}}
 .say span{{font-size:9pt;font-weight:600;border-radius:3mm;padding:.6mm 2.6mm}}.say span:nth-child(3n+1){{background:{PKL};color:#B83C77}}.say span:nth-child(3n+2){{background:{BLL};color:#2867A8}}.say span:nth-child(3n){{background:{PUL};color:#6544B0}}
 .stars{{display:grid;grid-template-columns:repeat(8,1fr);gap:1.4mm;margin-top:2mm}}
@@ -48,7 +52,7 @@ h1{{font-size:21pt;font-weight:700;line-height:1.3;margin-top:2.5mm}}h1 em{{font
 .sig{{display:flex;justify-content:space-between;gap:3mm;font-size:9pt;font-weight:500;margin-top:3mm}}.sig span{{display:flex;align-items:flex-end;gap:1mm;white-space:nowrap}}.sig i{{display:inline-block;width:22mm;border-bottom:.3mm dotted {INK}}}
 .draw{{flex:1;min-height:18mm;margin-top:3mm;border:.4mm dashed {BL};border-radius:4mm;position:relative}}
 /* การ์ดเป้าหมายมี 3 กรอบบน → บีบระยะเล็กน้อย */
-.g .q{{margin-top:3.2mm}}.g .goal{{margin-top:3.2mm}}.g .goal .ln{{height:7.6mm}}.g .steps div{{height:7.4mm}}.g .draw{{min-height:14mm}}
+.g .q{{margin-top:3mm}}.g .goal{{margin-top:3.2mm}}.g .goal .ln{{height:7.2mm}}.g .steps div{{height:7mm}}.g .draw{{min-height:12mm}}
 .draw small{{position:absolute;left:3.5mm;top:1.6mm;font-size:9pt;font-weight:600;color:{BL}}}
 '''
 def face(k):  # 0 = เศร้ามาก … 4 = สนุกมาก
@@ -77,11 +81,13 @@ goal = (TOP.format('ติดไว้ที่โต๊ะทำการบ้
         '<div class="goal pk"><small>ภายในเทอมนี้ ฉันอยาก…</small>' + lines(2) + '</div>'
         '<div class="goal bl"><small>เพราะว่า…</small>' + lines(1) + '</div>'
         '<div class="goal"><small>พลังพิเศษของฉัน: สิ่งที่ฉันทำได้ดีอยู่แล้ว</small>' + lines(1) + '</div>'
-        '<div class="q"><b><i class="pk">1</i>3 สิ่งเล็ก ๆ ที่ฉันจะทำทุกสัปดาห์</b><div class="steps"><div></div><div></div><div></div></div></div>'
+        '<div class="q"><b><i class="pk">1</i>3 สิ่งเล็ก ๆ ที่ฉันจะทำทุกสัปดาห์</b><div class="steps">' + ''.join(f'<div><em class="{c}">ข้อ {n}</em></div>' for n, c in ((1, 'pk'), (2, 'bl'), (3, 'pu'))) + '</div></div>'
         '<div class="q"><b><i class="bl">2</i>เมื่อเจอโจทย์ยาก ฉันจะบอกตัวเองว่า…</b>'
-        '<div class="say"><span>ยังทำไม่ได้ ไม่ได้แปลว่าทำไม่ได้</span><span>ค่อย ๆ อ่านอีกรอบ</span><span>ผิดได้ แล้วเรียนรู้</span><span>ถามครูได้เสมอ</span></div>' + lines(1) + '</div>'
-        '<div class="q"><b><i class="pu">3</i>ระบายดาว เมื่อทำตาม 3 สิ่งได้ครบในสัปดาห์นั้น</b><div class="stars">'
-        + ''.join(f'<div>{STAR}สัปดาห์ {i}</div>' for i in range(1, 9)) + '</div></div>'
+        '<div class="say"><span>ยังทำไม่ได้ ไม่ได้แปลว่าทำไม่ได้</span><span>ค่อย ๆ อ่านอีกรอบ</span><span>ผิดได้ แล้วเรียนรู้</span><span>ถามครูได้เสมอ</span></div></div>'
+        '<div class="q"><b><i class="pu">3</i>ตารางติ๊กของฉัน</b><div class="how">ทำข้อไหนแล้ว ติ๊ก ✓ ในช่องของสัปดาห์นั้น · <b>ติ๊กครบ 3 ช่องในแถวตั้ง = ระบายดาว 1 ดวง</b></div>'
+        '<table class="trk"><tr><th>สัปดาห์ที่</th>' + ''.join(f'<th>{i}</th>' for i in range(1, 9)) + '</tr>'
+        + ''.join(f'<tr><td class="{c}">ข้อ {n}</td>' + '<td><span></span></td>' * 8 + '</tr>' for n, c in ((1, 'pk'), (2, 'bl'), (3, 'pu')))
+        + '<tr class="st"><td>ครบ 3 ข้อ</td>' + f'<td>{STAR}</td>' * 8 + '</tr></table></div>'
         '<div class="draw"><small>วาดรูปตัวฉัน ตอนที่ทำเป้าหมายสำเร็จแล้ว</small></div>'
         '<div class="sig"><span>ลงชื่อฉัน <i></i></span><span>ครูยาสมิน <i></i></span><span>ผู้ปกครอง <i></i></span></div>')
 
