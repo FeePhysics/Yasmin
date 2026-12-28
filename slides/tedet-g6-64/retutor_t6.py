@@ -102,7 +102,8 @@ tb = "<table class='tb'><tr><th>ตัวที่</th>" + ''.join(f'<td>{i}</td
 add(30, 19, 29, 'แบบรูปจำนวน (สลับสองชุด)', f"พิจารณาแบบรูปของจำนวนต่อไปนี้{tb}จงหาว่าจำนวนในแบบรูปนี้<u>ตัวที่ {pos}</u> คือจำนวนใด",
     seq[-1], f"ตัวที่คี่: 3, 5, 7, 9, 11, … · ตัวที่คู่: 2, 6, 12, 20, 30, … = 1×2, 2×3, 3×4, … · ตัวที่ 26 = ตัวที่ 13 ของชุดคู่ = 13 × 14 = {seq[-1]}")
 
-EXPECT = [57, 80, 864, 189, 64, 12, 45, 135, 73, 182]
+Q = [Q[i] for i in (0, 5, 1, 2, 3, 4, 6, 7, 8, 9)]   # ย้ายข้ออายุ (สั้น) ขึ้นหน้า 1 ให้ช่องวิธีคิดพอทั้งสองหน้า
+EXPECT = [57, 12, 80, 864, 189, 64, 45, 135, 73, 182]
 assert [q['ans'] for q in Q] == EXPECT, [q['ans'] for q in Q]
 assert len(set(EXPECT)) == 10 and all(0 < x < 1000 for x in EXPECT)
 # ห้ามซ้ำคำตอบเดิม: ข้อจริง + ข้อเสมือน 2 ข้อ (data_t6) + ทดสอบหลังติวชุดที่ 1–2
@@ -110,7 +111,7 @@ USED = {8: {75, 55, 56, 65}, 6: {72, 64, 60}, 7: {750, 960, 900}, 5: {48, 90, 72
         12: {10, 14, 20, 26}, 24: {48, 24, 60, 40}, 27: {54, 144, 36, 108}, 17: {41, 17, 92, 56}, 30: {213, 144, 512}}
 for q in Q: assert q['ans'] not in USED[q['src']], q
 # ห้องถูก % ตรงกับชีต (นับจากแถวรายข้อ 21 คน)
-assert [q['pct'] for q in Q] == [24, 24, 33, 14, 19, 29, 14, 14, 33, 29]
+assert [q['pct'] for q in Q] == [24, 29, 24, 33, 14, 19, 14, 14, 33, 29]
 
 # ---------------- จัดหน้า (รูปแบบ B) ----------------
 _p = open('../tedet-g5-64/practice_2.py', encoding='utf-8').read()
@@ -125,8 +126,8 @@ def ff(fam, file, w):
     return ''.join(f"@font-face{{font-family:{fam};font-weight:{w};src:url(ff2/{file}-{sc}-{w}-normal.woff2){';unicode-range:U+0000-00FF' if sc == 'latin' else ''}}}" for sc in ('thai', 'latin'))
 CSS2 = ff('PX', 'ibm-plex-sans-thai', 400) + ff('PX', 'ibm-plex-sans-thai', 600) + EXAM_CSS + LAY
 
-NQ = len(Q); NPG = 4
-LAYOUT = [([1, 2], [3, 4]), ([5], [6, 7]), ([8], [9, 10])]
+NQ = len(Q); NPG = 3
+LAYOUT = [([1, 2, 3], [4, 5]), ([6, 7], [8, 9, 10])]
 assert sorted(x for p in LAYOUT for c in p for x in c) == list(range(1, NQ + 1))
 TITLE = 'ชุดติวซ่อมเสริม'; SUB = 'คณิตศาสตร์ · 10 หัวข้อที่ต้องเน้น · โจทย์คล้ายข้อสอบ TEDET ปี 2564'
 
