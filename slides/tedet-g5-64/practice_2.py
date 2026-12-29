@@ -6,11 +6,86 @@ exec(_s[:_s.index('# ---------------- จัดหน้า')])
 EXAM_CSS = CSS
 assert len(Q) == 15
 
+# ---------- จัดรูปแบบโจทย์ให้เหมือนต้นฉบับ (ตัวเลข/คำตอบเดิม) · @@FIG@@ = ตำแหน่งรูปในโจทย์ ----------
+import figs_ted as fg, mock_t5
+FIGTOK = '@@FIG@@'
+def mul_table(rows, x_row=1, lines=(1, 3)):
+    tr = ''
+    for r, row in enumerate(rows):
+        tds = ''.join(f'<td>{"<b></b>" if v == "#" else v}</td>' for v in row)
+        tr += f'<tr class="{"ln" if r in lines else ""}">{tds}<td class="x">{"×" if r == x_row else ""}</td></tr>'
+    return f'<table class="mul">{tr}</table>'
+MUL = [['', '', '5', '7', '#'], ['', '', '', '#', '6'], ['', '#', '#', '#', '6'], ['', '2', '#', '#', '4'], ['2', '#', '#', '9', '6']]
+# ตรวจว่าตารางเดิมเป็นชุดเดียวกัน (เลขเดิม ช่องเติมเดิม)
+_cells = re.findall(r"<td class='(fill|)'>(#|\d?)</td>", Q[2]['q'])
+assert [('#' if c == 'fill' else v) for c, v in _cells] == [v for r in MUL for v in r]
+Q[2]['q'] = ('จากการคูณกันของจำนวนสามหลักกับจำนวนสองหลักต่อไปนี้ โดยเลขโดดที่เติมลงใน □ ไม่จำเป็นต้องเป็นเลขโดดเดียวกัน'
+             + mul_table(MUL) + 'จงหาว่าผลบวกของเลขโดดทั้งเก้าตัวที่เติมลงใน □ แล้วทำให้การคูณข้างต้นเป็นจริง เท่ากับเท่าใด')
+Q[3]['q'] = ('รูปหลายเหลี่ยมที่มีด้านทุกด้านยาวเท่ากันสองรูป ซึ่ง'
+             "<div class='cond'>• ด้านแต่ละด้านของทั้งสองรูปยาวเท่ากัน<br>• จำนวนจุดยอดต่างกัน 5 จุด<br>• ความยาวรอบรูปเป็น 30 เซนติเมตร และ 55 เซนติเมตร</div>"
+             'จงหาผลบวกของจำนวนด้านของรูปหลายเหลี่ยมทั้งสองรูปนี้')
+assert '●●●●● − ①②③④⑤ = ○●○●○' in Q[5]['q']
+ST = [('○○○○○', 0), ('○○○○●', 1), ('○○○●○', 2), ('○○○●●', 3), ('○○●○○', 4)]
+Q[5]['q'] = ('การวางเม็ดหมากล้อมสีดำ (●) และเม็ดหมากล้อมสีขาว (○) แทนจำนวนแบบหนึ่ง เป็นดังนี้'
+             '<div class="stl">' + ''.join(f'<div><span>{a}</span>แทน {v}</div>' for a, v in ST[:3]) + ''.join(f'<div><span>{a}</span>แทน {v}</div>' for a, v in ST[3:])
+             + '<div><span>&nbsp;&nbsp;&nbsp;⋮</span>&nbsp;</div><div><span>●●●●●</span>แทน 31</div></div>'
+             'เมื่อวางเม็ดหมากล้อมสีดำและสีขาวทับบนหมายเลขแสดงตำแหน่ง ①②③④⑤ แล้วทำให้ประโยคสัญลักษณ์ต่อไปนี้เป็นจริง'
+             "<div class='math stones'>●●●●● − ①②③④⑤ = ○●○●○</div>"
+             'จงหาผลคูณของหมายเลขแสดงตำแหน่งทั้งหมดที่วางด้วยเม็ดหมากล้อมสีดำ')
+Q[6]['q'] = ('สร้างรูปเรขาคณิตโดยการเรียงรูปสี่เหลี่ยมจัตุรัสต่อกันโดยไม่มีส่วนที่ซ้อนทับกัน ตามแบบรูปแบบหนึ่งดังนี้' + FIGTOK
+             + 'ถ้ารูปที่ 8 ในแบบรูปนี้มีความยาวรอบรูปเป็น 384 เซนติเมตร จงหาว่ารูปสี่เหลี่ยมจัตุรัสที่นำมาเรียงต่อกันตามแบบรูปนี้มีด้านยาวด้านละกี่เซนติเมตร')
+Q[7]['q'] = ('เขียนจำนวนนับตั้งแต่ 1 ถึง 400 ลงในตาราง ตามแบบรูปแบบหนึ่งดังนี้' + FIGTOK
+             + 'ตัวอย่างการอ่านจำนวนจากตาราง เช่น<div class="ex">จำนวนในแถวที่ 1 หลักที่ 2 คือ 4<br>จำนวนในแถวที่ 2 หลักที่ 3 คือ 8<br>จำนวนในแถวที่ 3 หลักที่ 3 คือ 7</div>'
+             'จงหาว่าจำนวนในแถวที่ 14 หลักที่ 11 คือจำนวนใด')
+Q[9]['q'] = Q[9]['q'].replace('<th>ตัวที่</th>', '<th>ตัวที่</th>').replace('<th>เศษส่วน</th>', '<th>เศษส่วน<br>ในแบบรูป</th>').replace("class='tb'", "class='tb fx'")
+Q[9]['q'] = Q[9]['q'].replace('จงหาว่าเศษส่วนในแบบรูปตัวแรกที่มีค่ามากกว่า 1 เป็นตัวที่เท่าใด', 'จงหาว่าเศษส่วนในแบบรูปตัวแรกที่มีค่ามากกว่า 1 เป็นตัวที่เท่าใดในแบบรูปนี้')
+assert 'ในแบบรูป</th>' in Q[9]['q']
+Q[10]['q'] = ('แผนภูมิแท่งแสดงผลการสำรวจผลไม้ที่ชอบของนักเรียน 30 คน โดยให้นักเรียนแต่ละคนเลือกผลไม้เพียง 1 ชนิดเท่านั้น แต่ยังใส่ข้อมูลไม่สมบูรณ์' + FIGTOK
+              + "และมีข้อมูลเพิ่มเติม ดังนี้<div class='cond'>• นักเรียนที่ชอบองุ่นมากกว่านักเรียนที่ชอบกล้วยอยู่ 1 คน<br>• นักเรียนที่ชอบมะม่วงมากกว่านักเรียนที่ชอบแอปเปิล<br>• นักเรียนที่ชอบส้มมากกว่านักเรียนที่ชอบมะม่วง</div>"
+              'จงหาว่าเมื่อเติมข้อมูลในแผนภูมิแท่งให้สมบูรณ์ จะมีแผนภูมิแท่งที่แตกต่างกันทั้งหมดกี่แบบ')
+def dot_box(R_, C_, g=30, r=3.6, P=22):
+    w, h = 2 * P + (C_ - 1) * g, 2 * P + (R_ - 1) * g
+    b = f'<rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="12" fill="#fff" stroke="#222" stroke-width="1.8"/>'
+    b += ''.join(f'<circle cx="{P + x * g}" cy="{P + y * g}" r="{r}" fill="#111"/>' for y in range(R_) for x in range(C_))
+    return f'<svg style="width:{w * .22:.0f}mm" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">{b}</svg>'
+Q[11]['q'] = ('กระดานจุดที่มีจุดทั้งหมด 18 จุด ซึ่งจุดแต่ละจุดที่อยู่ติดกันในแนวตั้งและแนวนอนมีระยะห่างเท่ากัน ดังรูป' + FIGTOK
+              + 'ถ้าสร้างรูปสี่เหลี่ยมจัตุรัสโดยใช้จุดบนกระดานจุด 4 จุด เป็นจุดยอด จงหาว่าสามารถสร้างรูปสี่เหลี่ยมจัตุรัสขนาดต่าง ๆ ได้ทั้งหมดกี่รูป')
+Q[11]['fig'] = dot_box(3, 6)
+Q[12]['q'] = ('ในการแข่งขันบาสเกตบอลฤดูกาลหนึ่ง นักบาสเกตบอลคนหนึ่งทำคะแนนในการแข่งขันนัดที่ 6 นัดที่ 7 นัดที่ 8 และนัดที่ 9 ได้ 22 คะแนน 16 คะแนน 13 คะแนน และ 21 คะแนน ตามลำดับ '
+              'และนักบาสเกตบอลคนนี้ทำคะแนนเฉลี่ยจากการแข่งขันนัดที่ 6 ถึงนัดที่ 9 ได้มากกว่าคะแนนเฉลี่ยจากการแข่งขันห้านัดแรก'
+              '<div class="pp">ถ้าหลังจบการแข่งขันนัดที่ 10 นักบาสเกตบอลคนนี้ทำคะแนนเฉลี่ยจากการแข่งขันทั้งหมดได้มากกว่า 19 คะแนน</div>'
+              '<div class="pp">จงหาว่าในการแข่งขันนัดที่ 10 นักบาสเกตบอลคนนี้ทำคะแนนได้อย่างน้อยกี่คะแนน</div>'
+              '<div class="pp it2">(คะแนนที่นักบาสเกตบอลทำได้ในแต่ละนัดเป็นจำนวนเต็ม)</div>')
+Q[13]['q'] = Q[13]['q'].replace("<div class='math'>", "<div class='math seq'>").replace('จงหาว่า <span class="fr">', 'จงหาว่า <span class="fr big">')
+assert 'math seq' in Q[13]['q'] and 'fr big' in Q[13]['q']
+_pb, _pw, _ph = mock_t5.tpieces()
+Q[14]['q'] = ('เขียนจำนวนนับตั้งแต่ 1 ถึง 100 เป็นแถว แถวละ 9 จำนวน เรียงกันตามลำดับ แล้วใช้ชิ้นส่วนรูปตัว T ปิดทับจำนวนสี่จำนวนในตาราง ดังรูป' + FIGTOK
+              + '<div class="pp">จะได้ว่า ผลบวกของจำนวนสี่จำนวนที่ถูกปิดทับ เท่ากับ 2 + 10 + 11 + 12 = 35 และจำนวนที่ถูกปิดทับด้วยส่วนที่มีลวดลายคือ 2</div>'
+              '<div class="pp">ถ้าการใช้ชิ้นส่วนนี้ปิดทับจำนวนในตารางสามารถวางชิ้นส่วนได้สี่แบบ ดังนี้</div>' + '@@FIG2@@'
+              + 'จงหาจำนวนที่ถูกปิดทับด้วยส่วนที่มีลวดลาย เมื่อผลบวกของจำนวนสี่จำนวนที่ถูกปิดทับด้วยชิ้นส่วนนี้ เท่ากับ 139')
+assert 2 + 10 + 11 + 12 == 35 and 11 - 9 == 2      # 2 อยู่เหนือ 11 พอดี (แถวละ 9)
+Q[14]['fig'] = size_fig(fg.number_grid(9, 3, piece=[2, 10, 11, 12], hatch=2))
+_g = Q[14]['fig']; assert _g.count(f'fill="{fg.YL}"') == 1
+Q[14]['fig'] = _g.replace(f'fill="{fg.YL}"', 'fill="url(#hz3)"').replace('xmlns="http://www.w3.org/2000/svg">', 'xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hz3" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#ddd"/><line x1="0" y1="0" x2="0" y2="7" stroke="#333" stroke-width="2.6"/></pattern></defs>', 1)
+def pieces_row(u=26):
+    shapes = [([(0, 1), (1, 0), (1, 1), (1, 2)], (0, 1)), ([(0, 1), (1, 1), (2, 1), (1, 0)], (1, 0)),
+              ([(0, 0), (0, 1), (0, 2), (1, 1)], (1, 1)), ([(0, 0), (1, 0), (2, 0), (1, 1)], (1, 1))]
+    d = '<defs><pattern id="hz2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ddd"/><line x1="0" y1="0" x2="0" y2="8" stroke="#333" stroke-width="3"/></pattern></defs>'
+    for k, (cells, head) in enumerate(shapes):
+        ox, oy = 8 + k * 106, 6 + (0 if len({c for _, c in cells}) == 3 else 0)
+        for (r, c) in cells:
+            d += f'<rect x="{ox + c * u}" y="{oy + r * u}" width="{u}" height="{u}" fill="{"url(#hz2)" if (r, c) == head else "#fff"}" stroke="#111" stroke-width="2.5"/>'
+    return f'<svg style="width:66mm" viewBox="0 0 {8 + 4 * 106 - 20} {6 + 3 * u + 6}" xmlns="http://www.w3.org/2000/svg">{d}</svg>'
+Q[14]['fig2'] = pieces_row()
+import re as _re
+def _w(f, mm): return _re.sub(r'style="width:[\d.]+mm"', f'style="width:{mm}mm"', f, count=1)
+Q[6]['fig'] = _w(Q[6]['fig'], 60); Q[7]['fig'] = _w(Q[7]['fig'], 58); Q[10]['fig'] = _w(Q[10]['fig'], 56); Q[14]['fig'] = _w(Q[14]['fig'], 60)
+
 DUE = 'วันจันทร์ที่ 4 มกราคม 2570'
 import datetime; assert datetime.date(2027, 1, 4).weekday() == 0          # วันจันทร์จริง
 SETN = 'ชุดที่ 2'; NQ = len(Q); NPG = 4
 # ข้อในแต่ละหน้า (คอลัมน์ซ้าย, คอลัมน์ขวา) เรียงเลขข้อจากบนลงล่าง ซ้ายก่อนขวา
-LAYOUT = [([1, 2], [3, 4]), ([5, 6, 7], [8, 9, 10]), ([11, 12], [13, 14, 15])]
+LAYOUT = [([1, 2, 3], [4, 5, 6]), ([7, 8], [9, 10, 11]), ([12, 13], [14, 15])]
 assert sorted(n for p in LAYOUT for c in p for n in c) == list(range(1, 16))
 
 def ff(fam, file, w):
@@ -55,6 +130,18 @@ table.mt{font-size:12pt;margin:1.5mm auto}
 .sign{display:flex;justify-content:space-between;font-size:9.5pt;margin-top:3mm;color:#222}.sign span{white-space:nowrap}.sign i{display:inline-block;width:26mm;border-bottom:.25mm dotted #000}
 .ft{position:absolute;bottom:5mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-size:8pt;color:#555}
 .nt{font-size:9.5pt;color:#222;margin:-1mm 0 2.5mm}
+table.mul{border-collapse:collapse;margin:2mm auto;font-size:13pt;font-weight:600;line-height:1}
+.mul td{width:8mm;height:8.6mm;text-align:center;vertical-align:middle;padding:0}
+.mul td b{display:inline-block;width:6.4mm;height:6.4mm;border:.4mm solid #222;border-radius:1mm;vertical-align:middle}
+.mul tr.ln td:not(.x){border-bottom:.45mm solid #000}.mul td.x{width:7mm;font-size:14pt;font-weight:400}
+.cond{line-height:1.6}
+.stl{margin:1mm auto 1.5mm;width:max-content;display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:6mm}.stl div{display:flex;align-items:center;gap:2mm;line-height:1.55}
+.stl span{font-family:DejaVu Sans,sans-serif;font-size:10.5pt;letter-spacing:.2mm}.stl .dots{justify-content:center;width:22mm;font-weight:600}
+.ex{margin:.5mm 0 1.5mm 6mm;line-height:1.6}
+.pp{margin-top:1mm}.it2{font-style:italic;color:#333}
+table.tb.fx th{background:#e3e3e3 !important;font-weight:600;line-height:1.35}table.tb.fx .fr{font-size:1.05em}
+.math.seq{white-space:normal !important;font-size:12pt;line-height:2.3;text-align:center;padding:.5mm 3mm;display:block;width:auto}
+.math.seq .fr{font-size:1em}.fr.big{font-size:1.1em}
 /* กระดาษคำตอบ */
 .ag{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(8,1fr);gap:0 10mm;margin-top:1mm}
 .ar{display:flex;align-items:center;gap:4mm;border-bottom:.25mm dotted #999}
@@ -75,7 +162,9 @@ CSS2 = FONTS + EXAM_CSS + LAY
 def card(n):
     it = Q[n - 1]
     q = numfmt(one_line_math(it['q']))
-    body = q + (f'<div class="fig">{it["fig"]}</div>' if it['fig'] else '')
+    fd = f'<div class="fig">{it["fig"]}</div>' if it['fig'] else ''
+    body = q.replace(FIGTOK, fd) if FIGTOK in q else q + fd
+    if '@@FIG2@@' in body: body = body.replace('@@FIG2@@', f'<div class="fig">{it["fig2"]}</div>')
     return f'<div class="it" data-n="{n}"><div class="qq"><span class="no">{n}</span><div class="tx">{body}</div></div><div class="sp"></div></div>'
 
 HD = lambda tag, sub: (f'<div class="hd"><div><div class="br">SIGMA JUNIOR CLASS</div><h1>ชุดฝึกทำเพื่อเสริมความเข้าใจ</h1>'
