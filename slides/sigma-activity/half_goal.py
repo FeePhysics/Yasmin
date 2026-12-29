@@ -7,7 +7,7 @@ INK, GR = '#2F3A22', '#9A9A78'
 PK, PKL = '#3E8E4F', '#E7F3E3'          # เขียว: กรอบเป้าหมาย + หัวเรื่อง
 BL = '#6E7D32'                          # เขียวขี้ม้า: กรอบตอนนี้
 PU, PUL = '#C99A12', '#FBF3D9'          # เหลือง (เข้มพอให้อ่านได้) + ครีม
-CREAM, YEL = '#FFFBEF', '#F4C430'
+CREAM, YEL = '#FFFFFF', '#F4C430'
 STAR = (f'<svg viewBox="0 0 50 50"><polygon points="25,4 31,18 46,19 34.5,29 38,44 25,36 12,44 15.5,29 4,19 19,18" fill="#fff" stroke="{PU}" stroke-width="2.4" stroke-linejoin="round"/></svg>')
 CW, CH = 148.5, 210; COLS, ROWS = 2, 1
 X0, Y0 = 0, 0
@@ -24,10 +24,10 @@ body{{font-family:Mali,sans-serif;color:{INK}}}
 .chg{{margin-top:4.5mm;display:flex;flex-direction:column;gap:2mm}}
 .fb{{background:#fff;border-radius:3.5mm;padding:2mm 4mm .8mm;border:.5mm solid {BL}}}.fb small{{font-size:11pt;font-weight:700;color:{BL}}}.fb small span{{font-weight:500;font-size:9pt;color:#8F8F6E}}
 .fb.to{{border:.6mm solid {PK};background:{PKL}}}.fb.to small{{color:{PK}}}
-.fb .l{{height:7.8mm;border-bottom:.3mm dotted #B9B58E}}
+.fb .l{{height:8.4mm;border-bottom:.3mm dotted #B9B58E}}
 .ar{{text-align:center;font-size:10.5pt;font-weight:700;color:{PU};line-height:1.3}}
 .hb{{margin-bottom:3mm;margin-top:3.5mm;border:.5mm solid {PU};background:#fff;border-radius:3.5mm;padding:2mm 4mm 1.6mm}}.hb small{{font-size:11pt;font-weight:700;color:{PU}}}
-.hb .l{{height:7.8mm;border-bottom:.3mm dotted #B9B58E}}
+.hb .l{{height:8.4mm;border-bottom:.3mm dotted #B9B58E}}
 .hb .pr{{margin-top:2.2mm;background:{PUL};border-left:1.4mm solid {YEL};border-radius:1.5mm;padding:1.2mm 3mm;font-size:10.5pt;font-weight:700;color:#6E5A10}}
 .hb .hw{{font-size:9.5pt;font-weight:500;color:#5C6142;margin-top:2mm}}
 .st8{{display:grid;grid-template-columns:repeat(8,1fr);margin-top:.6mm}}.st8 div{{display:flex;flex-direction:column;align-items:center;font-size:8pt;color:#5C6142;font-weight:500}}.st8 svg{{width:10.5mm;height:10.5mm}}
@@ -41,7 +41,7 @@ CARD = ('<div class="top"><span>SIGMA JUNIOR CLASS</span><span>ติดไว�
         '<div class="chg"><div class="fb"><small>ตอนนี้ ฉัน… <span>(เช่น ยังไม่ค่อยตั้งใจ ยังทำไม่ค่อยได้)</span></small>' + '<div class="l"></div>' * 3 + '</div>'
         '<div class="ar">▼ &nbsp;เปลี่ยนเป็น&nbsp; ▼</div>'
         '<div class="fb to"><small>ภายในเทอมนี้ ฉันจะ… <span>(เช่น ฉันจะต้องเก่งขึ้น ฉันจะตั้งใจขึ้น)</span></small>' + '<div class="l"></div>' * 3 + '</div></div>'
-        '<div class="hb"><small>สิ่งเล็ก ๆ 1 อย่าง ที่ฉันจะทำทุกสัปดาห์ <span class="eg">(เช่น ทำการบ้านครบทุกข้อ)</span></small>' + '<div class="l"></div>' * 3 + '<div class="pr">⭐ ฉันจะพยายามทำการบ้านด้วยตัวเองให้ได้มากที่สุด</div>'
+        '<div class="hb"><small>สิ่งเล็ก ๆ 1 อย่าง ที่ฉันจะทำทุกสัปดาห์ <span class="eg">(เช่น ฉันจะพยายามทำการบ้านด้วยตัวเองให้ได้มากที่สุด)</span></small>' + '<div class="l"></div>' * 3 +
         '<div class="hw">ทำได้สัปดาห์ไหน ระบายดาวของสัปดาห์นั้น</div><div class="st8">'
         + ''.join(f'<div>{STAR}{i}</div>' for i in range(1, 9)) + '</div></div>'
         '<div class="mt"><b>ยังทำไม่ได้ ไม่ได้แปลว่าทำไม่ได้</b>ค่อย ๆ ทำทีละนิด แล้วฉันจะเก่งขึ้น</div>'
