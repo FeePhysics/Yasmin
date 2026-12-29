@@ -17,23 +17,23 @@ body{{font-family:Mali,sans-serif;color:{INK}}}
 .pg{{width:297mm;height:210mm;position:relative;overflow:hidden}}
 .cl{{position:absolute;width:0;border-style:solid;border-width:0}}.cl.v{{border-left:.5mm dashed #6E7D32;margin-left:-.25mm}}.cl.h{{border-top-width:.3mm}}
 .sc{{position:absolute;font-size:13pt;color:#6E7D32;line-height:1;background:#fff;padding:.6mm 0;transform:translate(-50%,0) rotate(-90deg)}}
-.mc{{position:absolute;width:{CW}mm;height:{CH}mm;padding:9mm 10mm 8mm;display:flex;flex-direction:column;background:{CREAM}}}
+.mc{{position:absolute;width:{CW}mm;height:{CH}mm;padding:8mm 10mm 12mm;display:flex;flex-direction:column;background:{CREAM}}}
 .mc .top{{display:flex;justify-content:space-between;font-family:PX;font-size:7.5pt;letter-spacing:1mm;font-weight:600;color:{GR}}}
 .mc h1{{font-size:23pt;font-weight:700;line-height:1.25;margin-top:2mm}}.mc h1 em{{font-style:normal;color:{PK}}}
 .mc .nm{{font-size:11pt;font-weight:500;color:#5C6142;margin-top:1mm;white-space:nowrap}}
-.chg{{margin-top:4.5mm;display:flex;flex-direction:column;gap:2mm}}
+.chg{{margin-top:3.5mm;display:flex;flex-direction:column;gap:2mm}}
 .fb{{background:#fff;border-radius:3.5mm;padding:2mm 4mm .8mm;border:.5mm solid {BL}}}.fb small{{font-size:11pt;font-weight:700;color:{BL}}}.fb small span{{font-weight:500;font-size:9pt;color:#8F8F6E}}
 .fb.to{{border:.6mm solid {PK};background:{PKL}}}.fb.to small{{color:{PK}}}
-.fb .l{{height:7.8mm;border-bottom:.3mm dotted #B9B58E}}
+.fb .l{{height:7mm;border-bottom:.3mm dotted #B9B58E}}
 .ar{{text-align:center;font-size:10.5pt;font-weight:700;color:{PU};line-height:1.3}}
 .hb{{margin-bottom:3mm;margin-top:3.5mm;border:.5mm solid {PU};background:#fff;border-radius:3.5mm;padding:2mm 4mm 1.6mm}}.hb small{{font-size:11pt;font-weight:700;color:{PU}}}
-.hb .l{{height:7.8mm;border-bottom:.3mm dotted #B9B58E}}
+.hb .l{{height:7mm;border-bottom:.3mm dotted #B9B58E}}
 .hb .pr{{margin-top:2.2mm;background:{PUL};border-left:1.4mm solid {YEL};border-radius:1.5mm;padding:1.2mm 3mm;font-size:10.5pt;font-weight:700;color:#6E5A10}}
 .hb .hw{{font-size:9.5pt;font-weight:500;color:#5C6142;margin-top:2mm}}
-.st8{{display:grid;grid-template-columns:repeat(8,1fr);margin-top:.6mm}}.st8 div{{display:flex;flex-direction:column;align-items:center;font-size:8pt;color:#5C6142;font-weight:500}}.st8 svg{{width:10.5mm;height:10.5mm}}
+.st8{{display:grid;grid-template-columns:repeat(8,1fr);margin-top:.6mm}}.st8 div{{display:flex;flex-direction:column;align-items:center;font-size:8pt;color:#5C6142;font-weight:500}}.st8 svg{{width:9.5mm;height:9.5mm}}
 .hb small .eg{{font-weight:500;font-size:9pt;color:#8F8F6E}}
 .egs{{font-size:9pt;font-weight:500;color:#8F8F6E;line-height:1.45;margin-top:.4mm}}.egs span{{display:block;padding-left:3mm}}
-.mt{{margin-top:auto;margin-bottom:0;background:{PUL};border-radius:4mm;padding:2.4mm 4mm;font-size:10pt;font-weight:600;color:#6E5A10;line-height:1.45;text-align:center}}
+.mt{{margin-top:auto;margin-bottom:0;background:{PUL};border-radius:4mm;padding:1.8mm 4mm;font-size:10pt;font-weight:600;color:#6E5A10;line-height:1.45;text-align:center}}
 .mt b{{display:block;font-size:12.5pt;color:{PU}}}
 .sg{{display:flex;justify-content:space-between;font-size:10pt;font-weight:500;margin-top:3.5mm;color:#5C6142}}.sg i{{display:inline-block;width:32mm;border-bottom:.3mm dotted {INK}}}
 '''
