@@ -1,0 +1,44 @@
+# การ์ดเป้าหมายขนาดครึ่ง A4 (A5 148.5 × 210 มม.) · A4 แนวนอน 2 ใบ พร้อมเส้นประตรงกลางสำหรับตัด · บรรทัดเขียนมากขึ้น
+# เนื้อหากระชับ: ตอนนี้ฉัน → เทอมนี้ฉันจะเปลี่ยนเป็น · สิ่งเล็ก ๆ 1 อย่างทุกสัปดาห์ + ดาว 8 สัปดาห์ · ประโยคกำลังใจ
+_s = open('cards.py', encoding='utf-8').read()
+exec(_s[:_s.index('letter = (')])                      # ฟอนต์ สีชมพู ฟ้า ม่วง และรูปดาว
+CW, CH = 148.5, 210; COLS, ROWS = 2, 1
+X0, Y0 = 0, 0
+CSS3 = ff('Mali', 'mali', (500, 600, 700)) + ff('PX', 'ibm-plex-sans-thai', (400, 600)) + f'''
+@page{{size:297mm 210mm;margin:0}}*{{box-sizing:border-box;margin:0;padding:0}}
+body{{font-family:Mali,sans-serif;color:{INK}}}
+.pg{{width:297mm;height:210mm;position:relative;overflow:hidden}}
+.cl{{position:absolute;border-color:#B9A7E0;border-style:dashed;border-width:0}}.cl.v{{border-left-width:.3mm}}.cl.h{{border-top-width:.3mm}}
+.sc{{position:absolute;font-size:10pt;color:#B9A7E0;line-height:1}}
+.mc{{position:absolute;width:{CW}mm;height:{CH}mm;padding:9mm 10mm 8mm;display:flex;flex-direction:column}}
+.mc .top{{display:flex;justify-content:space-between;font-family:PX;font-size:7.5pt;letter-spacing:1mm;font-weight:600;color:{GR}}}
+.mc h1{{font-size:23pt;font-weight:700;line-height:1.25;margin-top:2mm}}.mc h1 em{{font-style:normal;color:{PK}}}
+.mc .nm{{font-size:11pt;font-weight:500;color:#5B5680;margin-top:1mm;white-space:nowrap}}
+.chg{{margin-top:4.5mm;display:flex;flex-direction:column;gap:2mm}}
+.fb{{border-radius:3.5mm;padding:2mm 4mm .8mm;border:.5mm solid {BL}}}.fb small{{font-size:11pt;font-weight:700;color:{BL}}}.fb small span{{font-weight:500;font-size:9pt;color:#8A84AA}}
+.fb.to{{border:.6mm solid {PK};background:{PKL}}}.fb.to small{{color:{PK}}}
+.fb .l{{height:9mm;border-bottom:.3mm dotted #A79FC8}}
+.ar{{text-align:center;font-size:10.5pt;font-weight:700;color:{PU};line-height:1.3}}
+.hb{{margin-top:4.5mm;border:.5mm solid {PU};border-radius:3.5mm;padding:2mm 4mm 1.6mm}}.hb small{{font-size:11pt;font-weight:700;color:{PU}}}
+.hb .l{{height:9mm;border-bottom:.3mm dotted #A79FC8}}
+.hb .hw{{font-size:9.5pt;font-weight:500;color:#5B5680;margin-top:2mm}}
+.st8{{display:grid;grid-template-columns:repeat(8,1fr);margin-top:.6mm}}.st8 div{{display:flex;flex-direction:column;align-items:center;font-size:8pt;color:#5B5680;font-weight:500}}.st8 svg{{width:11.5mm;height:11.5mm}}
+.hb small .eg{{font-weight:500;font-size:9pt;color:#8A84AA}}
+.mt{{margin-top:auto;margin-bottom:0;background:{PUL};border-radius:4mm;padding:2.4mm 4mm;font-size:10pt;font-weight:600;color:#5B3FA8;line-height:1.45;text-align:center}}
+.mt b{{display:block;font-size:12.5pt;color:{PU}}}
+.sg{{display:flex;justify-content:space-between;font-size:10pt;font-weight:500;margin-top:3.5mm;color:#5B5680}}.sg i{{display:inline-block;width:32mm;border-bottom:.3mm dotted {INK}}}
+'''
+CARD = ('<div class="top"><span>SIGMA JUNIOR CLASS</span><span>ติดไว้ที่โต๊ะทำการบ้าน</span></div>'
+        '<h1>เป้าหมาย<em>ของฉัน</em></h1><div class="nm">ฉันชื่อ ………………………… คนเจ๋งคลาสซิกม่า</div>'
+        '<div class="chg"><div class="fb"><small>ตอนนี้ ฉัน… <span>(เช่น ยังไม่ค่อยตั้งใจ ยังทำไม่ค่อยได้)</span></small><div class="l"></div><div class="l"></div></div>'
+        '<div class="ar">▼ &nbsp;เปลี่ยนเป็น&nbsp; ▼</div>'
+        '<div class="fb to"><small>ภายในเทอมนี้ ฉันจะ… <span>(เช่น ฉันจะต้องเก่งขึ้น ฉันจะตั้งใจขึ้น)</span></small><div class="l"></div><div class="l"></div><div class="l"></div></div></div>'
+        '<div class="hb"><small>สิ่งเล็ก ๆ 1 อย่าง ที่ฉันจะทำทุกสัปดาห์ <span class="eg">(เช่น ทำการบ้านครบทุกข้อ ยกมือถามครู 1 ครั้ง)</span></small><div class="l"></div><div class="l"></div>'
+        '<div class="hw">ทำได้สัปดาห์ไหน ระบายดาวของสัปดาห์นั้น</div><div class="st8">'
+        + ''.join(f'<div>{STAR}{i}</div>' for i in range(1, 9)) + '</div></div>'
+        '<div class="mt"><b>ยังทำไม่ได้ ไม่ได้แปลว่าทำไม่ได้</b>ค่อย ๆ ทำทีละนิด แล้วฉันจะเก่งขึ้น</div>'
+        '<div class="sg"><span>ลงชื่อฉัน <i></i></span><span>ครูยาสมิน <i></i></span></div>')
+cards = ''.join(f'<div class="mc" style="left:{X0 + c * CW:.2f}mm;top:{Y0 + r * CH:.2f}mm">{CARD}</div>' for r in range(ROWS) for c in range(COLS))
+cuts = f'<div class="cl v" style="left:{CW:.2f}mm;top:0;height:210mm"></div><span class="sc" style="left:{CW - 1.9:.2f}mm;top:1mm">✂</span>'
+open('half_goal.html', 'w', encoding='utf-8').write(f'<!doctype html><meta charset=utf-8><style>{CSS3}</style><body><div class="pg">{cuts}{cards}</div><script>document.fonts.ready.then(()=>document.body.dataset.done=1)</script></body>')
+print('ok')
