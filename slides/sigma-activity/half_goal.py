@@ -15,8 +15,8 @@ CSS3 = ff('Mali', 'mali', (500, 600, 700)) + ff('PX', 'ibm-plex-sans-thai', (400
 @page{{size:297mm 210mm;margin:0}}*{{box-sizing:border-box;margin:0;padding:0}}
 body{{font-family:Mali,sans-serif;color:{INK}}}
 .pg{{width:297mm;height:210mm;position:relative;overflow:hidden}}
-.cl{{position:absolute;border-color:#B8B48A;border-style:dashed;border-width:0}}.cl.v{{border-left-width:.3mm}}.cl.h{{border-top-width:.3mm}}
-.sc{{position:absolute;font-size:10pt;color:#B8B48A;line-height:1}}
+.cl{{position:absolute;width:0;border-style:solid;border-width:0}}.cl.v{{border-left:.5mm dashed #6E7D32;margin-left:-.25mm}}.cl.h{{border-top-width:.3mm}}
+.sc{{position:absolute;font-size:13pt;color:#6E7D32;line-height:1;background:#fff;padding:.6mm 0;transform:translate(-50%,0) rotate(-90deg)}}
 .mc{{position:absolute;width:{CW}mm;height:{CH}mm;padding:9mm 10mm 8mm;display:flex;flex-direction:column;background:{CREAM}}}
 .mc .top{{display:flex;justify-content:space-between;font-family:PX;font-size:7.5pt;letter-spacing:1mm;font-weight:600;color:{GR}}}
 .mc h1{{font-size:23pt;font-weight:700;line-height:1.25;margin-top:2mm}}.mc h1 em{{font-style:normal;color:{PK}}}
@@ -48,6 +48,6 @@ CARD = ('<div class="top"><span>SIGMA JUNIOR CLASS</span><span>ติดไว�
         '<div class="mt"><b>ยังทำไม่ได้ ไม่ได้แปลว่าทำไม่ได้</b>ค่อย ๆ ทำทีละนิด แล้วฉันจะเก่งขึ้น</div>'
         '<div class="sg"><span>ลงชื่อฉัน <i></i></span><span>ครูยาสมิน <i></i></span></div>')
 cards = ''.join(f'<div class="mc" style="left:{X0 + c * CW:.2f}mm;top:{Y0 + r * CH:.2f}mm">{CARD}</div>' for r in range(ROWS) for c in range(COLS))
-cuts = f'<div class="cl v" style="left:{CW:.2f}mm;top:0;height:210mm"></div><span class="sc" style="left:{CW - 1.9:.2f}mm;top:1mm">✂</span>'
-open('half_goal.html', 'w', encoding='utf-8').write(f'<!doctype html><meta charset=utf-8><style>{CSS3}</style><body><div class="pg">{cuts}{cards}</div><script>document.fonts.ready.then(()=>document.body.dataset.done=1)</script></body>')
+cuts = f'<div class="cl v" style="left:{CW:.2f}mm;top:0;height:210mm"></div>' + ''.join(f'<span class="sc" style="left:{CW:.2f}mm;top:{t}mm">✂</span>' for t in (3, 100, 199))
+open('half_goal.html', 'w', encoding='utf-8').write(f'<!doctype html><meta charset=utf-8><style>{CSS3}</style><body><div class="pg">{cards}{cuts}</div><script>document.fonts.ready.then(()=>document.body.dataset.done=1)</script></body>')
 print('ok')
