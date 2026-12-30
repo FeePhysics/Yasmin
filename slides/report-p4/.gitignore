@@ -1,0 +1,5 @@
+data.py
+*.html
+*.pdf
+*.png
+__pycache__/
