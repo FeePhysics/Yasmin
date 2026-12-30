@@ -6,6 +6,7 @@ assert all(len(r) == N for r in T) and len(T) == Q and all(len(r) == len(T64N) f
 R = [sum(T[q][j] == '1' for q in range(Q)) for j in range(N)]
 B = [sum(T[q][j] == '-' for q in range(Q)) for j in range(N)]
 assert R == SHEET_RIGHT, (R, SHEET_RIGHT)
+assert B == SHEET_BLANK, (B, SHEET_BLANK)
 QP = [sum(c == '1' for c in T[q]) / N for q in range(Q)]
 def p64(q):
     r = T64[MAP64[q] - 1]; d = [c for c in r if c != '-']; return sum(c == '1' for c in d) / len(r)
@@ -21,6 +22,7 @@ assert sorted(sum(GRP.values(), [])) == list(range(1, 15))
 GP = {g: sum(QP[q - 1] for q in v) / len(v) for g, v in GRP.items()}
 GP64 = {g: sum(QP64[q - 1] for q in v) / len(v) for g, v in GRP.items()}
 zero = [NAMES[j] for j in range(N) if R[j] == 0]
+allwrong = [NAMES[j] for j in range(N) if R[j] == 0 and B[j] == 0]
 BANDS = [('0', lambda r: r == 0), ('1–3', lambda r: 1 <= r <= 3), ('4–6', lambda r: 4 <= r <= 6), ('7–9', lambda r: 7 <= r <= 9), ('10–14', lambda r: r >= 10)]
 BC = [sum(f(r) for r in R) for _, f in BANDS]; assert sum(BC) == N
 print('R', R, 'avg', round(avg, 2), 'med', med, 'pass', npass, 'rank', rank, 'GP', {k: round(v * 100) for k, v in GP.items()})
@@ -95,7 +97,7 @@ plan = ('<ul><li>ทบทวน <b>เศษส่วน</b> ก่อนเร
         '<li>ฝึก <b>วาดรูปแล้วแยกส่วน</b> สำหรับพื้นที่/ความยาวรอบรูป (ข้อ 7, 10, 11)</li>'
         '<li>ฝึก <b>อ่านโจทย์ยาว แล้วเขียนสิ่งที่โจทย์ให้</b> (ข้อ 13, 14) และทศนิยม (ข้อ 1, 4)</li>'
         '<li>คนที่ได้ต่ำกว่า 3 ข้อ เริ่มจากโจทย์ระดับ ป.4 ก่อน แล้วค่อยขยับขึ้น</li></ul>')
-note = (f'<div class="nt">⚠️ <b>ฝากครูตรวจ:</b> {", ".join(zero)} ได้ 0/14 และในชีตบันทึกเป็น "ผิด" ทุกข้อ (ไม่มี "ทำไม่ได้" เลย) '
+note = (f'<div class="nt">⚠️ <b>ฝากครูตรวจ:</b> {", ".join(allwrong)} ได้ 0/14 และในชีตบันทึกเป็น "ผิด" ทุกข้อ (ไม่มี "ทำไม่ได้" เลย) '
         f'ถ้าน้องไม่ได้สอบ หรือส่งกระดาษเปล่า ควรแก้ในชีต เพราะค่าเฉลี่ยของห้องจะเปลี่ยน</div>')
 p1 = (f'<div class="pg">{HEAD("วิเคราะห์ภาพรวมคะแนนทั้งห้อง")}<div class="bd">{kp}'
       f'<div class="cd"><h2><i>1</i>ร้อยละที่ถูกรายข้อ</h2><div class="lg"><span><em style="background:{GD}"></em>70% ขึ้นไป</span>'
