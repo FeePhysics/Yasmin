@@ -36,28 +36,30 @@ CSS = ff('PX', 'ibm-plex-sans-thai', (400, 600)) + f'''
 .hd{{background:{NV};color:#fff;padding:5.5mm 12mm 4.5mm}}.hd .k{{font-size:8.5pt;font-weight:600;color:#F3C969}}
 .hd h1{{font-size:19pt;font-weight:600;line-height:1.35;margin-top:1mm}}.hd p{{font-size:9.5pt;opacity:.85;margin-top:.5mm}}
 .bd{{padding:5mm 12mm 0;display:flex;flex-direction:column;gap:3mm;flex:1;min-height:0}}
-.kp{{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}}.kp div{{background:#fff;border-radius:3mm;padding:2mm 4mm;border:.3mm solid {LINE}}}
-.kp small{{display:block;font-size:8.5pt;color:{SUB}}}.kp b{{font-size:16pt;font-weight:600;line-height:1.3}}.kp span{{font-size:9pt;color:{SUB}}}
+.kp{{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm}}.kp div{{background:#fff;border-radius:3mm;padding:2mm 4mm;border:.3mm solid {LINE}}}
+.kp small{{display:block;white-space:nowrap;font-size:8.5pt;color:{SUB}}}.kp b{{font-size:16pt;font-weight:600;line-height:1.3}}.kp span{{font-size:9pt;color:{SUB}}}
 .cd{{background:#fff;border-radius:3mm;padding:3mm 5mm;border:.3mm solid {LINE}}}
 h2{{font-size:11.5pt;font-weight:600;margin-bottom:2mm;display:flex;align-items:center;gap:2mm}}h2 i{{font-style:normal;background:{NV};color:#fff;border-radius:1.2mm;width:5.5mm;height:5.5mm;display:inline-flex;align-items:center;justify-content:center;font-size:9pt}}
 .lg{{display:flex;gap:4mm;font-size:8pt;color:{SUB};margin-bottom:1.5mm;align-items:center;flex-wrap:wrap}}.lg em{{display:inline-block;width:3mm;height:3mm;border-radius:.8mm;vertical-align:-.4mm;margin-right:1mm}}
-.qr{{display:grid;grid-template-columns:6mm 82mm 1fr 11mm;align-items:center;gap:2mm;height:5.2mm}}
+.qr{{display:grid;grid-template-columns:6mm 82mm 1fr 11mm;align-items:center;gap:2mm;height:4.85mm}}
 .qr .n{{font-weight:600;color:{SUB};text-align:right}}.qr .t{{font-size:8.6pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}.qr .v{{font-weight:600;text-align:right}}
 .tr{{position:relative;height:3mm;background:{TRK};border-radius:1.5mm}}.tr .f{{position:absolute;left:0;top:0;bottom:0;border-radius:1.5mm}}
 .tr .m{{position:absolute;top:-1mm;bottom:-1mm;width:.7mm;margin-left:-.35mm;background:{INK};border-radius:.3mm}}
 .two{{display:grid;grid-template-columns:1fr 1fr;gap:4mm}}
-.gr{{display:grid;grid-template-columns:30mm 1fr 10mm;gap:2mm;align-items:center;height:6mm;font-size:8.8pt}}.gr .v{{font-weight:600;text-align:right}}
-.hist{{display:flex;align-items:flex-end;gap:3mm;height:24mm;padding-top:3mm}}.hist div{{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}}
+.gr{{display:grid;grid-template-columns:30mm 1fr 10mm;gap:2mm;align-items:center;height:5.4mm;font-size:8.8pt}}.gr .v{{font-weight:600;text-align:right}}
+.hist{{display:flex;align-items:flex-end;gap:3mm;height:21mm;padding-top:3mm}}.hist div{{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}}
 .hist b{{font-size:9pt;font-weight:600}}.hist i{{display:block;width:100%;border-radius:1.5mm 1.5mm 0 0;background:{MD}}}.hist span{{font-size:8pt;color:{SUB};margin-top:1mm}}
 ul{{padding-left:4.5mm;line-height:1.5;font-size:9pt}}li{{margin:.3mm 0}}li b{{font-weight:600}}
+.av{{background:#EAF4EE;border:.3mm solid #BFDCCB;border-radius:3mm;padding:2mm 4mm;font-size:9pt;line-height:1.5}}.av b{{color:#1F6B42}}
 .nt{{background:#FFF7E6;border:.3mm solid #F1D9A6;border-radius:3mm;padding:2.5mm 4mm;font-size:8.8pt;line-height:1.55}}
 .ft{{position:absolute;left:12mm;right:12mm;bottom:4mm;display:flex;justify-content:space-between;font-size:7.8pt;color:#9AA2B5}}
 table{{width:100%;border-collapse:collapse;background:#fff;border-radius:3mm;overflow:hidden}}
-th{{font-size:8.5pt;font-weight:600;color:{SUB};text-align:left;padding:2.2mm 2.5mm;background:#EEF1F7}}td{{padding:0 2.5mm;height:13.2mm;border-top:.3mm solid {LINE};font-size:10pt}}
+th{{white-space:nowrap;font-size:8.3pt;font-weight:600;color:{SUB};text-align:left;padding:2mm 1.8mm;line-height:1.35;background:#EEF1F7}}td{{white-space:nowrap;padding:0 1.8mm;height:12.6mm;border-top:.3mm solid {LINE};font-size:10pt}}
+tr.al td{{height:7mm;background:#EAF4EE;color:#1F6B42;font-weight:600;font-size:8.8pt;text-align:center;border-top:.5mm dashed #2E8B57}}
 td.c,th.c{{text-align:center}}.rk{{display:inline-flex;width:8mm;height:8mm;border-radius:50%;align-items:center;justify-content:center;font-weight:600;background:#EEF1F7}}
 .r1{{background:#F6C445}}.r2{{background:#D5DAE3}}.r3{{background:#E6B48A}}.nm{{font-weight:600;font-size:10.5pt}}
 .sc b{{font-size:12pt;font-weight:600}}.sc span{{color:{SUB};font-size:9pt}}
-.st{{display:inline-block;font-size:8.5pt;font-weight:600;border-radius:5mm;padding:.6mm 2.6mm}}.ok{{background:#E3F2EA;color:{GD}}}.no{{background:#FCEBDD;color:#B65A1E}}
+.st{{display:inline-block;white-space:nowrap;font-size:8.3pt;font-weight:600;border-radius:5mm;padding:.6mm 2.6mm}}.ok{{background:#E3F2EA;color:{GD}}}.no{{background:#FCEBDD;color:#B65A1E}}
 .sm{{font-size:8.8pt;color:{SUB}}}
 '''
 FT = lambda n: f'<div class="ft"><span>* เกณฑ์ผ่าน = ถูกตั้งแต่ 50% ขึ้นไป (7 ข้อจาก 14) · ข้อมูลจากชีต P.4 Piraya – STD Performance Overview</span><span>ครูยาสมิน · Sigma Junior Class · {n}/2</span></div>'
@@ -65,11 +67,16 @@ HEAD = lambda t: (f'<div class="hd"><div class="k">SIGMA JUNIOR CLASS · ป.4 {
                   f'<p>ทดสอบหลังติว ชุดที่ 1 · 14 ข้อ (ข้อสอบคล้าย TEDET ป.5 ปี 2564) · ผู้สอบ {N} คน</p></div>')
 
 # ---------- หน้า 1 วิเคราะห์ภาพรวม ----------
+above = sorted((j for j in range(N) if R[j] > avg), key=lambda j: (-R[j], NAMES[j])); nabove = len(above)
+above_txt = ' · '.join(f'<span style="white-space:nowrap">{NAMES[j]} ({R[j]})</span>' for j in above)
+assert nabove == 6 and sum(R) == 50 and all(R[j] >= 4 for j in above)
 best = max(R); bestn = '、'.join(NAMES[j] for j in range(N) if R[j] == best).replace('、', ', ')
-kp = (f'<div class="kp"><div><small>คะแนนเฉลี่ยของห้อง</small><b>{avg:.1f}</b> <span>/ 14 ({pc(avg / Q)})</span></div>'
-      f'<div><small>มัธยฐาน (คนตรงกลาง)</small><b>{med:g}</b> <span>/ 14</span></div>'
+kp = (f'<div class="kp"><div><small>คะแนนเฉลี่ยห้อง</small><b>{avg:.1f}</b> <span>/ 14 ({pc(avg / Q)})</span></div>'
+      f'<div><small>มัธยฐาน</small><b>{med:g}</b> <span>/ 14</span></div>'
       f'<div><small>คะแนนสูงสุด</small><b>{best}</b> <span>/ 14</span></div>'
-      f'<div><small>ผ่านเกณฑ์ 50%</small><b>{npass}</b> <span>จาก {N} คน</span></div></div>')
+      f'<div><small>สูงกว่าค่าเฉลี่ยห้อง</small><b>{nabove}</b> <span>จาก {N} คน</span></div>'
+      f'<div><small>ผ่านเกณฑ์ 50%</small><b>{npass}</b> <span>จาก {N} คน</span></div></div>'
+      f'<div class="av">⭐ <b>คะแนนสูงกว่าค่าเฉลี่ยห้อง ({avg:.1f} คะแนน):</b> {above_txt}</div>')
 qrows = ''.join(f'<div class="qr"><span class="n">{q + 1}</span><span class="t">{TOPIC[q]}</span>'
                 f'<div class="tr"><div class="f" style="width:{QP[q] * 100:.1f}%;background:{col(QP[q])}"></div><div class="m" style="left:{QP64[q] * 100:.1f}%"></div></div>'
                 f'<span class="v">{pc(QP[q])}</span></div>' for q in range(Q))
@@ -101,16 +108,19 @@ p1 = (f'<div class="pg">{HEAD("วิเคราะห์ภาพรวมค�
 
 # ---------- หน้า 2 เรียงลำดับ ----------
 order = sorted(range(N), key=lambda j: (-R[j], NAMES[j]))
-rows = ''
+rows = ''; avgline = False
 for j in order:
     r, p = R[j], R[j] / Q; rk = rank[j]
+    if r < avg and not avgline:
+        avgline = True; rows += f'<tr class="al"><td colspan="9">— เส้นค่าเฉลี่ยห้อง {avg:.1f} คะแนน · เหนือเส้นนี้ {nabove} คน —</td></tr>'
     t64 = S64.get(NAMES[j]); t64s = f'{t64}/14' if t64 is not None else '–'
     rows += (f'<tr><td class="c"><span class="rk {"r" + str(rk) if rk <= 3 else ""}">{rk}</span></td><td class="nm">{NAMES[j]}</td>'
-             f'<td class="sc"><b>{r}</b> <span>/ 14</span></td><td style="width:48mm"><div class="tr" style="height:3.4mm"><div class="f" style="width:{p * 100:.1f}%;background:{col(p)}"></div></div></td>'
+             f'<td class="sc"><b>{r}</b> <span>/ 14</span></td><td style="width:26mm"><div class="tr" style="height:3.4mm"><div class="f" style="width:{p * 100:.1f}%;background:{col(p)}"></div></div></td>'
              f'<td class="c" style="font-weight:600">{pc(p)}</td><td class="c sm">{Q - r - B[j]} / {B[j]}</td>'
+             f'<td class="c"><span class="st {"ok" if r > avg else "no"}">{"▲ สูงกว่า" if r > avg else "▼ ต่ำกว่า"}</span></td>'
              f'<td class="c"><span class="st {"ok" if p >= PASS else "no"}">{"ผ่าน" if p >= PASS else "ต้องติวเพิ่ม"}</span></td><td class="c sm">{t64s}</td></tr>')
 p2 = (f'<div class="pg">{HEAD("เรียงลำดับคะแนน")}<div class="bd">'
-      f'<table><tr><th class="c">อันดับ</th><th>ชื่อ</th><th>คะแนน</th><th></th><th class="c">ร้อยละ</th><th class="c">ผิด / ทำไม่ได้</th><th class="c">สถานะ</th><th class="c">TEDET 64<br>ข้อคู่กัน</th></tr>{rows}</table>'
+      f'<table><tr><th class="c">อันดับ</th><th>ชื่อ</th><th>คะแนน</th><th></th><th class="c">ร้อยละ</th><th class="c">ผิด /<br>ทำไม่ได้</th><th class="c">เทียบ<br>ค่าเฉลี่ยห้อง</th><th class="c">สถานะ</th><th class="c">TEDET 64<br>ข้อคู่กัน</th></tr>{rows}</table>'
       f'<div class="sm" style="line-height:1.6">• คะแนนเท่ากันได้อันดับเดียวกัน · ช่อง "TEDET 64 ข้อคู่กัน" คือคะแนน 14 ข้อเดียวกันตอนทำ TEDET 64 (ไว้ดูการเปลี่ยนแปลง) · "–" = ไม่มีข้อมูล TEDET 64<br>'
-      f'• หน้านี้สำหรับครู ไม่แนะนำให้แจกนักเรียนหรือผู้ปกครอง</div></div>{FT(2)}</div>')
+      f'• ค่าเฉลี่ยห้อง = {avg:.2f} คะแนน (รวม {sum(R)} คะแนน ÷ {N} คน) จึงต้องได้ 4 ข้อขึ้นไปถึงจะสูงกว่าค่าเฉลี่ย<br>• หน้านี้สำหรับครู ไม่แนะนำให้แจกนักเรียนหรือผู้ปกครอง</div></div>{FT(2)}</div>')
 open('overview.html', 'w', encoding='utf-8').write(f'<!doctype html><meta charset=utf-8><title>สรุปผล ป.4 พีระยา</title><style>{CSS}</style><body>{p1}{p2}<script>document.fonts.ready.then(()=>document.body.dataset.done=1)</script></body>')
