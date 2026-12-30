@@ -5,7 +5,7 @@ TESTS = TESTS[:2]  # ใช้เฉพาะชีต TEST (ทดสอบห�
 _a = open('analyze.py', encoding='utf-8').read().split("if __name__")[0]
 exec(_a[_a.index('\n') + 1:])
 MONTH = 'ธันวาคม 2569'
-# ความเห็นครู / การขาดเรียน (ไฟล์ notes.py ไม่ขึ้น git) : COMMENT = {ชื่อ: ข้อความ}, ABSENT = {ชื่อ: จำนวนครั้ง}
+# ความเห็นครู / การขาดเรียน (ไฟล์ notes.py ไม่ขึ้น git) : COMMENT = {ชื่อ: ข้อความ}, ABSENT = {ชื่อ: จำนวนครั้ง หรือข้อความ}
 COMMENT, ABSENT, PREVIEW = {}, {}, False
 import os
 if os.path.exists('notes.py'): exec(open('notes.py', encoding='utf-8').read())
@@ -91,7 +91,7 @@ def build(j):
     gbar = f'<div class="gb"><span>เดือนนี้</span><div class="bar"><i style="width:{pct}%"></i></div><b>{pct}%</b></div><div class="gb"><span>เป้าหมาย</span><div class="bar tg"><i style="width:{goal if pct < 80 else max(goal,85)}%"></i></div><b>{goal if pct < 80 else max(goal,85)}%</b></div>'
     cm = COMMENT.get(nm) or ('(พื้นที่สำหรับความเห็นจากครู)' if PREVIEW else '')
     ab = ABSENT.get(nm, 0)
-    att = (f'ขาดเรียน {ab} ครั้ง' if ab else 'มาเรียนครบทุกครั้ง 👏') if (ABSENT or PREVIEW) else ''
+    att = ab if isinstance(ab, str) else (f'ขาดเรียน {ab} ครั้ง' if ab else 'มาเรียนครบทุกครั้ง 👏') if (ABSENT or PREVIEW) else ''   # ข้อความเองได้
     mark = {'1': '<span class="ok">✓</span>', '0': '<span class="ng">✗</span>', 'n': '<span class="nd">–</span>'}
     def qrow(it): return f'<div class="qi {"w" if it[2] != "1" else ""}"><span class="qn">{it[0]}</span><span class="qt">{it[1]}</span>{mark[it[2]]}<span class="qp">{round(100*it[3])}%</span></div>'
     cols = ''.join(f'<div class="qc"><div class="tt"><b>{TESTS[ti][0]}</b><span>ได้ <b>{s["tests"][ti][1]}</b>/{s["tests"][ti][2]} · เฉลี่ยห้อง {s["tests"][ti][3]:.1f} · อันดับ <b>{s["tests"][ti][4]}</b>/{s["tests"][ti][5]}</span></div><div class="qh"><span>หัวข้อ</span><span>ผล</span><span>เพื่อนทำถูก</span></div>{"".join(qrow(it) for it in items if it[4] == ti)}</div>' for ti in range(len(TESTS)) if any(it[4] == ti for it in items))
